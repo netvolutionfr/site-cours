@@ -724,7 +724,7 @@
    "titre": "Défis Python — la playlist",
    "sousTitre": "Dix défis en ligne sur les listes et les tuples, jusqu'à la recommandation",
    "nature": "Activité",
-   "date": "2026-11-30",
+   "date": "2026-12-04",
    "pdf": "/nsi/1g/SQ02-defis-playlist-pyodide.pdf",
    "pieces": [],
    "brut": null,
@@ -871,7 +871,7 @@
    "titre": "Parcourir les scores",
    "sousTitre": "Compter et transformer une liste Python",
    "nature": "Diaporama",
-   "date": "2026-11-30",
+   "date": "2026-12-04",
    "pdf": "/nsi/1g/SQ02-p02-parcourir-transformer.pdf",
    "pieces": [],
    "brut": null,
@@ -1547,6 +1547,43 @@
    "brut": null,
    "titres": [],
    "composant": "Sql"
+  },
+  {
+   "slug": "sio/1sio-bloc1/SQ04-P04-atelier-jointures",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc1",
+   "sequence": "sio/1sio-bloc1/SQ04",
+   "titre": "Atelier SQL — croiser les tables",
+   "sousTitre": "Relier commandes, clients et produits avec JOIN … ON",
+   "nature": "Activité",
+   "date": "2026-12-03",
+   "pdf": null,
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Sql"
+  },
+  {
+   "slug": "sio/1sio-bloc1/SQ04-P04-slides-jointures",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc1",
+   "sequence": "sio/1sio-bloc1/SQ04",
+   "titre": "Croiser les tables",
+   "sousTitre": "Relier une commande à son client et à ses produits avec JOIN",
+   "nature": "Diaporama",
+   "date": "2026-12-03",
+   "pdf": "/sio/1sio-bloc1/SQ04-P04-slides-jointures.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "relier-une-commande-à-son-client-et-à-ses-produits-avec-join",
+     "text": "Relier une commande à son client et à ses produits avec JOIN"
+    }
+   ]
   },
   {
    "slug": "sio/1sio-bloc3/SQ01-support-eleve",
@@ -3191,6 +3228,118 @@
    "composant": "Markdown"
   },
   {
+   "slug": "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Serveur perdu : rétablir le service et mesurer la reprise",
+   "sousTitre": "Continuité pédagogique · mardi 1er décembre 2026 · Bloc 2",
+   "nature": "Activité",
+   "date": "2026-12-01",
+   "pdf": "/sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "repères",
+     "text": "1. Repères"
+    },
+    {
+     "depth": 3,
+     "slug": "les-documents",
+     "text": "2. Les documents"
+    },
+    {
+     "depth": 4,
+     "slug": "document-a-politique-de-sauvegarde",
+     "text": "Document A — Politique de sauvegarde"
+    },
+    {
+     "depth": 4,
+     "slug": "document-b-archives-disponibles-dans-le-stockage-objet",
+     "text": "Document B — Archives disponibles dans le stockage objet"
+    },
+    {
+     "depth": 4,
+     "slug": "document-c-main-courante-de-lincident-jeudi-19-novembre",
+     "text": "Document C — Main courante de l’incident, jeudi 19 novembre"
+    },
+    {
+     "depth": 3,
+     "slug": "questions",
+     "text": "3. Questions"
+    },
+    {
+     "depth": 3,
+     "slug": "restitution",
+     "text": "4. Restitution"
+    }
+   ]
+  },
+  {
+   "slug": "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Sauvegarde terminée… vraiment ?",
+   "sousTitre": "Continuité pédagogique · mercredi 2 décembre 2026 · Bloc 2",
+   "nature": "Activité",
+   "date": "2026-12-02",
+   "pdf": "/sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "repères",
+     "text": "1. Repères"
+    },
+    {
+     "depth": 3,
+     "slug": "les-documents",
+     "text": "2. Les documents"
+    },
+    {
+     "depth": 4,
+     "slug": "document-a-le-script-usrlocalsbinsauvegarde.sh",
+     "text": "Document A — Le script /usr/local/sbin/sauvegarde.sh"
+    },
+    {
+     "depth": 4,
+     "slug": "document-b-la-planification-etccron.dsauvegarde",
+     "text": "Document B — La planification /etc/cron.d/sauvegarde"
+    },
+    {
+     "depth": 4,
+     "slug": "document-c-le-journal-varlogsauvegarde.log-fin",
+     "text": "Document C — Le journal /var/log/sauvegarde.log (fin)"
+    },
+    {
+     "depth": 4,
+     "slug": "document-d-ce-que-montre-la-machine-le-2911-à-9-h",
+     "text": "Document D — Ce que montre la machine le 29/11 à 9 h"
+    },
+    {
+     "depth": 4,
+     "slug": "document-e-message-de-cron-du-2811-jamais-lu-boîte-locale-de-root",
+     "text": "Document E — Message de cron du 28/11, jamais lu (boîte locale de root)"
+    },
+    {
+     "depth": 3,
+     "slug": "questions",
+     "text": "3. Questions"
+    },
+    {
+     "depth": 3,
+     "slug": "restitution",
+     "text": "4. Restitution"
+    }
+   ]
+  },
+  {
    "slug": "mastere/devops/SQ01-p01-culture-devops-cycle",
    "matiere": "mastere",
    "classe": "devops",
@@ -3863,7 +4012,7 @@
    "code": "SQ02",
    "titre": "Types construits : des scores au tableau de bord",
    "debut": "2026-11-20",
-   "fin": "2026-11-30",
+   "fin": "2026-12-04",
    "supports": [
     "nsi/1g/SQ02-support-eleve",
     "nsi/1g/SQ02-p01-decouvrir-les-listes",
@@ -3917,13 +4066,15 @@
    "code": "SQ04",
    "titre": "Interroger la base de données d'une boutique en ligne (initiation SQL)",
    "debut": "2026-11-19",
-   "fin": "2026-11-26",
+   "fin": "2026-12-03",
    "supports": [
     "sio/1sio-bloc1/SQ04-P01-tableur-base-relationnelle",
     "sio/1sio-bloc1/SQ04-P02-atelier-select",
     "sio/1sio-bloc1/SQ04-P02-P03-slides-select-agregats",
     "sio/1sio-bloc1/SQ04-P02-P03-animation-construire-select",
-    "sio/1sio-bloc1/SQ04-P02-P03-atelier-select-agregats"
+    "sio/1sio-bloc1/SQ04-P02-P03-atelier-select-agregats",
+    "sio/1sio-bloc1/SQ04-P04-slides-jointures",
+    "sio/1sio-bloc1/SQ04-P04-atelier-jointures"
    ]
   },
   {
@@ -4002,7 +4153,7 @@
    "code": "SQ05",
    "titre": "Menaces et attaques contre les services en ligne",
    "debut": "2026-11-26",
-   "fin": "2026-11-26",
+   "fin": "2026-12-03",
    "supports": [
     "sio/1sio-bloc3/SQ05-support-eleve",
     "sio/1sio-bloc3/SQ05-P01-slides-menaces-services-en-ligne",
@@ -4048,7 +4199,7 @@
    "code": "",
    "titre": "Fil rouge",
    "debut": "2026-10-05",
-   "fin": "2026-11-18",
+   "fin": "2026-12-02",
    "supports": [
     "sio/2sisr-fil-rouge/p03-dns-incident-e7-distanciel",
     "sio/2sisr-fil-rouge/p04-dns-zone-diagnostic-distanciel",
@@ -4063,7 +4214,9 @@
     "sio/2sisr-fil-rouge/p10-repartition-nginx-upstream-slides",
     "sio/2sisr-fil-rouge/p10-repartition-nginx-upstream",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite-slides",
-    "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite"
+    "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite",
+    "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
+    "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel"
    ]
   }
  ]

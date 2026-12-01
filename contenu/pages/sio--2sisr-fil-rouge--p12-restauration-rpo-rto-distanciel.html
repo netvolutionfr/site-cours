@@ -1,0 +1,298 @@
+<div class="sequence-overview">
+<section id="objectifs" class="objectives">
+<h3>Objectifs</h3>
+<ul>
+<li>Choisir une sauvegarde exploitable en vérifiant son intégrité.</li>
+<li>Mesurer la perte de données (RPO) et la durée d’interruption (RTO)
+d’un incident réel.</li>
+<li>Ordonner une procédure de reprise et prouver la fin de chaque
+étape.</li>
+</ul>
+</section>
+<section id="prérequis" class="prerequisites">
+<h3>Prérequis</h3>
+<ul>
+<li>Le service étudié en novembre : Nginx en proxy inverse HTTPS devant
+des conteneurs.</li>
+<li>Aucune VM, commande ni installation n’est nécessaire.</li>
+<li>Toutes les données utiles figurent dans cette fiche.</li>
+</ul>
+</section>
+<section id="sommaire" class="outline">
+<h3>Sommaire</h3>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Repères et documents</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Intégrité, RPO, RTO</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Procédure de reprise et améliorations</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<p><strong>Travail individuel, environ 1 h 15.</strong> Répondre sur
+papier ou dans un document texte, en gardant les numéros des questions.
+Sans IA : la fiche contient les rappels utiles. <strong>À garder pour la
+prochaine séance</strong> : rien n’est à envoyer, la correction se fera
+en classe à partir de vos réponses.</p>
+<h3 id="repères">1. Repères</h3>
+<p><strong>Sauvegarde et restauration.</strong> Une sauvegarde est une
+copie ; une restauration remet le service en état à partir de cette
+copie. Tant qu’une sauvegarde n’a pas été restaurée avec succès, on ne
+sait pas si elle sert à quelque chose.</p>
+<p><strong>RPO</strong> (<em>Recovery Point Objective</em>, perte de
+données maximale admissible). Mesuré après un incident : temps écoulé
+entre la <strong>dernière sauvegarde exploitable</strong> et le moment
+de la perte. Tout ce qui a été écrit dans cet intervalle est perdu.</p>
+<p><strong>RTO</strong> (<em>Recovery Time Objective</em>, durée
+maximale d’interruption admissible). Mesuré après un incident : temps
+écoulé entre le <strong>début de l’interruption</strong> et le moment où
+le service est de nouveau <strong>rendu aux utilisateurs, et
+vérifié</strong>.</p>
+<p><strong>Empreinte.</strong> Une empreinte SHA-256 calculée au moment
+de la sauvegarde, puis recalculée après téléchargement, montre si le
+fichier est resté <strong>identique</strong>. Une seule différence de
+bit change toute l’empreinte.</p>
+<p><strong>Règle 3-2-1.</strong> Trois copies des données, sur deux
+supports différents, dont une hors du site.</p>
+<h3 id="les-documents">2. Les documents</h3>
+<p>L’instance <code>sisr0.tp.siovision.fr</code> héberge le service de
+démonstration : Nginx en proxy inverse HTTPS, deux conteneurs
+applicatifs. L’application enregistre les <strong>demandes de
+contact</strong> des visiteurs dans <code>/srv/app/data</code>.</p>
+<h4 id="document-a-politique-de-sauvegarde">Document A — Politique de
+sauvegarde</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contenu sauvegardé</td>
+<td><code>/etc/nginx</code>, <code>/etc/letsencrypt</code>,
+<code>/srv/app/data</code></td>
+</tr>
+<tr>
+<td>Fréquence</td>
+<td>chaque nuit à 02:00</td>
+</tr>
+<tr>
+<td>Destination</td>
+<td>stockage objet de l’hébergeur, hors de l’instance ; empreinte de
+chaque archive dans un fichier manifeste</td>
+</tr>
+<tr>
+<td>Objectifs</td>
+<td><strong>RPO : 24 h</strong> · <strong>RTO : 4 h</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="document-b-archives-disponibles-dans-le-stockage-objet">Document
+B — Archives disponibles dans le stockage objet</h4>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Archive</th>
+<th>Créée le</th>
+<th>Taille</th>
+<th>Empreinte du manifeste</th>
+<th>Empreinte recalculée après téléchargement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>service-2026-11-17.tar.gz</code></td>
+<td>17/11 à 02:00</td>
+<td>48,6 Mo</td>
+<td><code>a41c…90d2</code></td>
+<td>non téléchargée</td>
+</tr>
+<tr>
+<td><code>service-2026-11-18.tar.gz</code></td>
+<td>18/11 à 02:00</td>
+<td>48,9 Mo</td>
+<td><code>3f9a…c21e</code></td>
+<td><code>3f9a…c21e</code></td>
+</tr>
+<tr>
+<td><code>service-2026-11-19.tar.gz</code></td>
+<td>19/11 à 02:00</td>
+<td>12,4 Mo</td>
+<td><code>81d0…7b44</code></td>
+<td><code>e5c2…09af</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="document-c-main-courante-de-lincident-jeudi-19-novembre">Document C
+— Main courante de l’incident, jeudi 19 novembre</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Heure</th>
+<th>Événement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02:03</td>
+<td>Le journal de la sauvegarde signale une copie vers le stockage objet
+<strong>interrompue</strong>. Personne ne le lit.</td>
+</tr>
+<tr>
+<td>14:12</td>
+<td>Dernière demande de contact enregistrée (connue par la notification
+envoyée à l’équipe).</td>
+</tr>
+<tr>
+<td>14:20</td>
+<td>Lors d’un nettoyage, l’instance est <strong>supprimée par
+erreur</strong> (confusion de nom). Le site ne répond plus.</td>
+</tr>
+<tr>
+<td>14:22</td>
+<td>Alerte de la supervision : site injoignable.</td>
+</tr>
+<tr>
+<td>14:50</td>
+<td>Décision : reconstruire une instance et restaurer.</td>
+</tr>
+<tr>
+<td>15:05</td>
+<td>Nouvelle instance prête, connexion SSH réussie.</td>
+</tr>
+<tr>
+<td>15:20</td>
+<td>Nginx et Docker installés.</td>
+</tr>
+<tr>
+<td>15:30</td>
+<td>Archive du 19/11 téléchargée et empreinte comparée au
+manifeste.</td>
+</tr>
+<tr>
+<td>15:40</td>
+<td>Archive du 18/11 téléchargée et empreinte comparée au
+manifeste.</td>
+</tr>
+<tr>
+<td>15:55</td>
+<td>Configuration, certificats et données restaurés ; conteneurs
+relancés.</td>
+</tr>
+<tr>
+<td>16:05</td>
+<td><code>nginx -t</code> réussi, Nginx rechargé ;
+<code>curl http://127.0.0.1:8080/</code> répond.</td>
+</tr>
+<tr>
+<td>16:10</td>
+<td>Enregistrement DNS <code>A</code> modifié vers la nouvelle adresse
+IP (TTL : 3 600 s).</td>
+</tr>
+<tr>
+<td>16:40</td>
+<td>Test HTTPS depuis un téléphone en 4G : <strong>échec</strong>, son
+résolveur donne encore l’ancienne adresse.</td>
+</tr>
+<tr>
+<td>17:10</td>
+<td>Test HTTPS réussi depuis la 4G et depuis un autre réseau.</td>
+</tr>
+<tr>
+<td>17:30</td>
+<td>Compte rendu envoyé, incident clos.</td>
+</tr>
+</tbody>
+</table>
+<p>Entre le 18/11 à 02:00 et le 19/11 à 14:12, l’application avait
+enregistré <strong>37 demandes de contact</strong>.</p>
+<h3 id="questions">3. Questions</h3>
+<p><strong>1. Intégrité.</strong> Quelle archive faut-il restaurer ?
+Justifiez avec le document B. La taille de l’archive du 19/11
+suffisait-elle à la rejeter ? Que prouve une empreinte identique, et que
+ne prouve-t-elle pas ?</p>
+<p><strong>2. RPO mesuré.</strong> Calculez la perte de données réelle
+(en heures et minutes). L’objectif du document A est-il respecté ? Quel
+aurait été le RPO mesuré si l’archive du 19/11 avait été exploitable ?
+Que deviennent les 37 demandes de contact ?</p>
+<p><strong>3. RTO mesuré.</strong> À quelle heure le service est-il de
+nouveau rendu aux utilisateurs : 16:05, 17:10 ou 17:30 ? Justifiez, puis
+calculez le RTO mesuré et comparez-le à l’objectif. Quelle étape a coûté
+le plus de temps sans être indispensable ?</p>
+<p><strong>4. Tableau de reprise.</strong> Les huit étapes ci-dessous
+sont dans le désordre. Recopiez-les dans l’ordre, en indiquant pour
+chacune <strong>la preuve</strong> qu’elle est terminée (un test, une
+sortie, un constat).</p>
+<ul>
+<li>A. Mettre à jour l’enregistrement DNS.</li>
+<li>B. Télécharger une archive et comparer son empreinte au
+manifeste.</li>
+<li>C. Créer l’instance et vérifier l’accès SSH.</li>
+<li>D. Tester le site en HTTPS depuis un réseau extérieur.</li>
+<li>E. Installer Nginx et Docker.</li>
+<li>F. Restaurer configuration, certificats et données.</li>
+<li>G. Relancer les conteneurs, valider la configuration Nginx et la
+recharger.</li>
+<li>H. Tester localement les applications.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ordre</th>
+<th>Étape</th>
+<th>Preuve qu’elle est terminée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5. Améliorer.</strong> Proposez <strong>trois
+mesures</strong>. Pour chacune, dites si elle améliore le RPO, le RTO ou
+les deux, et pourquoi. Au moins une mesure doit empêcher que l’incident
+de 02:03 passe inaperçu.</p>
+<h3 id="restitution">4. Restitution</h3>
+<p>Rédigez <strong>6 à 8 lignes</strong> pour le responsable : ce qui
+s’est passé, RPO et RTO mesurés comparés aux objectifs, la cause qui a
+aggravé la perte de données, les deux améliorations prioritaires.</p>
+<blockquote>
+<p><strong>Critère de réussite.</strong> Les deux durées sont calculées
+à partir des bons instants, et chaque amélioration est reliée à
+l’objectif qu’elle sert.</p>
+</blockquote>
