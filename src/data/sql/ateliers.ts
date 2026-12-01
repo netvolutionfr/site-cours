@@ -209,6 +209,86 @@ export const ateliers: Record<string, Atelier> = {
 			},
 		],
 	},
+	'SQ04-P04-atelier-jointures': {
+		base: boutique,
+		intro:
+			"Les demandes de l'équipe portent maintenant sur plusieurs tables : une commande ne connaît que le numéro de son client, une ligne de commande que le numéro de son produit. Gardez le schéma de la base sous les yeux et suivez les clés. Avant de vérifier, notez le nombre de lignes attendu. Travaillez seul et sans IA.",
+		exercices: [
+			{
+				id: 'lire',
+				titre: '1. Lire une jointure',
+				demande:
+					"Le service client cherche les commandes de la cliente <strong>Martin</strong>. Avant d'exécuter la requête fournie : combien de lignes ? Puis repérez, dans le <code>ON</code>, la clé étrangère et la clé primaire qu'elle désigne.",
+				depart: "SELECT commandes.id, commandes.date_commande, commandes.statut\nFROM commandes\nJOIN clients ON commandes.client_id = clients.id\nWHERE clients.nom = 'Martin';",
+				attendu: "SELECT commandes.id, commandes.date_commande, commandes.statut FROM commandes JOIN clients ON commandes.client_id = clients.id WHERE clients.nom = 'Martin';",
+			},
+			{
+				id: 'sans-on',
+				titre: '2. La jointure oubliée',
+				demande:
+					"Un collègue veut le numéro de chaque commande avec le nom de son client. Sa requête est fournie. Prévoyez d'abord le nombre de lignes qu'il <strong>devrait</strong> obtenir, exécutez, puis expliquez le nombre affiché. Corrigez enfin sa requête.",
+				depart: 'SELECT commandes.id, clients.nom\nFROM commandes\nJOIN clients;',
+				attendu: 'SELECT commandes.id, clients.nom FROM commandes JOIN clients ON commandes.client_id = clients.id;',
+				indices: ["144, c'est 12 × 12 : chaque commande associée à chacun des clients.", 'Sans ON, le SGBD ne sait pas quelles lignes vont ensemble.'],
+			},
+			{
+				id: 'preparation',
+				titre: '3. Où livrer ?',
+				demande:
+					'Le préparateur veut les commandes <strong>en préparation</strong> avec le <strong>nom</strong> et la <strong>ville</strong> du client : numéro de commande, nom, ville.',
+				attendu: "SELECT commandes.id, clients.nom, clients.ville FROM commandes JOIN clients ON commandes.client_id = clients.id WHERE commandes.statut = 'en préparation';",
+				indices: ['Le statut est dans commandes, le nom et la ville dans clients.', 'Une colonne présente dans les deux tables (id) se préfixe : commandes.id.'],
+			},
+			{
+				id: 'alias',
+				titre: '4. Des noms plus courts',
+				demande:
+					'La responsable marketing prépare une opération à <strong>Lille</strong> : numéro et date des commandes passées par des clients lillois, avec le prénom du client. Écrivez la requête avec des <strong>alias</strong> (<code>commandes AS c</code>, <code>clients AS cl</code>).',
+				attendu: "SELECT c.id, c.date_commande, cl.prenom FROM commandes AS c JOIN clients AS cl ON c.client_id = cl.id WHERE cl.ville = 'Lille';",
+				indices: ["Un alias se déclare dans FROM ou JOIN, puis s'utilise partout : c.id, cl.ville.", 'Léa Martin a passé deux commandes : elle apparaît deux fois.'],
+			},
+			{
+				id: 'contenu',
+				titre: "5. Le contenu d'une commande",
+				demande: 'Une cliente conteste la commande <strong>n° 5</strong>. Affichez le <strong>nom</strong> de chaque produit commandé, la quantité et le prix unitaire.',
+				attendu: 'SELECT produits.nom, lignes_commande.quantite, lignes_commande.prix_unitaire FROM lignes_commande JOIN produits ON lignes_commande.produit_id = produits.id WHERE lignes_commande.commande_id = 5;',
+				indices: ["Le contenu d'une commande est dans lignes_commande ; le nom du produit, dans produits.", 'Pas besoin de la table commandes : le numéro 5 est déjà dans lignes_commande.'],
+			},
+			{
+				id: 'arras',
+				titre: '6. Compter à travers deux tables',
+				demande: "Combien de commandes ont été passées par des clients d'<strong>Arras</strong> ? Une seule valeur.",
+				attendu: "SELECT COUNT(*) FROM commandes JOIN clients ON commandes.client_id = clients.id WHERE clients.ville = 'Arras';",
+				indices: ["Jointure d'abord, agrégat ensuite : le WHERE choisit les lignes jointes, COUNT les compte."],
+			},
+			{
+				id: 'consoles',
+				titre: '7. Trois tables',
+				demande:
+					'La gérante veut savoir <strong>quand</strong> elle a vendu des <strong>consoles</strong> : date de la commande, nom de la console et statut, par date croissante. Les commandes <strong>annulées</strong> ne comptent pas.',
+				attendu: "SELECT commandes.date_commande, produits.nom, commandes.statut FROM lignes_commande JOIN produits ON lignes_commande.produit_id = produits.id JOIN commandes ON lignes_commande.commande_id = commandes.id WHERE produits.categorie = 'console' AND commandes.statut <> 'annulée' ORDER BY commandes.date_commande;",
+				ordre: true,
+				indices: ['La catégorie est dans produits, la date et le statut dans commandes : lignes_commande les relie.', 'Deux JOIN … ON à la suite, un par clé étrangère.', "Cinq lignes ? Une commande annulée s'est glissée."],
+			},
+			{
+				id: 'defi',
+				titre: '8. Défi de sortie',
+				demande:
+					'Pour cibler une publicité, la gérante veut la liste des <strong>villes</strong> où elle a vendu au moins une <strong>console</strong>, commandes annulées exclues, <strong>sans doublon</strong>.',
+				attendu: "SELECT DISTINCT clients.ville FROM clients JOIN commandes ON commandes.client_id = clients.id JOIN lignes_commande ON lignes_commande.commande_id = commandes.id JOIN produits ON lignes_commande.produit_id = produits.id WHERE produits.categorie = 'console' AND commandes.statut <> 'annulée';",
+				indices: ['Quatre tables : de la ville (clients) à la catégorie (produits), suivez les clés une à une.', 'Douai apparaît ? Relisez la demande sur les commandes annulées.'],
+				defi: true,
+			},
+			{
+				id: 'ca-livre',
+				titre: "Extension. Chiffre d'affaires",
+				demande:
+					'Quel est le <strong>montant total</strong> des commandes <strong>livrées</strong> ? Pour chaque ligne de commande : quantité × prix unitaire, le tout additionné.',
+				attendu: "SELECT SUM(lignes_commande.quantite * lignes_commande.prix_unitaire) FROM lignes_commande JOIN commandes ON lignes_commande.commande_id = commandes.id WHERE commandes.statut = 'livrée';",
+				indices: ['Le statut est dans commandes, les montants dans lignes_commande.', 'Même calcul que le défi Switch de la semaine dernière, sur les lignes jointes.'],
+			},
+		],
+	},
 };
 
 export const titresAtelier = (nom: string) =>
