@@ -1,0 +1,325 @@
+<section id="après-lattaque" class="slide title">
+<h2>Après l’attaque</h2>
+<h3 id="conséquences-obligations-et-preuves">Conséquences, obligations
+et preuves</h3>
+</section>
+<section id="objectifs" class="slide concept">
+<h2>Objectifs</h2>
+<ul>
+<li><strong>Reconnaître</strong> une violation de données à caractère
+personnel.</li>
+<li><strong>Dire qui prévenir</strong>, dans quel délai : registre,
+CNIL, personnes concernées.</li>
+<li><strong>Conserver les preuves</strong> au lieu de les effacer en
+réparant.</li>
+</ul>
+<p><strong>Prérequis :</strong> les cinq mots d’un incident (partie 1),
+le RGPD (séquence 2), l’empreinte (séquence 3), le hachage des mots de
+passe (séquence 4).</p>
+</section>
+<section id="message-4-le-fichier-est-en-vente" class="slide concept" data-layout="visual-right">
+<h2>Message 4 : le fichier est en vente</h2>
+<p><strong>Lundi, 9 h 30.</strong> Sur un forum, une annonce :</p>
+<p>« Base clients d’une boutique de jeux rétro, <strong>1 840
+comptes</strong> : nom, prénom, courriel, ville, date d’inscription,
+<strong>mot de passe en MD5</strong>. Échantillon gratuit ci-dessous.
+»</p>
+<p>Dans l’échantillon, la gérante reconnaît <strong>Léa Martin, de
+Lille</strong>, cliente depuis 2025.</p>
+<p><strong>Que doit-elle faire, et dans quel ordre ?</strong></p>
+<figure>
+<img role="img" aria-label="Un cadenas ouvert." src="data:image/svg+xml;base64,PHN2ZyBpZD0iZW1vamkiIHZpZXdCb3g9IjAgMCA3MiA3MiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZyBpZD0iY29sb3IiPgogICAgPHBvbHlnb24gZmlsbD0iI0ZDRUEyQiIgc3Ryb2tlPSJub25lIiBwb2ludHM9IjUzLDMyLjI5NjkgNTQuODc1LDMyLjI5NjkgNTQuODc1LDU5LjE3MTkgMTYuODc1LDU5LjE3MTkgMTYuODc1LDMyLjI5NjkgMTguNzUsMzIuMjk2OSIvPgogICAgPHBvbHlnb24gZmlsbD0iI0YxQjMxQyIgc3Ryb2tlPSJub25lIiBwb2ludHM9IjU0LjQzMDIsMzIuNDkzIDM1LjY2LDU4Ljk5NDQgNTQuOTY3NSw1OC45OTQ0Ii8+CiAgICA8cGF0aCBmaWxsPSIjRDBDRkNFIiBzdHJva2U9IiNEMENGQ0UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNDYuMDY0MSwzMS44MTY3IGwwLjIxMDItMi45MDJjMC40NzY2LTYuOTg1Mi00LjgyOTktMTIuNjgyOS0xMC41MTQyLTEyLjQ5MzRjLTQuNjcyNSwwLjE1NTgtOC42MTU3LDQuMjg0Ni05LjgyODIsOS4zMDFsLTQuMDUwMy0wLjkwMjYgYzEuNjYxNS02LjY5MTYsNy4yMTg5LTEyLjIyMDcsMTMuODExOC0xMi40MjgxYzcuOTY5Ny0wLjI1MDcsMTUuNDA5OCw3LjI4NDcsMTQuNzQxNiwxNi41MjNsLTAuMjQyNSwyLjkwMiIvPgogIDwvZz4KICA8ZyBpZD0iaGFpciIvPgogIDxnIGlkPSJza2luIi8+CiAgPGcgaWQ9InNraW4tc2hhZG93Ii8+CiAgPGcgaWQ9ImxpbmUiPgogICAgPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLXdpZHRoPSIyIiBwb2ludHM9IjUzLDMyLjI1IDU0Ljg3NSwzMi4yNSA1NC44NzUsNTkuMTI1IDE2Ljg3NSw1OS4xMjUgMTYuODc1LDMyLjI1IDE4Ljc1LDMyLjI1Ii8+CiAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik00Ni4yNzQzLDI4LjkxNDZjMC40NzY2LTYuOTg1Mi00LjgyOTktMTIuNjgyOS0xMC41MTQyLTEyLjQ5MzRjLTQuNjcyNSwwLjE1NTgtOC42MTU3LDQuMjg0Ni05LjgyODIsOS4zMDFsLTQuMDUwMy0wLjkwMjYgYzEuNjYxNS02LjY5MTYsNy4yMTg5LTEyLjIyMDcsMTMuODExOC0xMi40MjgxYzcuOTY5Ny0wLjI1MDcsMTUuNDA5OCw3LjI4NDcsMTQuNzQxNiwxNi41MjMiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Un cadenas ouvert." />
+<figcaption aria-hidden="true">Un cadenas ouvert.</figcaption>
+</figure>
+</section>
+<section id="les-conséquences-pour-la-boutique" class="slide compare">
+<h2>Les conséquences pour la boutique</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Conséquence</th>
+<th>Dans ce cas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Technique</strong></td>
+<td>Trouver la faille, la fermer, vérifier ce qui a été copié</td>
+</tr>
+<tr>
+<td><strong>Financière</strong></td>
+<td>Temps passé, prestataire, ventes perdues, sanction possible</td>
+</tr>
+<tr>
+<td><strong>Juridique</strong></td>
+<td>Des données personnelles divulguées : des obligations RGPD</td>
+</tr>
+<tr>
+<td><strong>Image</strong></td>
+<td>Des clients hameçonnés au nom de la boutique, des avis négatifs</td>
+</tr>
+</tbody>
+</table>
+<p>Les clients aussi subissent l’attaque : hameçonnage ciblé, comptes
+ouverts ailleurs avec le même mot de passe.</p>
+</section>
+<section id="une-violation-de-données-à-caractère-personnel" class="slide definition">
+<h2>Une violation de données à caractère personnel</h2>
+<p>Un incident de sécurité qui entraîne, accidentellement ou non, la
+<strong>destruction</strong>, la <strong>perte</strong>,
+l’<strong>altération</strong>, la <strong>divulgation</strong> de
+données personnelles, ou un <strong>accès</strong> non autorisé à ces
+données (RGPD, article 4).</p>
+<table>
+<thead>
+<tr>
+<th>Ce qui arrive aux données</th>
+<th>Critère atteint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perdues, détruites</td>
+<td><strong>D</strong></td>
+</tr>
+<tr>
+<td>Modifiées</td>
+<td><strong>I</strong></td>
+</tr>
+<tr>
+<td>Lues, copiées, divulguées</td>
+<td><strong>C</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Une base supprimée par erreur, <strong>sans sauvegarde</strong>, est
+aussi une violation.</p>
+</section>
+<section id="trois-obligations-selon-le-risque" class="slide compare">
+<h2>Trois obligations, selon le risque</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Obligation</th>
+<th>Quand</th>
+<th>Délai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inscrire au <strong>registre des violations</strong></td>
+<td><strong>Toujours</strong>, même une violation sans gravité</td>
+<td>Au fil de l’eau</td>
+</tr>
+<tr>
+<td><strong>Notifier la CNIL</strong></td>
+<td>Sauf si la violation ne présente <strong>aucun risque</strong>
+probable pour les personnes</td>
+<td><strong>72 heures</strong> au plus</td>
+</tr>
+<tr>
+<td><strong>Informer les personnes</strong></td>
+<td>Si le risque pour elles est <strong>élevé</strong></td>
+<td>Dans les meilleurs délais</td>
+</tr>
+</tbody>
+</table>
+<p>C’est la boutique, <strong>responsable du traitement</strong>, qui
+notifie. Son prestataire doit la prévenir, mais ne notifie pas à sa
+place.</p>
+</section>
+<section id="à-partir-de-quand-courent-les-72-heures" class="slide question">
+<h2>À partir de quand courent les 72 heures ?</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Instant</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendredi, 3 h 14</td>
+<td>Une requête exporte la table des clients</td>
+</tr>
+<tr>
+<td>Lundi, 8 h 10</td>
+<td>Une cliente signale un courriel suspect qui cite son mot de
+passe</td>
+</tr>
+<tr>
+<td>Lundi, 9 h 30</td>
+<td>La gérante trouve l’annonce et reconnaît ses clients</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-prise-de-connaissance" class="slide definition">
+<h2>La prise de connaissance</h2>
+<p>Les 72 heures courent à partir du moment où la boutique a une
+<strong>certitude raisonnable</strong> qu’un incident a compromis des
+données personnelles.</p>
+<ul>
+<li>Vendredi 3 h 14 : personne ne le sait encore.</li>
+<li>Lundi 8 h 10 : un <strong>indice</strong>, qui oblige à vérifier
+vite.</li>
+<li>Lundi 9 h 30 : la <strong>certitude raisonnable</strong>. Échéance :
+<strong>jeudi, 9 h 30</strong>.</li>
+</ul>
+<p>On peut notifier <strong>en plusieurs fois</strong> : une première
+notification dans le délai, des compléments ensuite. Attendre de tout
+savoir n’est pas une excuse.</p>
+</section>
+<section id="ce-que-la-notification-doit-dire" class="slide compare">
+<h2>Ce que la notification doit dire</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rubrique</th>
+<th>Pour la boutique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature de la violation</td>
+<td>Copie de la table des clients, divulgation sur un forum</td>
+</tr>
+<tr>
+<td>Catégories et nombre de personnes</td>
+<td>Clients, environ 1 840</td>
+</tr>
+<tr>
+<td>Catégories de données</td>
+<td>Identité, courriel, ville, empreinte du mot de passe</td>
+</tr>
+<tr>
+<td>Conséquences probables</td>
+<td>Hameçonnage ciblé, comptes ouverts ailleurs</td>
+</tr>
+<tr>
+<td>Mesures prises ou prévues</td>
+<td>Faille corrigée, mots de passe réinitialisés, clients informés</td>
+</tr>
+<tr>
+<td>Contact</td>
+<td>La personne à joindre à la boutique</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="réparer-sans-effacer-les-preuves" class="slide warning">
+<h2>Réparer sans effacer les preuves</h2>
+<p>Le réflexe « on remet tout au propre » détruit ce qui prouve
+l’attaque.</p>
+<ul>
+<li><strong>Copier les journaux</strong> avant toute réinstallation, et
+calculer leur <strong>empreinte</strong>.</li>
+<li><strong>Capturer l’annonce</strong> : page, adresse, date et
+heure.</li>
+<li><strong>Dater</strong> chaque action dans un journal de crise.</li>
+</ul>
+<p>Avec ces preuves : <strong>porter plainte</strong> (police,
+gendarmerie ou procureur), notifier, et se faire aider par
+<strong>cybermalveillance.gouv.fr</strong>.</p>
+</section>
+<section id="qui-fait-quoi" class="slide compare">
+<h2>Qui fait quoi</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Acteur</th>
+<th>Son rôle pour la boutique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CNIL</strong></td>
+<td>Reçoit la notification, peut contrôler et sanctionner</td>
+</tr>
+<tr>
+<td><strong>cybermalveillance.gouv.fr</strong></td>
+<td>Aide les victimes : diagnostic, prestataires de proximité</td>
+</tr>
+<tr>
+<td><strong>Police, gendarmerie</strong></td>
+<td>Reçoivent la plainte, enquêtent</td>
+</tr>
+<tr>
+<td><strong>ANSSI</strong></td>
+<td>Protège surtout l’État et les opérateurs importants ; publie des
+guides</td>
+</tr>
+<tr>
+<td><strong>Le prestataire</strong></td>
+<td>Prévient la boutique, corrige, fournit les journaux</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="en-demi-groupe-72-heures-pour-réagir" class="slide activity">
+<h2>En demi-groupe : 72 heures pour réagir</h2>
+<p><strong>Seul · sur papier ou sur poste · une heure</strong></p>
+<p><strong>À produire :</strong> le dossier de la violation, la
+chronologie des actions avec leurs preuves, la notification à la
+CNIL.</p>
+<ol type="1">
+<li>Ouvrir la fiche « 72 heures pour réagir » sur le site.</li>
+<li>Lire les quatre documents de lundi matin.</li>
+<li>Qualifier, dater, ordonner, notifier.</li>
+</ol>
+</section>
+<section id="à-retenir" class="slide summary">
+<h2>À retenir</h2>
+<table>
+<thead>
+<tr>
+<th>Notion</th>
+<th>En une phrase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Violation</td>
+<td>Données perdues, modifiées, lues ou divulguées</td>
+</tr>
+<tr>
+<td>Registre</td>
+<td>Toujours, même sans gravité</td>
+</tr>
+<tr>
+<td>CNIL</td>
+<td>72 h après la prise de connaissance</td>
+</tr>
+<tr>
+<td>Personnes</td>
+<td>Informées si le risque est élevé</td>
+</tr>
+<tr>
+<td>Preuves</td>
+<td>Journaux empreintés, annonce capturée</td>
+</tr>
+</tbody>
+</table>
+<p>Pictogrammes : OpenMoji, licence CC BY-SA 4.0.</p>
+</section>

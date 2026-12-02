@@ -2477,6 +2477,128 @@
    ]
   },
   {
+   "slug": "sio/1sio-bloc3/SQ05-P02-activite-72-heures",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc3",
+   "sequence": "sio/1sio-bloc3/SQ05",
+   "titre": "72 heures pour réagir",
+   "sousTitre": "Activité — qualifier une violation de données, ordonner la réponse, notifier",
+   "nature": "Activité",
+   "date": "2026-12-03",
+   "pdf": "/sio/1sio-bloc3/SQ05-P02-activite-72-heures.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "consignes",
+     "text": "Consignes"
+    },
+    {
+     "depth": 3,
+     "slug": "documents-lundi-30-novembre-à-la-boutique",
+     "text": "Documents — Lundi 30 novembre, à la boutique"
+    },
+    {
+     "depth": 4,
+     "slug": "document-a-courriel-dune-cliente-lundi-8-h-10",
+     "text": "Document A — Courriel d’une cliente, lundi 8 h 10"
+    },
+    {
+     "depth": 4,
+     "slug": "document-b-annonce-trouvée-sur-un-forum-lundi-9-h-30",
+     "text": "Document B — Annonce trouvée sur un forum, lundi 9 h 30"
+    },
+    {
+     "depth": 4,
+     "slug": "document-c-message-du-prestataire-qui-gère-le-site-lundi-10-h-05",
+     "text": "Document C — Message du prestataire qui gère le site, lundi 10 h 05"
+    },
+    {
+     "depth": 4,
+     "slug": "document-d-extrait-du-journal-du-serveur-web",
+     "text": "Document D — Extrait du journal du serveur web"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-1-qualifier-la-violation",
+     "text": "Étape 1 — Qualifier la violation"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-2-le-compte-à-rebours",
+     "text": "Étape 2 — Le compte à rebours"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-3-ordonner-la-réponse",
+     "text": "Étape 3 — Ordonner la réponse"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-4-notifier-la-cnil",
+     "text": "Étape 4 — Notifier la CNIL"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-5-prévenir-les-clients",
+     "text": "Étape 5 — Prévenir les clients"
+    },
+    {
+     "depth": 3,
+     "slug": "vérification-avant-de-terminer",
+     "text": "Vérification avant de terminer"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-1",
+     "text": "Étape 1"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-2",
+     "text": "Étape 2"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-3",
+     "text": "Étape 3"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-4",
+     "text": "Étape 4"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-5",
+     "text": "Étape 5"
+    }
+   ]
+  },
+  {
+   "slug": "sio/1sio-bloc3/SQ05-P02-slides-obligations-preuves",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc3",
+   "sequence": "sio/1sio-bloc3/SQ05",
+   "titre": "Après l'attaque",
+   "sousTitre": "Conséquences, obligations et preuves",
+   "nature": "Diaporama",
+   "date": "2026-12-03",
+   "pdf": "/sio/1sio-bloc3/SQ05-P02-slides-obligations-preuves.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "conséquences-obligations-et-preuves",
+     "text": "Conséquences, obligations et preuves"
+    }
+   ]
+  },
+  {
    "slug": "sio/1sio-bloc3/SQ05-support-eleve",
    "matiere": "sio",
    "classe": "1sio",
@@ -2524,6 +2646,31 @@
      "depth": 4,
      "slug": "entraînement-les-incidents-du-lundi",
      "text": "Entraînement — Les incidents du lundi"
+    },
+    {
+     "depth": 3,
+     "slug": "partie-2-après-lattaque-conséquences-et-obligations",
+     "text": "Partie 2 — Après l’attaque : conséquences et obligations"
+    },
+    {
+     "depth": 4,
+     "slug": "une-violation-de-données-à-caractère-personnel",
+     "text": "Une violation de données à caractère personnel"
+    },
+    {
+     "depth": 4,
+     "slug": "trois-obligations-selon-le-risque",
+     "text": "Trois obligations, selon le risque"
+    },
+    {
+     "depth": 4,
+     "slug": "conserver-les-preuves",
+     "text": "Conserver les preuves"
+    },
+    {
+     "depth": 4,
+     "slug": "activité-72-heures-pour-réagir",
+     "text": "Activité — 72 heures pour réagir"
     },
     {
      "depth": 3,
@@ -3234,9 +3381,9 @@
    "rubrique": "fil-rouge",
    "sequence": "sio/2sisr-fil-rouge/",
    "titre": "Serveur perdu : rétablir le service et mesurer la reprise",
-   "sousTitre": "Continuité pédagogique · mardi 1er décembre 2026 · Bloc 2",
+   "sousTitre": "Continuité pédagogique du 1er décembre · en classe le lundi 7 décembre 2026",
    "nature": "Activité",
-   "date": "2026-12-01",
+   "date": "2026-12-07",
    "pdf": "/sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel.pdf",
    "pieces": [],
    "brut": null,
@@ -3285,7 +3432,7 @@
    "rubrique": "fil-rouge",
    "sequence": "sio/2sisr-fil-rouge/",
    "titre": "Sauvegarde terminée… vraiment ?",
-   "sousTitre": "Continuité pédagogique · mercredi 2 décembre 2026 · Bloc 2",
+   "sousTitre": "Continuité pédagogique du 2 décembre · en classe le mardi 8 décembre 2026",
    "nature": "Activité",
    "date": "2026-12-02",
    "pdf": "/sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel.pdf",
@@ -4157,7 +4304,9 @@
    "supports": [
     "sio/1sio-bloc3/SQ05-support-eleve",
     "sio/1sio-bloc3/SQ05-P01-slides-menaces-services-en-ligne",
-    "sio/1sio-bloc3/SQ05-P01-activite-trois-incidents"
+    "sio/1sio-bloc3/SQ05-P01-activite-trois-incidents",
+    "sio/1sio-bloc3/SQ05-P02-slides-obligations-preuves",
+    "sio/1sio-bloc3/SQ05-P02-activite-72-heures"
    ]
   },
   {
@@ -4199,7 +4348,7 @@
    "code": "",
    "titre": "Fil rouge",
    "debut": "2026-10-05",
-   "fin": "2026-12-02",
+   "fin": "2026-12-07",
    "supports": [
     "sio/2sisr-fil-rouge/p03-dns-incident-e7-distanciel",
     "sio/2sisr-fil-rouge/p04-dns-zone-diagnostic-distanciel",
@@ -4215,8 +4364,8 @@
     "sio/2sisr-fil-rouge/p10-repartition-nginx-upstream",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite-slides",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite",
-    "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
-    "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel"
+    "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel",
+    "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel"
    ]
   }
  ]

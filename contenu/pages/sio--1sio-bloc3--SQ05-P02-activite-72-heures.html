@@ -1,0 +1,545 @@
+<div class="sequence-overview">
+<section id="objectifs" class="objectives">
+<h3>Objectifs</h3>
+<ul>
+<li>Reconnaître une violation de données et évaluer le risque pour les
+personnes.</li>
+<li>Dater la prise de connaissance et l’échéance de notification.</li>
+<li>Ordonner la réponse en conservant les preuves, puis rédiger la
+notification.</li>
+</ul>
+</section>
+<section id="prérequis" class="prerequisites">
+<h3>Prérequis</h3>
+<ul>
+<li>Le cours « Après l’attaque » : violation, registre, CNIL,
+preuves.</li>
+<li>Le hachage des mots de passe et le sel (séquence 4).</li>
+<li>L’empreinte d’un fichier comme preuve (séquence 3).</li>
+</ul>
+</section>
+<section id="sommaire" class="outline">
+<h3>Sommaire</h3>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documents</td>
+<td>Lundi matin à la boutique</td>
+</tr>
+<tr>
+<td>Étape 1</td>
+<td>Qualifier la violation</td>
+</tr>
+<tr>
+<td>Étape 2</td>
+<td>Le compte à rebours</td>
+</tr>
+<tr>
+<td>Étape 3</td>
+<td>Ordonner la réponse</td>
+</tr>
+<tr>
+<td>Étape 4</td>
+<td>Notifier la CNIL</td>
+</tr>
+<tr>
+<td>Étape 5</td>
+<td>Prévenir les clients</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<h3 id="consignes">Consignes</h3>
+<p><strong>Seul, sur papier ou dans un document texte, une
+heure.</strong> Gardez les numéros des étapes. IA interdite : toutes les
+informations utiles sont dans les documents et dans le cours.</p>
+<div class="callout info">
+<p><strong>Info</strong></p>
+<p>La boutique, ses clients et le forum sont fictifs. Les clients sont
+ceux de la base que vous interrogez en SQL au Bloc 1.</p>
+</div>
+<h3 id="documents-lundi-30-novembre-à-la-boutique">Documents — Lundi 30
+novembre, à la boutique</h3>
+<h4 id="document-a-courriel-dune-cliente-lundi-8-h-10">Document A —
+Courriel d’une cliente, lundi 8 h 10</h4>
+<blockquote>
+<p>Bonjour,</p>
+<p>J’ai reçu ce matin un courriel « de votre boutique » qui me demande
+de confirmer ma carte bancaire pour débloquer une commande. Il
+connaissait mon nom, ma ville, et même mon mot de passe
+<code>Lille2025</code>, que j’utilise chez vous… et pour ma messagerie.
+Est-ce normal ?</p>
+<p>Léa Martin, Lille</p>
+</blockquote>
+<h4 id="document-b-annonce-trouvée-sur-un-forum-lundi-9-h-30">Document B
+— Annonce trouvée sur un forum, lundi 9 h 30</h4>
+<blockquote>
+<p><strong>[VENTE] Base clients boutique jeux rétro — 1 840
+comptes</strong></p>
+<p>Nom, prénom, courriel, ville, date d’inscription, mot de passe en MD5
+(sans sel, ça se casse en quelques secondes). 300 € en cryptomonnaie.
+Échantillon gratuit :</p>
+</blockquote>
+<pre class="text"><code>1;Martin;Léa;lea.martin@exemple.fr;Lille;2025-03-12;8e1bb18568f1e6f5545812eac639733d
+2;Bernard;Hugo;hugo.bernard@exemple.fr;Arras;2025-06-02;015059aed7b1a1af754b69425877a863
+5;Robert;Chloé;chloe.robert@exemple.fr;Lens;2026-02-03;b8f5ba60f3f7eb55c17220d4055a4ab0</code></pre>
+<p>La gérante reconnaît trois de ses clients.</p>
+<h4 id="document-c-message-du-prestataire-qui-gère-le-site-lundi-10-h-05">Document
+C — Message du prestataire qui gère le site, lundi 10 h 05</h4>
+<blockquote>
+<p>J’ai regardé : l’extension du formulaire de contact n’était pas à
+jour, une faille a été publiée il y a trois semaines. Dans le journal du
+serveur, vendredi à 3 h 14, une requête a téléchargé toute la table des
+clients.</p>
+<p>Je vous propose : cet après-midi, je réinstalle le serveur
+proprement, avec l’extension à jour, et je vide les journaux, ils
+prennent beaucoup de place. Pour les mots de passe, ils sont en MD5, ça
+devrait aller. Je vous envoie mon rapport complet d’ici une semaine.</p>
+</blockquote>
+<h4 id="document-d-extrait-du-journal-du-serveur-web">Document D —
+Extrait du journal du serveur web</h4>
+<pre class="text"><code>203.0.113.47 - - [27/Nov/2026:03:13:58 +0100] &quot;GET /modules/contact/ HTTP/1.1&quot; 200 5120
+203.0.113.47 - - [27/Nov/2026:03:14:07 +0100] &quot;GET /modules/contact/export.php?table=clients HTTP/1.1&quot; 200 412866</code></pre>
+<h3 id="étape-1-qualifier-la-violation">Étape 1 — Qualifier la
+violation</h3>
+<p><strong>1.</strong> S’agit-il d’une violation de données à caractère
+personnel ? Citez le mot de la définition qui correspond, et le critère
+atteint (D, I, C ou P).</p>
+<p><br />
+<br />
+</p>
+<p><strong>2.</strong> Quelles données sont concernées, et combien de
+personnes ?</p>
+<p><br />
+<br />
+</p>
+<p><strong>3.</strong> Le prestataire écrit « ils sont en MD5, ça
+devrait aller ». Avec ce que vous savez du hachage (séquence 4), a-t-il
+raison ? Que peut faire l’acheteur de la base avec le mot de passe de
+Léa Martin ?</p>
+<p><br />
+<br />
+<br />
+</p>
+<p><strong>4.</strong> Le risque pour les clients est-il faible ou élevé
+? Déduisez-en les trois obligations de la boutique : registre, CNIL,
+clients.</p>
+<p><br />
+<br />
+<br />
+</p>
+<h3 id="étape-2-le-compte-à-rebours">Étape 2 — Le compte à rebours</h3>
+<p><strong>5.</strong> À quel instant la boutique a-t-elle « pris
+connaissance » de la violation ? Pourquoi pas vendredi à 3 h 14 ?
+Pourquoi pas lundi à 8 h 10 ?</p>
+<p><br />
+<br />
+<br />
+</p>
+<p><strong>6.</strong> Quelle est l’échéance de la notification à la
+CNIL (jour et heure) ? Le rapport complet du prestataire arrivera dans
+une semaine : faut-il l’attendre ?</p>
+<p><br />
+<br />
+</p>
+<h3 id="étape-3-ordonner-la-réponse">Étape 3 — Ordonner la réponse</h3>
+<p><strong>7.</strong> Placez chaque action dans une colonne du tableau.
+Pour chaque action retenue, indiquez la <strong>trace</strong> qui
+prouvera qu’elle a été faite. Trois actions sont à ne pas faire : dites
+pourquoi.</p>
+<table>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 95%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Lettre</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">A</td>
+<td style="text-align: left;">Copier les journaux du serveur sur un
+support externe et calculer leur empreinte</td>
+</tr>
+<tr>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">Capturer l’annonce du forum : page,
+adresse, date et heure</td>
+</tr>
+<tr>
+<td style="text-align: center;">C</td>
+<td style="text-align: left;">Mettre à jour l’extension vulnérable</td>
+</tr>
+<tr>
+<td style="text-align: center;">D</td>
+<td style="text-align: left;">Réinstaller le serveur et vider les
+journaux pour libérer de la place</td>
+</tr>
+<tr>
+<td style="text-align: center;">E</td>
+<td style="text-align: left;">Notifier la violation à la CNIL</td>
+</tr>
+<tr>
+<td style="text-align: center;">F</td>
+<td style="text-align: left;">Réinitialiser les mots de passe de tous
+les clients</td>
+</tr>
+<tr>
+<td style="text-align: center;">G</td>
+<td style="text-align: left;">Prévenir les clients par courriel</td>
+</tr>
+<tr>
+<td style="text-align: center;">H</td>
+<td style="text-align: left;">Porter plainte</td>
+</tr>
+<tr>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;">Inscrire la violation au registre des
+violations</td>
+</tr>
+<tr>
+<td style="text-align: center;">J</td>
+<td style="text-align: left;">Payer le vendeur pour qu’il retire
+l’annonce</td>
+</tr>
+<tr>
+<td style="text-align: center;">K</td>
+<td style="text-align: left;">Attendre le rapport complet du prestataire
+pour notifier la CNIL</td>
+</tr>
+<tr>
+<td style="text-align: center;">L</td>
+<td style="text-align: left;">Ouvrir un journal de crise : chaque
+action, sa date, son auteur</td>
+</tr>
+<tr>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Demander conseil sur
+cybermalveillance.gouv.fr</td>
+</tr>
+</tbody>
+</table>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lundi, tout de suite</th>
+<th>Lundi, dans la journée</th>
+<th>Avant l’échéance</th>
+<th>À ne pas faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+</td>
+<td><br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+</td>
+<td><br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+</td>
+<td><br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>8.</strong> Pourquoi l’action A doit-elle être faite
+<strong>avant</strong> l’action C ?</p>
+<p><br />
+<br />
+</p>
+<h3 id="étape-4-notifier-la-cnil">Étape 4 — Notifier la CNIL</h3>
+<p><strong>9.</strong> Rédigez la première notification de la boutique,
+rubrique par rubrique. Ce que vous ne savez pas encore s’écrit « à
+compléter ».</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rubrique</th>
+<th>Réponse de la boutique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date et heure de la violation</td>
+<td><br />
+<br />
+</td>
+</tr>
+<tr>
+<td>Date et heure de la prise de connaissance</td>
+<td><br />
+<br />
+</td>
+</tr>
+<tr>
+<td>Nature de la violation</td>
+<td><br />
+<br />
+</td>
+</tr>
+<tr>
+<td>Catégories et nombre approximatif de personnes</td>
+<td><br />
+<br />
+</td>
+</tr>
+<tr>
+<td>Catégories de données</td>
+<td><br />
+<br />
+</td>
+</tr>
+<tr>
+<td>Conséquences probables pour les personnes</td>
+<td><br />
+<br />
+</td>
+</tr>
+<tr>
+<td>Mesures prises</td>
+<td><br />
+<br />
+</td>
+</tr>
+<tr>
+<td>Mesures prévues</td>
+<td><br />
+<br />
+</td>
+</tr>
+<tr>
+<td>Information des personnes : oui ou non, pourquoi</td>
+<td><br />
+<br />
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="étape-5-prévenir-les-clients">Étape 5 — Prévenir les
+clients</h3>
+<p><strong>10.</strong> Rédigez en 6 à 8 lignes le courriel envoyé aux
+clients : ce qui s’est passé, les données concernées, ce que la boutique
+a fait, ce que le client doit faire, qui contacter. Le message doit être
+clair pour quelqu’un qui ne connaît rien à l’informatique.</p>
+<p><br />
+<br />
+<br />
+<br />
+</p>
+<p><strong>Pour aller plus loin.</strong> Les mêmes faits, mais la base
+contenait des mots de passe hachés avec un algorithme lent et salé, et
+aucune adresse de courriel. Que change chacune des trois obligations
+?</p>
+<h3 id="vérification-avant-de-terminer">Vérification avant de
+terminer</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Je sais citer le mot de la
+définition qui fait de ce cas une violation de données.</label></li>
+<li><label><input type="checkbox"></input>J’ai daté la prise de connaissance
+et l’échéance de notification, en justifiant.</label></li>
+<li><label><input type="checkbox"></input>Chaque action retenue a sa trace ;
+j’ai expliqué les trois actions à ne pas faire.</label></li>
+<li><label><input type="checkbox"></input>Ma notification remplit toutes les
+rubriques, même par « à compléter ».</label></li>
+<li><label><input type="checkbox"></input>Mon courriel aux clients dit ce
+qu’ils doivent faire.</label></li>
+</ul>
+<details class="corriges"><summary>Corrigés — à ouvrir après avoir cherché</summary>
+<h3 id="étape-1">Étape 1</h3>
+<ol type="1">
+<li>Oui : une <strong>divulgation</strong> et un <strong>accès non
+autorisé</strong> à des données personnelles (la table a été copiée,
+elle est mise en vente). Critère principal : <strong>C</strong>.</li>
+<li>Nom, prénom, courriel, ville, date d’inscription, empreinte du mot
+de passe ; environ <strong>1 840 clients</strong>.</li>
+<li>Non. MD5 est <strong>rapide</strong> et <strong>sans sel</strong> :
+deux mots de passe identiques ont la même empreinte, et les mots de
+passe courants se retrouvent dans des tables d’empreintes précalculées
+ou en quelques secondes d’essais. Le mot de passe de Léa Martin est
+retrouvé ; comme elle le <strong>réutilise</strong>, l’acheteur peut
+ouvrir sa messagerie, puis réinitialiser ses autres comptes.</li>
+<li><strong>Élevé</strong> : courriels et mots de passe exploitables
+permettent l’hameçonnage ciblé (déjà constaté, document A) et
+l’ouverture d’autres comptes. Donc : registre (toujours), CNIL (sous 72
+h), clients (dans les meilleurs délais).</li>
+</ol>
+<h3 id="étape-2">Étape 2</h3>
+<ol start="5" type="1">
+<li><strong>Lundi 30/11 à 9 h 30</strong> : l’annonce et l’échantillon
+donnent une certitude raisonnable. Vendredi 3 h 14, personne ne le sait.
+Lundi 8 h 10, c’est un indice à vérifier immédiatement, pas encore une
+certitude ; accepter 8 h 10 si l’élève choisit la prudence et le
+justifie.</li>
+<li><strong>Jeudi 3/12 à 9 h 30</strong>. Non : on notifie dans le délai
+avec ce que l’on sait, et on complète ensuite. Attendre une semaine,
+c’est dépasser le délai sans raison valable.</li>
+</ol>
+<h3 id="étape-3">Étape 3</h3>
+<ol start="7" type="1">
+<li>Réponse attendue (les variantes justifiées sont acceptées) :</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>Actions</th>
+<th>Trace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lundi, tout de suite</td>
+<td>L, A, B, puis C</td>
+<td>Journal de crise ; copie et empreinte des journaux ; capture datée ;
+version de l’extension</td>
+</tr>
+<tr>
+<td>Lundi, dans la journée</td>
+<td>F, I, M, G</td>
+<td>Journal de réinitialisation ; registre ; échange avec le service
+d’aide ; courriel envoyé</td>
+</tr>
+<tr>
+<td>Avant l’échéance</td>
+<td>E, H</td>
+<td>Accusé de réception de la CNIL ; récépissé de plainte</td>
+</tr>
+<tr>
+<td>À ne pas faire</td>
+<td>D, J, K</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>D</strong> détruit les preuves (journaux) dont la plainte et
+la notification ont besoin.</li>
+<li><strong>J</strong> ne garantit rien (la base peut être revendue) et
+finance l’attaquant.</li>
+<li><strong>K</strong> fait dépasser le délai de 72 heures.</li>
+</ul>
+<ol start="8" type="1">
+<li>Corriger l’extension ou réinstaller modifie le serveur : on risque
+d’écraser les journaux. On copie d’abord, et l’empreinte prouvera plus
+tard que la copie n’a pas été modifiée.</li>
+</ol>
+<h3 id="étape-4">Étape 4</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rubrique</th>
+<th>Réponse attendue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date et heure de la violation</td>
+<td>Vendredi 27/11/2026, 3 h 14</td>
+</tr>
+<tr>
+<td>Prise de connaissance</td>
+<td>Lundi 30/11/2026, 9 h 30</td>
+</tr>
+<tr>
+<td>Nature</td>
+<td>Atteinte à la confidentialité : copie de la table des clients par
+une faille d’une extension du site, puis mise en vente sur un forum</td>
+</tr>
+<tr>
+<td>Personnes</td>
+<td>Clients de la boutique, environ 1 840</td>
+</tr>
+<tr>
+<td>Données</td>
+<td>Identité, courriel, ville, date d’inscription, empreinte MD5 sans
+sel du mot de passe</td>
+</tr>
+<tr>
+<td>Conséquences probables</td>
+<td>Hameçonnage ciblé (un cas constaté), prise de contrôle d’autres
+comptes en cas de mot de passe réutilisé, fraude à la carte
+bancaire</td>
+</tr>
+<tr>
+<td>Mesures prises</td>
+<td>Journaux conservés, extension mise à jour, mots de passe
+réinitialisés, plainte (ou « à compléter »)</td>
+</tr>
+<tr>
+<td>Mesures prévues</td>
+<td>Hachage lent et salé, mise à jour régulière des extensions,
+surveillance des journaux ; rapport du prestataire à compléter</td>
+</tr>
+<tr>
+<td>Information des personnes</td>
+<td>Oui : risque élevé (courriels et mots de passe exploitables)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="étape-5">Étape 5</h3>
+<p>Éléments attendus : la boutique a été victime d’un vol de sa base
+clients ; les données concernées ; ce qui a été fait (faille corrigée,
+mot de passe réinitialisé, CNIL prévenue, plainte) ; ce que le client
+doit faire (choisir un nouveau mot de passe, <strong>changer ce mot de
+passe partout où il était réutilisé</strong>, se méfier des messages qui
+demandent des informations bancaires : la boutique ne le fait jamais) ;
+un contact. Pas de jargon (« MD5 », « extension »).</p>
+<p><strong>Pour aller plus loin.</strong> Registre : toujours. Clients :
+le risque n’est plus élevé (mots de passe non exploitables, pas de
+courriel pour les contacter ou les hameçonner) ; l’information n’est
+plus obligatoire. CNIL : nom, prénom et ville restent divulgués ; le
+risque reste possible, on notifie, sauf si l’on peut justifier qu’il est
+improbable.</p>
+</details>
