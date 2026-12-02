@@ -3426,16 +3426,16 @@
    ]
   },
   {
-   "slug": "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel",
+   "slug": "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit",
    "matiere": "sio",
    "classe": "2sisr",
    "rubrique": "fil-rouge",
    "sequence": "sio/2sisr-fil-rouge/",
    "titre": "Sauvegarde terminée… vraiment ?",
-   "sousTitre": "Continuité pédagogique du 2 décembre · en classe le mardi 8 décembre 2026",
+   "sousTitre": "Mardi 8 décembre 2026 · Bloc 2",
    "nature": "Activité",
-   "date": "2026-12-02",
-   "pdf": "/sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel.pdf",
+   "date": "2026-12-08",
+   "pdf": "/sio/2sisr-fil-rouge/p13-script-sauvegarde-audit.pdf",
    "pieces": [],
    "brut": null,
    "titres": [
@@ -3483,6 +3483,52 @@
      "depth": 3,
      "slug": "restitution",
      "text": "4. Restitution"
+    }
+   ]
+  },
+  {
+   "slug": "sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Auditer une politique de sauvegarde",
+   "sousTitre": "Lundi 7 décembre 2026 · Bloc 3",
+   "nature": "Activité",
+   "date": "2026-12-07",
+   "pdf": "/sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "les-documents",
+     "text": "1. Les documents"
+    },
+    {
+     "depth": 4,
+     "slug": "document-a-la-politique-de-sauvegarde-telle-que-la-décrit-la-directrice",
+     "text": "Document A — La politique de sauvegarde, telle que la décrit la directrice"
+    },
+    {
+     "depth": 4,
+     "slug": "document-b-les-besoins-exprimés",
+     "text": "Document B — Les besoins exprimés"
+    },
+    {
+     "depth": 4,
+     "slug": "document-c-mercredi-25-novembre-8-h-40",
+     "text": "Document C — Mercredi 25 novembre, 8 h 40"
+    },
+    {
+     "depth": 3,
+     "slug": "questions",
+     "text": "2. Questions"
+    },
+    {
+     "depth": 3,
+     "slug": "restitution",
+     "text": "3. Restitution"
     }
    ]
   },
@@ -4348,7 +4394,7 @@
    "code": "",
    "titre": "Fil rouge",
    "debut": "2026-10-05",
-   "fin": "2026-12-07",
+   "fin": "2026-12-08",
    "supports": [
     "sio/2sisr-fil-rouge/p03-dns-incident-e7-distanciel",
     "sio/2sisr-fil-rouge/p04-dns-zone-diagnostic-distanciel",
@@ -4364,8 +4410,9 @@
     "sio/2sisr-fil-rouge/p10-repartition-nginx-upstream",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite-slides",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite",
-    "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-distanciel",
-    "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel"
+    "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
+    "sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde",
+    "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit"
    ]
   }
  ]

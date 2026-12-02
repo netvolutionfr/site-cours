@@ -1,0 +1,204 @@
+<div class="sequence-overview">
+<section id="objectifs" class="objectives">
+<h3>Objectifs</h3>
+<ul>
+<li>Confronter une politique de sauvegarde aux besoins exprimés (RPO,
+RTO) et à la règle 3-2-1.</li>
+<li>Prévoir ce qu’un rançongiciel laisse intact, et ce qu’il
+emporte.</li>
+<li>Formuler des recommandations hiérarchisées, chacune reliée à un
+risque.</li>
+</ul>
+</section>
+<section id="prérequis" class="prerequisites">
+<h3>Prérequis</h3>
+<ul>
+<li>RPO, RTO, règle 3-2-1 : activité « Serveur perdu ».</li>
+<li>Un rançongiciel chiffre tout ce que le compte compromis peut
+écrire.</li>
+</ul>
+</section>
+<section id="sommaire" class="outline">
+<h3>Sommaire</h3>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>La politique et les besoins</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Le mercredi du rançongiciel</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Recommandations</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<p><strong>Travail individuel, environ 45 minutes.</strong> Répondre sur
+papier ou dans un document texte. Sans IA : toutes les informations
+utiles sont dans la fiche.</p>
+<h3 id="les-documents">1. Les documents</h3>
+<p>Une association d’aide à domicile emploie 25 salariés. Son
+informatique tient dans un local au siège : un serveur Windows (annuaire
+Active Directory, partages de fichiers), un NAS, des postes, et un
+logiciel de planification des interventions installé sur le serveur,
+avec sa base de données. La messagerie est hébergée en ligne (Microsoft
+365).</p>
+<h4 id="document-a-la-politique-de-sauvegarde-telle-que-la-décrit-la-directrice">Document
+A — La politique de sauvegarde, telle que la décrit la directrice</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Donnée</th>
+<th>Ce qui est fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partages de fichiers (documents, comptabilité, dossiers des
+bénéficiaires)</td>
+<td>Sauvegarde <strong>complète</strong> chaque <strong>vendredi à 20
+h</strong> vers le NAS, dans le même local. Le NAS est monté sur le
+serveur comme lecteur réseau <code>S:</code>, avec le compte
+administrateur du domaine.</td>
+</tr>
+<tr>
+<td>Base du planning</td>
+<td>Export automatique <strong>chaque soir à 23 h</strong> dans
+<code>D:\exports</code> sur le serveur.</td>
+</tr>
+<tr>
+<td>Copie hors site</td>
+<td>Un disque USB, copié depuis le NAS et emporté par la directrice «
+quand elle y pense ». Dernière copie : <strong>lundi 12
+octobre</strong>.</td>
+</tr>
+<tr>
+<td>Rétention</td>
+<td>Le NAS garde <strong>deux</strong> sauvegardes : la plus ancienne
+est écrasée.</td>
+</tr>
+<tr>
+<td>Messagerie</td>
+<td>« Pas besoin, Microsoft s’en occupe. »</td>
+</tr>
+<tr>
+<td>Tests de restauration</td>
+<td>Aucun test planifié. Un fichier effacé par un salarié a été restauré
+en mars.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="document-b-les-besoins-exprimés">Document B — Les besoins
+exprimés</h4>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Activité</th>
+<th>Si elle s’arrête…</th>
+<th>Perte de données admissible</th>
+<th>Interruption admissible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planning des interventions</td>
+<td>Les aides à domicile ne savent plus chez qui aller</td>
+<td>4 h</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>Comptabilité, paie</td>
+<td>Paie de fin de mois en retard</td>
+<td>24 h</td>
+<td>3 jours</td>
+</tr>
+<tr>
+<td>Dossiers des bénéficiaires</td>
+<td>Suivi des personnes aidées perturbé</td>
+<td>24 h</td>
+<td>1 jour</td>
+</tr>
+</tbody>
+</table>
+<h4 id="document-c-mercredi-25-novembre-8-h-40">Document C — Mercredi 25
+novembre, 8 h 40</h4>
+<p>Les fichiers des partages portent l’extension <code>.locked</code> et
+chaque dossier contient une demande de rançon. Le lecteur
+<code>S:</code> est dans le même état : les deux sauvegardes du NAS sont
+chiffrées. <code>D:\exports</code> aussi. Le prestataire constate que
+l’attaquant s’est connecté <strong>avec le compte administrateur du
+domaine</strong>, dont le mot de passe avait été saisi sur une fausse
+page de connexion la semaine précédente.</p>
+<h3 id="questions">2. Questions</h3>
+<p><strong>1. La politique face aux besoins.</strong> Pour chacune des
+trois activités du document B, quelle perte de données maximale la
+politique permet-elle <em>si tout fonctionne</em> ? Le besoin est-il
+couvert ?</p>
+<p><strong>2. La règle 3-2-1.</strong> Comptez les copies des partages
+de fichiers, les supports différents et les copies hors site. La règle
+est-elle respectée ? Même question pour la base du planning.</p>
+<p><strong>3. Le mercredi du rançongiciel.</strong></p>
+<ul>
+<li><ol type="a">
+<li>Pourquoi les sauvegardes du NAS ont-elles été chiffrées comme le
+reste ?</li>
+</ol></li>
+<li>b) Quelle copie survit ? Calculez la perte de données si l’on
+restaure à partir d’elle.</li>
+<li>c) Le planning peut-il être restauré ? Que se passe-t-il pour les
+aides à domicile ce mercredi matin ?</li>
+<li>d) La messagerie est-elle touchée ? La phrase « Microsoft s’en
+occupe » est-elle une politique de sauvegarde ?</li>
+</ul>
+<p><strong>4. Les faiblesses.</strong> Relevez <strong>cinq
+faiblesses</strong> de la politique. Pour chacune : le risque qu’elle
+crée, une mesure corrective, et une priorité (1 = cette semaine, 2 = ce
+trimestre).</p>
+<table>
+<thead>
+<tr>
+<th>Faiblesse</th>
+<th>Risque</th>
+<th>Mesure</th>
+<th>Priorité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<h3 id="restitution">3. Restitution</h3>
+<p>Rédigez <strong>6 à 8 lignes</strong> pour la directrice : ce que la
+politique actuelle ne protège pas, ce que le rançongiciel a montré, et
+les trois mesures à prendre en priorité, dans l’ordre.</p>
+<blockquote>
+<p><strong>Critère de réussite.</strong> Chaque recommandation répond à
+un besoin du document B ou à un fait du document C ; « sauvegarder plus
+» n’est pas une mesure.</p>
+</blockquote>
