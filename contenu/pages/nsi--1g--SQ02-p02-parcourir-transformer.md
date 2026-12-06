@@ -130,6 +130,49 @@ même ordre.</li>
 <li>Le tableau de départ n’est pas modifié.</li>
 </ul>
 </section>
+<section id="garder-seulement-certaines-valeurs" class="slide concept">
+<h2>Garder seulement certaines valeurs</h2>
+<p>Avec <code>append</code>, on garde les manches réussies en quatre
+lignes. La compréhension accepte une condition et le fait en une
+ligne.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">5</span>, <span class="dv">15</span>]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>reussies <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> scores <span class="cf">if</span> s <span class="op">&gt;=</span> <span class="dv">12</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(reussies)  <span class="co"># affiche [12, 15]</span></span></code></pre></div>
+<p>Seules les valeurs qui vérifient la condition entrent dans la
+nouvelle liste.</p>
+</section>
+<section id="ce-que-for-sait-parcourir" class="slide concept">
+<h2>Ce que <code>for</code> sait parcourir</h2>
+<table>
+<thead>
+<tr>
+<th>Objet</th>
+<th><code>for x in …</code> donne à <code>x</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>la liste <code>[8, 12, 5]</code></td>
+<td>8, puis 12, puis 5</td>
+</tr>
+<tr>
+<td>la chaîne <code>&quot;NSI&quot;</code></td>
+<td><code>&quot;N&quot;</code>, puis <code>&quot;S&quot;</code>, puis <code>&quot;I&quot;</code></td>
+</tr>
+<tr>
+<td><code>range(3)</code></td>
+<td>0, puis 1, puis 2</td>
+</tr>
+<tr>
+<td>le tuple <code>(39.1, 18.7)</code></td>
+<td>39.1, puis 18.7</td>
+</tr>
+</tbody>
+</table>
+<p>Un objet que <code>for</code> peut parcourir élément par élément
+s’appelle un <strong>itérable</strong>. Un entier ne l’est pas :
+<code>for x in 5</code> provoque une erreur.</p>
+</section>
 <section id="exercice-1-tracer-puis-exécuter" class="slide activity">
 <h2>Exercice 1 — Tracer, puis exécuter</h2>
 <p>5 min · seul, sur papier puis dans Python.</p>
@@ -141,12 +184,12 @@ en changeant la valeur de <code>seuil</code>.</p>
 <h2>Exercice 2 — Une fonction qui compte</h2>
 <p>15 min · seul, dans Python. Complétez la fonction, puis testez les
 trois appels.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compter_reussites(scores, seuil):</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    ...</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(compter_reussites([<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">5</span>, <span class="dv">15</span>], <span class="dv">12</span>))  <span class="co"># attendu : 2</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(compter_reussites([<span class="dv">12</span>], <span class="dv">12</span>))            <span class="co"># attendu : 1</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(compter_reussites([], <span class="dv">12</span>))              <span class="co"># attendu : 0</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compter_reussites(scores, seuil):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ...</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(compter_reussites([<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">5</span>, <span class="dv">15</span>], <span class="dv">12</span>))  <span class="co"># attendu : 2</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(compter_reussites([<span class="dv">12</span>], <span class="dv">12</span>))            <span class="co"># attendu : 1</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(compter_reussites([], <span class="dv">12</span>))              <span class="co"># attendu : 0</span></span></code></pre></div>
 </section>
 <section id="exercice-3-tripler-puis-repérer" class="slide activity">
 <h2>Exercice 3 — Tripler, puis repérer</h2>
@@ -166,8 +209,10 @@ Choisissez le bon parcours.</li>
 <li><code>for i in range(len(scores))</code> : chaque indice, donc
 chaque position.</li>
 <li>Un compteur démarre à 0 avant la boucle.</li>
-<li><code>[expression for x in tableau]</code> crée une nouvelle
-liste.</li>
+<li><code>[expression for x in tableau]</code> crée une nouvelle liste ;
+<code>if condition</code> à la fin filtre les valeurs.</li>
+<li>Liste, chaîne, <code>range</code>, tuple : tout ce que
+<code>for</code> parcourt est un <strong>itérable</strong>.</li>
 </ul>
 <p>À l’oral, expliquez pourquoi l’exercice 3.2 exige un parcours par
 indices.</p>

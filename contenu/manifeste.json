@@ -879,6 +879,22 @@
    "composant": "Markdown"
   },
   {
+   "slug": "nsi/1g/SQ02-p03-tuple-position-labyrinthe",
+   "matiere": "nsi",
+   "classe": "1g",
+   "rubrique": "",
+   "sequence": "nsi/1g/SQ02",
+   "titre": "Où va l'octet ?",
+   "sousTitre": "Renvoyer plusieurs valeurs avec un tuple",
+   "nature": "Diaporama",
+   "date": "2026-12-07",
+   "pdf": "/nsi/1g/SQ02-p03-tuple-position-labyrinthe.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
+  },
+  {
    "slug": "nsi/1g/SQ02-support-eleve",
    "matiere": "nsi",
    "classe": "1g",
@@ -920,6 +936,22 @@
    "sousTitre": "Une fonction testée, puis appelée par un moteur de jeu",
    "nature": "Activité",
    "date": "2026-11-02",
+   "pdf": null,
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Pyxel"
+  },
+  {
+   "slug": "nsi/1g/atelier-pyxel-labyrinthe",
+   "matiere": "nsi",
+   "classe": "1g",
+   "rubrique": "",
+   "sequence": "nsi/1g/SQ02",
+   "titre": "Atelier Pyxel — où va l'octet ?",
+   "sousTitre": "Une position en tuple, et le jeu de labyrinthe du projet de l'année",
+   "nature": "Activité",
+   "date": "2026-12-07",
    "pdf": null,
    "pieces": [],
    "brut": null,
@@ -4205,12 +4237,14 @@
    "code": "SQ02",
    "titre": "Types construits : des scores au tableau de bord",
    "debut": "2026-11-20",
-   "fin": "2026-12-04",
+   "fin": "2026-12-07",
    "supports": [
     "nsi/1g/SQ02-support-eleve",
     "nsi/1g/SQ02-p01-decouvrir-les-listes",
     "nsi/1g/SQ02-p02-parcourir-transformer",
-    "nsi/1g/SQ02-defis-playlist-pyodide"
+    "nsi/1g/SQ02-defis-playlist-pyodide",
+    "nsi/1g/SQ02-p03-tuple-position-labyrinthe",
+    "nsi/1g/atelier-pyxel-labyrinthe"
    ]
   },
   {
