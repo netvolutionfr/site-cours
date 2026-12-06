@@ -164,6 +164,276 @@ class Jeu:
 Jeu()
 `,
 	},
+	'atelier-pyxel-labyrinthe': {
+		id: 'labyrinthe',
+		titre: 'Où va l’octet ?',
+		consigne:
+			"Projet de l'année : un octet ramasse des bits dans un labyrinthe, des bugs le poursuivent. Le moteur du jeu a besoin de <code>case_suivante</code> pour déplacer chaque personnage. Une position est un <strong>tuple</strong> <code>(ligne, colonne)</code> ; la ligne 0 est en haut. Complétez la fonction, vérifiez les tests, puis lancez le jeu.",
+		commandes:
+			"Cliquez dans l'écran de jeu pour démarrer, puis flèches pour déplacer l'octet. R : rejouer. Démonstration : L amène au niveau 255, puis N passe au niveau suivant. Après une modification, « Lancer le jeu » relance avec votre nouveau code.",
+		depart: `def case_suivante(position, direction):
+    """Renvoie la position voisine dans la direction donnée, sous forme de tuple.
+    position : tuple (ligne, colonne) ; la ligne 0 est en haut
+    direction : "haut", "bas", "gauche" ou "droite"
+    """
+    ligne, col = position
+    if direction == "droite":
+        return (ligne, col + 1)
+    ...
+`,
+		tests: [
+			'case_suivante((9, 10), "droite") == (9, 11)',
+			'case_suivante((9, 10), "haut") == (8, 10)',
+			'case_suivante((9, 10), "bas") == (10, 10)',
+			'case_suivante((9, 10), "gauche") == (9, 9)',
+			'case_suivante((0, 0), "gauche") == (0, -1)',
+		],
+		moteur: `
+import pyxel
+
+# --- Fonctions du projet (version du professeur) ---
+POINTS_BIT = 10
+DIRECTIONS = ("haut", "bas", "gauche", "droite")
+
+
+# === A : carte ===
+
+def convertir_carte(lignes):
+    """Liste de chaînes -> liste de listes de caractères (une nouvelle grille)."""
+    return [list(ligne) for ligne in lignes]
+
+
+def lire_case(carte, ligne, col):
+    """Renvoie le caractère de la case (ligne, col).
+    Précondition : la case est dans la grille."""
+    assert 0 <= ligne < len(carte) and 0 <= col < len(carte[0]), "case hors de la grille"
+    return carte[ligne][col]
+
+
+def est_mur(carte, ligne, col):
+    """Renvoie True si la case est un mur. Une case hors de la grille compte comme un mur."""
+    if not (0 <= ligne < len(carte) and 0 <= col < len(carte[0])):
+        return True
+    return carte[ligne][col] == "#"
+
+
+def compter_gommes(carte):
+    """Renvoie le nombre de bits ('.') qui restent dans la carte."""
+    total = 0
+    for rangee in carte:
+        for case in rangee:
+            if case == ".":
+                total = total + 1
+    return total
+
+
+def manger(carte, ligne, col):
+    """Si la case contient un bit, le remplace par une case vide et renvoie les points
+    gagnés ; sinon renvoie 0."""
+    if carte[ligne][col] == ".":
+        carte[ligne][col] = " "
+        return POINTS_BIT
+    return 0
+
+
+def peut_avancer(carte, position, direction):
+    """Renvoie True si la case voisine dans cette direction n'est pas un mur."""
+    ligne, col = case_suivante(position, direction)
+    return not est_mur(carte, ligne, col)
+
+
+def collision(heros, fantomes):
+    """Renvoie True si le héros occupe la même case qu'un des fantômes."""
+    for f in fantomes:
+        if f == heros:
+            return True
+    return False
+
+
+def nouvelle_partie():
+    """Renvoie l'état d'une partie qui commence."""
+    return {"score": 0, "vies": 3, "niveau": 1}
+
+
+def niveau_suivant(partie):
+    """Passe au niveau suivant. Le niveau est rangé sur un octet : après 255 vient 0."""
+    partie["niveau"] = (partie["niveau"] + 1) % 256
+
+
+# --- Moteur ---
+CARTE = [
+    "#####################",
+    "#.........#.........#",
+    "#.###.###.#.###.###.#",
+    "#...................#",
+    "#.###.#.#####.#.###.#",
+    "#.....#...B...#.....#",
+    "#####.###.#.###.#####",
+    "#.........B.........#",
+    "#.###.#.#####.#.###.#",
+    "#...#.....H.....#...#",
+    "###.#.#.#####.#.#.###",
+    "#.....#...#...#.....#",
+    "#####################",
+]
+
+TAILLE = 8                      # pixels par case
+HAUT_INFOS = 10                 # bandeau du score
+LARGEUR = len(CARTE[0]) * TAILLE
+HAUTEUR = len(CARTE) * TAILLE + HAUT_INFOS
+OPPOSE = {"haut": "bas", "bas": "haut", "gauche": "droite", "droite": "gauche"}
+TOUCHES = {pyxel.KEY_UP: "haut", pyxel.KEY_DOWN: "bas",
+           pyxel.KEY_LEFT: "gauche", pyxel.KEY_RIGHT: "droite"}
+
+jeu = {}
+
+
+def charger_niveau():
+    """Recharge la carte et replace les personnages (le score et les vies restent)."""
+    carte = convertir_carte(CARTE)
+    jeu["bugs"] = []
+    for ligne in range(len(carte)):
+        for col in range(len(carte[0])):
+            if carte[ligne][col] == "H":
+                jeu["depart"] = (ligne, col)
+                carte[ligne][col] = " "
+            elif carte[ligne][col] == "B":
+                jeu["bugs"].append([(ligne, col), "gauche"])
+                carte[ligne][col] = " "
+    jeu["depart_bugs"] = [b[0] for b in jeu["bugs"]]
+    jeu["carte"] = carte
+    jeu["heros"] = jeu["depart"]
+    jeu["direction"] = None
+
+
+def demarrer_partie():
+    jeu["partie"] = nouvelle_partie()
+    jeu["fin"] = False
+    charger_niveau()
+
+
+def deplacer_bug(bug):
+    """Au hasard parmi les directions libres, sans faire demi-tour sauf impasse."""
+    position, direction = bug
+    libres = [d for d in DIRECTIONS if peut_avancer(jeu["carte"], position, d)]
+    sans_demi_tour = [d for d in libres if d != OPPOSE[direction]]
+    choix = sans_demi_tour or libres
+    if choix:
+        direction = choix[pyxel.rndi(0, len(choix) - 1)]
+        bug[0] = case_suivante(position, direction)
+        bug[1] = direction
+
+
+def perdre_vie():
+    partie = jeu["partie"]
+    partie["vies"] = partie["vies"] - 1
+    if partie["vies"] <= 0:
+        jeu["fin"] = True
+        return
+    jeu["heros"] = jeu["depart"]
+    jeu["direction"] = None
+    for bug, depart in zip(jeu["bugs"], jeu["depart_bugs"]):
+        bug[0] = depart
+
+
+def update():
+    partie = jeu["partie"]
+    if pyxel.btnp(pyxel.KEY_R):
+        demarrer_partie()
+    if jeu["fin"]:
+        return
+    if pyxel.btnp(pyxel.KEY_N):
+        niveau_suivant(partie)
+        charger_niveau()
+    if pyxel.btnp(pyxel.KEY_L):
+        partie["niveau"] = 255
+        charger_niveau()
+    for touche, direction in TOUCHES.items():
+        if pyxel.btn(touche):
+            jeu["direction"] = direction
+
+    if pyxel.frame_count % 8 == 0 and jeu["direction"]:
+        if peut_avancer(jeu["carte"], jeu["heros"], jeu["direction"]):
+            jeu["heros"] = case_suivante(jeu["heros"], jeu["direction"])
+            ligne, col = jeu["heros"]
+            partie["score"] = partie["score"] + manger(jeu["carte"], ligne, col)
+
+    lenteur = max(6, 14 - partie["niveau"] % 8)        # les bugs accélèrent
+    if pyxel.frame_count % lenteur == 0:
+        for bug in jeu["bugs"]:
+            deplacer_bug(bug)
+
+    if collision(jeu["heros"], [b[0] for b in jeu["bugs"]]):
+        perdre_vie()
+    elif compter_gommes(jeu["carte"]) == 0:
+        niveau_suivant(partie)
+        charger_niveau()
+
+
+def ecran(position):
+    """Coin haut-gauche en pixels d'une case (ligne, col)."""
+    ligne, col = position
+    return col * TAILLE, ligne * TAILLE + HAUT_INFOS
+
+
+def dessiner_octet(x, y):
+    pyxel.circ(x + 3, y + 3, 3, 11)
+    pyxel.pset(x + 2, y + 2, 0)
+    pyxel.pset(x + 5, y + 2, 0)
+    pyxel.line(x + 2, y + 5, x + 4, y + 5, 3)
+
+
+def dessiner_bug(x, y):
+    pyxel.line(x, y + 2, x + 7, y + 5, 2)              # pattes
+    pyxel.line(x, y + 5, x + 7, y + 2, 2)
+    pyxel.elli(x + 1, y + 1, 6, 6, 8)
+    pyxel.pset(x + 2, y + 3, 7)
+    pyxel.pset(x + 5, y + 3, 7)
+
+
+def dessiner_ecran_casse():
+    """Niveau 0 : le compteur sur 8 bits a débordé, la moitié droite part en vrille."""
+    nb_lignes, nb_cols = len(jeu["carte"]), len(jeu["carte"][0])
+    for ligne in range(nb_lignes):
+        for col in range(nb_cols // 2, nb_cols):
+            x, y = ecran((ligne, col))
+            code = (ligne * 37 + col * 11) % 16
+            pyxel.rect(x, y, TAILLE, TAILLE, code)
+            pyxel.text(x + 2, y + 1, "0123456789ABCDEF"[(ligne + col) % 16], 15 - code)
+
+
+def draw():
+    pyxel.cls(0)
+    partie = jeu["partie"]
+    for ligne, rangee in enumerate(jeu["carte"]):
+        for col, case in enumerate(rangee):
+            x, y = ecran((ligne, col))
+            if case == "#":
+                pyxel.rect(x, y, TAILLE, TAILLE, 1)
+                pyxel.rectb(x, y, TAILLE, TAILLE, 5)
+            elif case == ".":
+                pyxel.rect(x + 3, y + 3, 2, 2, 7)
+    for bug in jeu["bugs"]:
+        dessiner_bug(*ecran(bug[0]))
+    dessiner_octet(*ecran(jeu["heros"]))
+    if partie["niveau"] == 0:
+        dessiner_ecran_casse()
+
+    pyxel.text(2, 2, f"SCORE {partie['score']}", 7)
+    pyxel.text(70, 2, f"NIVEAU {partie['niveau']}", 10)
+    pyxel.text(126, 2, f"VIES {partie['vies']}", 11)
+    if jeu["fin"]:
+        pyxel.rect(20, HAUTEUR // 2 - 8, LARGEUR - 40, 18, 0)
+        pyxel.text(48, HAUTEUR // 2 - 4, "PARTIE TERMINEE", 8)
+        pyxel.text(44, HAUTEUR // 2 + 4, "R pour rejouer", 7)
+
+
+pyxel.init(LARGEUR, HAUTEUR, title="Labyrinthe NSI", fps=60)
+demarrer_partie()
+pyxel.run(update, draw)
+
+`,
+	},
 };
 
 export const titresPyxel = (nom: string) => {
