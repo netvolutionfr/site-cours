@@ -761,11 +761,22 @@ document.querySelectorAll(".exo-py").forEach((exo, i) => {
   couche.className = "coloration";
   couche.setAttribute("aria-hidden", "true");
   zone.replaceWith(enveloppe);
-  enveloppe.append(zone, couche);
+  const gouttiere = document.createElement("pre");
+  gouttiere.className = "gouttiere";
+  gouttiere.setAttribute("aria-hidden", "true");
+  enveloppe.append(zone, couche, gouttiere);
   const st = getComputedStyle(zone);
   Object.assign(couche.style, { font: st.font, padding: st.padding, borderWidth: st.borderWidth, tabSize: st.tabSize });
-  const peindre = () => { couche.innerHTML = colorerPy(zone.value); couche.scrollLeft = zone.scrollLeft; couche.scrollTop = zone.scrollTop; };
-  zone.addEventListener("scroll", () => { couche.scrollLeft = zone.scrollLeft; couche.scrollTop = zone.scrollTop; });
+  Object.assign(gouttiere.style, { font: st.font, paddingTop: st.paddingTop, borderTopWidth: st.borderTopWidth });
+  let nbLignes = 0;
+  const defiler = () => { couche.scrollLeft = zone.scrollLeft; couche.scrollTop = gouttiere.scrollTop = zone.scrollTop; };
+  const peindre = () => {
+    couche.innerHTML = colorerPy(zone.value);
+    const n = zone.value.split("\n").length;
+    if (n !== nbLignes) { nbLignes = n; gouttiere.textContent = Array.from({ length: n }, (_, k) => k + 1).join("\n") + "\n"; }
+    defiler();
+  };
+  zone.addEventListener("scroll", defiler);
   const depart = zone.value;
   const cle = "exo-py:" + location.pathname + ":" + i;
   const sauve = lire(cle);
