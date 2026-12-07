@@ -1,5 +1,7 @@
 /* Thème du site : accent de DESIGN.md (Prof) et composants rendus par outils/filters/web.lua. */
 :root {
+	/* Starlight ne définit pas --sl-font-mono : sans elle, les font: var(--sl-font-mono) sont ignorés. */
+	--sl-font-mono: var(--sl-font-system-mono);
 	--sl-color-accent-low: #10393e;
 	--sl-color-accent: #3fb8c4;
 	--sl-color-accent-high: #b7e6eb;
