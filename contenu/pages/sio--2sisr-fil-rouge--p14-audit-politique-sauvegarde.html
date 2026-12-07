@@ -202,3 +202,210 @@ les trois mesures à prendre en priorité, dans l’ordre.</p>
 un besoin du document B ou à un fait du document C ; « sauvegarder plus
 » n’est pas une mesure.</p>
 </blockquote>
+<details class="corriges"><summary>Corrigés — à ouvrir après avoir cherché</summary>
+<p><strong>1. La politique face aux besoins.</strong> On raisonne « si
+tout fonctionne » : la perte maximale est l’intervalle entre deux
+sauvegardes.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Activité</th>
+<th>Perte maximale permise par la politique</th>
+<th>Besoin</th>
+<th>Couvert ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planning des interventions</td>
+<td><strong>24 h</strong> (export chaque soir à 23 h)</td>
+<td>4 h</td>
+<td>non</td>
+</tr>
+<tr>
+<td>Comptabilité, paie</td>
+<td><strong>7 jours</strong> (sauvegarde le vendredi)</td>
+<td>24 h</td>
+<td>non</td>
+</tr>
+<tr>
+<td>Dossiers des bénéficiaires</td>
+<td><strong>7 jours</strong> (dans les partages)</td>
+<td>24 h</td>
+<td>non</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun des trois besoins n’est couvert. Pour le planning, l’export est
+en plus rangé sur le serveur lui-même : si le serveur est perdu,
+l’export l’est aussi, et la perte réelle n’a plus de limite.</p>
+<p><strong>2. La règle 3-2-1.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Données</th>
+<th>Copies</th>
+<th>Supports différents</th>
+<th>Hors site</th>
+<th>Règle respectée ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partages de fichiers</td>
+<td>3 (serveur, NAS, disque USB)</td>
+<td>3</td>
+<td>1, mais du 12 octobre</td>
+<td>sur le papier seulement</td>
+</tr>
+<tr>
+<td>Base du planning</td>
+<td>2 (base, export)</td>
+<td><strong>1</strong> (le même serveur)</td>
+<td>0</td>
+<td>non</td>
+</tr>
+</tbody>
+</table>
+<p>Pour les partages, la copie hors site existe mais elle est manuelle
+et vieille de six semaines au moment de l’attaque : elle ne protège qu’à
+moitié. Pour le planning, les deux copies sont sur le même disque du
+même serveur : ce n’est pas une sauvegarde.</p>
+<p><strong>3. Le mercredi du rançongiciel.</strong></p>
+<ul>
+<li><ol type="a">
+<li>Le NAS est monté en lecteur <code>S:</code> avec le <strong>compte
+administrateur du domaine</strong>, celui qu’utilise l’attaquant. Un
+rançongiciel chiffre tout ce que le compte compromis peut écrire : les
+sauvegardes du NAS sont donc chiffrées comme les originaux. Être dans un
+autre appareil ne suffit pas, il faut être hors d’atteinte de ce
+compte.</li>
+</ol></li>
+<li>b) Seul le disque USB du <strong>lundi 12 octobre</strong> survit,
+parce qu’il était débranché. Restaurer à partir de lui fait perdre tout
+ce qui a été produit du 12 octobre au 25 novembre : environ <strong>six
+semaines</strong> de documents, de comptabilité et de dossiers des
+bénéficiaires.</li>
+<li>c) <strong>Non.</strong> La base et ses exports de
+<code>D:\exports</code> sont chiffrés ; il n’existe aucune autre copie.
+Ce mercredi matin, les aides à domicile ne savent pas chez qui aller :
+il faut reconstituer les tournées à la main (appels aux salariés et aux
+bénéficiaires, souvenirs, papiers). Le besoin d’interruption de 4 h est
+hors d’atteinte, et des personnes aidées risquent de ne pas être
+visitées.</li>
+<li>d) La messagerie n’est <strong>pas touchée</strong> : elle est
+hébergée chez Microsoft, avec d’autres identifiants. Mais « Microsoft
+s’en occupe » n’est pas une politique de sauvegarde. C’est le principe
+de <strong>responsabilité partagée</strong> : l’hébergeur garantit la
+disponibilité du service, pas la restauration des données que le client
+supprime ou laisse chiffrer, au-delà d’une rétention courte (corbeille
+de quelques semaines). Si le compte administrateur de Microsoft 365
+avait été volé, les courriels auraient pu être supprimés sans
+recours.</li>
+</ul>
+<p><strong>4. Les faiblesses.</strong> Cinq faiblesses parmi les
+suivantes ; d’autres formulations sont acceptées si le risque et la
+mesure se correspondent.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Faiblesse</th>
+<th>Risque</th>
+<th>Mesure</th>
+<th>Priorité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NAS joignable avec le compte administrateur du domaine</td>
+<td>sauvegardes chiffrées en même temps que la production</td>
+<td>compte de sauvegarde dédié, NAS non monté (c’est lui qui vient
+chercher les données), instantanés immuables</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Copie hors site manuelle et irrégulière</td>
+<td>aucune copie saine récente</td>
+<td>externalisation automatique et chiffrée, ou rotation planifiée de
+disques débranchés</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Export du planning quotidien, sur le même serveur</td>
+<td>perte du planning, activité arrêtée</td>
+<td>export toutes les 2 à 4 h hors du serveur ; planning du lendemain
+imprimé chaque soir</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Compte administrateur du domaine hameçonné, utilisé au
+quotidien</td>
+<td>prise de contrôle de tout le domaine</td>
+<td>comptes d’administration séparés, double authentification,
+sensibilisation à l’hameçonnage</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Sauvegarde hebdomadaire des partages</td>
+<td>jusqu’à 7 jours de perte, besoin de 24 h</td>
+<td>sauvegarde incrémentale quotidienne</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Rétention de deux générations</td>
+<td>une corruption découverte tard n’a plus de copie saine</td>
+<td>générations quotidiennes, hebdomadaires et mensuelles</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Aucun test de restauration</td>
+<td>sauvegardes inutilisables sans le savoir, durée de reprise
+inconnue</td>
+<td>test trimestriel daté, avec mesure du temps de reprise</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Messagerie non sauvegardée</td>
+<td>courriels perdus si le compte Microsoft 365 est compromis</td>
+<td>sauvegarde tierce de Microsoft 365</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>« Sauvegarder plus souvent » seul ne répond pas au document C : la
+fréquence ne sauve rien si toutes les copies sont joignables par le
+compte volé.</p>
+<p><strong>Restitution — exemple de note à la directrice.</strong></p>
+<blockquote>
+<p>Notre politique de sauvegarde ne couvre aucun de nos trois besoins :
+le planning peut perdre 24 h au lieu de 4 h, les documents et dossiers
+jusqu’à 7 jours au lieu de 24 h. Le rançongiciel du 25 novembre a montré
+le défaut principal : toutes nos copies étaient joignables par le compte
+administrateur volé, sauf le disque USB du 12 octobre ; nous avons perdu
+six semaines de documents et tout le planning. Je propose trois mesures,
+dans cet ordre. Cette semaine : une copie hors d’atteinte des comptes du
+domaine (instantanés immuables sur le NAS et disques débranchés en
+rotation), des comptes d’administration séparés avec double
+authentification, et un export du planning hors du serveur plusieurs
+fois par jour, avec une version imprimée chaque soir.</p>
+</blockquote>
+</details>
