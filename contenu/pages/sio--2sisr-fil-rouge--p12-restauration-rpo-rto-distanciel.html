@@ -296,3 +296,181 @@ aggravé la perte de données, les deux améliorations prioritaires.</p>
 à partir des bons instants, et chaque amélioration est reliée à
 l’objectif qu’elle sert.</p>
 </blockquote>
+<details class="corriges"><summary>Corrigés — à ouvrir après avoir cherché</summary>
+<p><strong>1. Intégrité.</strong> Il faut restaurer
+<code>service-2026-11-18.tar.gz</code> : l’empreinte recalculée après
+téléchargement (<code>3f9a…c21e</code>) est identique à celle du
+manifeste. Pour l’archive du 19/11, les deux empreintes diffèrent
+(<code>81d0…7b44</code> contre <code>e5c2…09af</code>) : le fichier
+stocké n’est pas celui qui a été produit, ce qui concorde avec la copie
+interrompue à 02:03 (document C).</p>
+<p>La taille (12,4 Mo au lieu d’environ 49 Mo) est un
+<strong>indice</strong>, pas une preuve : les données peuvent
+légitimement diminuer, et une archive de taille normale peut être
+abîmée. C’est la comparaison des empreintes qui permet de l’écarter.</p>
+<p>Une empreinte identique prouve que le fichier téléchargé est
+<strong>le même</strong> que celui dont on a calculé l’empreinte à la
+sauvegarde. Elle ne prouve pas que l’archive était complète et correcte
+au moment de sa création, ni qu’elle se restaure : seul un <strong>test
+de restauration</strong> le montre.</p>
+<p><strong>2. RPO mesuré.</strong> Dernière sauvegarde exploitable :
+18/11 à 02:00. Perte des données : 19/11 à 14:20, au moment de la
+suppression de l’instance. RPO mesuré : <strong>36 h 20</strong>.
+L’objectif de 24 h <strong>n’est pas respecté</strong>.</p>
+<p>Si l’archive du 19/11 avait été exploitable, le RPO mesuré aurait été
+de 02:00 à 14:20, soit <strong>12 h 20</strong> : objectif respecté.
+C’est l’échec silencieux de 02:03 qui fait dépasser l’objectif.</p>
+<p>Les 37 demandes de contact sont perdues de la base. On peut en
+reconstituer une partie à partir des notifications reçues par l’équipe,
+puis recontacter les personnes. Ce sont des données personnelles : leur
+perte est une <strong>violation de données</strong> (atteinte à la
+disponibilité), à inscrire au registre des violations (RGPD).</p>
+<p><strong>3. RTO mesuré.</strong> Le service est rendu aux utilisateurs
+à <strong>17:10</strong>, premier test HTTPS réussi depuis des réseaux
+extérieurs. À 16:05, seul le test local réussit : il prouve que
+l’application fonctionne sur la machine, pas qu’un visiteur l’atteint
+(le DNS pointe encore vers l’ancienne adresse). 17:30 est une étape
+administrative, pas la fin de l’interruption.</p>
+<p>RTO mesuré : de 14:20 à 17:10, soit <strong>2 h 50</strong>.
+L’objectif de 4 h <strong>est respecté</strong>.</p>
+<p>L’étape la plus coûteuse est l’attente de la propagation DNS (de
+16:10 à 17:10), due au TTL de 3 600 s : un TTL abaissé à l’avance ou une
+adresse IP conservée l’aurait évitée. Réponses également acceptées : les
+28 minutes entre l’alerte (14:22) et la décision (14:50), et les 10
+minutes perdues à télécharger l’archive corrompue du 19/11.</p>
+<p><strong>4. Tableau de reprise.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ordre</th>
+<th>Étape</th>
+<th>Preuve qu’elle est terminée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C. Créer l’instance et vérifier l’accès SSH</td>
+<td>la connexion SSH s’ouvre</td>
+</tr>
+<tr>
+<td>2</td>
+<td>E. Installer Nginx et Docker</td>
+<td><code>nginx -v</code> et <code>docker ps</code> répondent</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B. Télécharger une archive et comparer son empreinte</td>
+<td>empreinte recalculée identique au manifeste</td>
+</tr>
+<tr>
+<td>4</td>
+<td>F. Restaurer configuration, certificats et données</td>
+<td>fichiers présents aux bons chemins (<code>ls</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>G. Relancer les conteneurs, valider et recharger Nginx</td>
+<td><code>docker ps</code> : conteneurs actifs ; <code>nginx -t</code>
+réussi</td>
+</tr>
+<tr>
+<td>6</td>
+<td>H. Tester localement les applications</td>
+<td><code>curl http://127.0.0.1:8080/</code> répond</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A. Mettre à jour l’enregistrement DNS</td>
+<td><code>dig</code> renvoie la nouvelle adresse</td>
+</tr>
+<tr>
+<td>8</td>
+<td>D. Tester le site en HTTPS depuis un réseau extérieur</td>
+<td><code>curl -I https://…</code> : code 200, certificat valide</td>
+</tr>
+</tbody>
+</table>
+<p>Variantes acceptées si elles sont justifiées : B avant E (le
+téléchargement ne dépend pas de Nginx ni de Docker) ; A dès que la
+nouvelle adresse IP est connue, pour que la propagation DNS se fasse
+pendant la restauration. Une étape dont la preuve est « c’est fait » ne
+compte pas.</p>
+<p><strong>5. Améliorer.</strong> Trois mesures parmi les suivantes,
+chacune reliée à son objectif :</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>Objectif amélioré</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vérifier la copie distante et son empreinte après chaque sauvegarde,
+avec alerte en cas d’échec</td>
+<td>RPO</td>
+<td>l’échec de 02:03 aurait été vu le matin et la sauvegarde
+relancée</td>
+</tr>
+<tr>
+<td>Sauvegarder les données plus souvent (toutes les 4 h, par
+exemple)</td>
+<td>RPO</td>
+<td>moins de données écrites depuis la dernière copie</td>
+</tr>
+<tr>
+<td>Abaisser le TTL de l’enregistrement DNS, ou conserver une adresse IP
+réutilisable</td>
+<td>RTO</td>
+<td>supprime l’heure d’attente de propagation</td>
+</tr>
+<tr>
+<td>Écrire ou automatiser la procédure de reconstruction</td>
+<td>RTO</td>
+<td>moins d’hésitation et d’étapes manuelles</td>
+</tr>
+<tr>
+<td>Tester régulièrement une restauration complète</td>
+<td>les deux</td>
+<td>on sait que les archives sont bonnes et combien de temps prend la
+reprise</td>
+</tr>
+<tr>
+<td>Protéger les instances contre la suppression, clarifier leurs
+noms</td>
+<td>prévention</td>
+<td>l’incident n’a pas lieu</td>
+</tr>
+</tbody>
+</table>
+<p>La mesure qui empêche l’incident de 02:03 de passer inaperçu est la
+première : un échec de sauvegarde doit produire une
+<strong>alerte</strong>, pas seulement une ligne dans un journal.</p>
+<p><strong>Restitution — exemple de note au responsable.</strong></p>
+<blockquote>
+<p>Le 19/11 à 14:20, l’instance du site a été supprimée par erreur lors
+d’un nettoyage. Le service a été reconstruit et restauré ; il est de
+nouveau accessible depuis 17:10, soit une interruption de 2 h 50, dans
+l’objectif de 4 h. En revanche, nous avons perdu 36 h 20 de données
+(objectif : 24 h), dont 37 demandes de contact : la sauvegarde de la
+nuit du 19/11 avait échoué à 02:03 sans que personne ne le voie, et nous
+avons dû restaurer celle du 18/11. Les demandes seront reconstituées à
+partir des notifications et l’incident inscrit au registre des
+violations. Priorités : une alerte automatique en cas d’échec de
+sauvegarde, avec vérification de l’empreinte de la copie distante ; un
+TTL DNS abaissé et une procédure de reconstruction écrite, testée chaque
+trimestre.</p>
+</blockquote>
+</details>

@@ -3407,6 +3407,22 @@
    "composant": "Markdown"
   },
   {
+   "slug": "sio/2sisr-fil-rouge/p12-p14-restauration-rancongiciel-slides",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Restaurer, mesurer, survivre",
+   "sousTitre": "Sauvegarde, RPO et RTO, rançongiciel",
+   "nature": "Diaporama",
+   "date": "2026-12-07",
+   "pdf": "/sio/2sisr-fil-rouge/p12-p14-restauration-rancongiciel-slides.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
+  },
+  {
    "slug": "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
    "matiere": "sio",
    "classe": "2sisr",
@@ -3456,6 +3472,22 @@
      "text": "4. Restitution"
     }
    ]
+  },
+  {
+   "slug": "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-slides",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Sauvegarde terminée… vraiment ?",
+   "sousTitre": "Auditer un script de sauvegarde et sa copie distante",
+   "nature": "Diaporama",
+   "date": "2026-12-08",
+   "pdf": "/sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-slides.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
   },
   {
    "slug": "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit",
@@ -4444,8 +4476,10 @@
     "sio/2sisr-fil-rouge/p10-repartition-nginx-upstream",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite-slides",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite",
+    "sio/2sisr-fil-rouge/p12-p14-restauration-rancongiciel-slides",
     "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
     "sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde",
+    "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-slides",
     "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit"
    ]
   }
