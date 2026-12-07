@@ -57,6 +57,14 @@ details.corriges > summary { cursor: pointer; font-weight: 700; font-size: var(-
 /* Exercice Python (Pyodide) */
 .exo-py { border: 1px solid var(--sl-color-hairline); border-radius: .6rem; padding: .2rem 1rem 1rem; }
 .editeur textarea { width: 100%; min-height: 9.5em; font: 15px/1.45 var(--sl-font-mono); background: var(--sl-color-bg-inline-code); color: var(--sl-color-white); border: 1px solid var(--sl-color-hairline); border-radius: .5rem; padding: 10px; tab-size: 4; resize: vertical; }
+.zone-py { position: relative; }
+.zone-py textarea { display: block; color: transparent; caret-color: var(--sl-color-white); white-space: pre; }
+.zone-py .coloration { position: absolute; inset: 0; margin: 0; overflow: hidden; pointer-events: none; box-sizing: border-box; border: 1px solid transparent; border-radius: .5rem; background: none; color: var(--sl-color-white); white-space: pre; }
+.zone-py .py-mot { color: var(--sl-color-blue-high); }
+.zone-py .py-fn { color: var(--sl-color-purple); }
+.zone-py .py-txt { color: var(--sl-color-green); }
+.zone-py .py-nb { color: var(--sl-color-orange); }
+.zone-py .py-com { color: var(--sl-color-gray-3); }
 .editeur .barre { display: flex; flex-wrap: wrap; gap: .4rem; }
 .editeur button { font: inherit; font-size: var(--sl-text-sm); padding: .45rem .8rem; border-radius: .5rem; border: 1px solid var(--sl-color-blue); background: var(--sl-color-blue-low); color: var(--sl-color-white); cursor: pointer; }
 .editeur button[data-action='tester'] { background: var(--sl-color-blue); color: var(--sl-color-black); }
