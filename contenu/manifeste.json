@@ -3407,22 +3407,6 @@
    "composant": "Markdown"
   },
   {
-   "slug": "sio/2sisr-fil-rouge/p12-p14-restauration-rancongiciel-slides",
-   "matiere": "sio",
-   "classe": "2sisr",
-   "rubrique": "fil-rouge",
-   "sequence": "sio/2sisr-fil-rouge/",
-   "titre": "Restaurer, mesurer, survivre",
-   "sousTitre": "Sauvegarde, RPO et RTO, rançongiciel",
-   "nature": "Diaporama",
-   "date": "2026-12-07",
-   "pdf": "/sio/2sisr-fil-rouge/p12-p14-restauration-rancongiciel-slides.pdf",
-   "pieces": [],
-   "brut": null,
-   "titres": [],
-   "composant": "Markdown"
-  },
-  {
    "slug": "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
    "matiere": "sio",
    "classe": "2sisr",
@@ -3472,6 +3456,22 @@
      "text": "4. Restitution"
     }
    ]
+  },
+  {
+   "slug": "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-slides",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Serveur perdu : restaurer et mesurer",
+   "sousTitre": "Sauvegarde, intégrité, RPO et RTO",
+   "nature": "Diaporama",
+   "date": "2026-12-07",
+   "pdf": "/sio/2sisr-fil-rouge/p12-restauration-rpo-rto-slides.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
   },
   {
    "slug": "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-slides",
@@ -3549,6 +3549,22 @@
      "text": "4. Restitution"
     }
    ]
+  },
+  {
+   "slug": "sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde-slides",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Auditer une politique de sauvegarde",
+   "sousTitre": "Besoins, règle 3-2-1, rançongiciel",
+   "nature": "Diaporama",
+   "date": "2026-12-07",
+   "pdf": "/sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde-slides.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
   },
   {
    "slug": "sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde",
@@ -4476,7 +4492,8 @@
     "sio/2sisr-fil-rouge/p10-repartition-nginx-upstream",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite-slides",
     "sio/2sisr-fil-rouge/p11-panne-diagnostic-disponibilite",
-    "sio/2sisr-fil-rouge/p12-p14-restauration-rancongiciel-slides",
+    "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-slides",
+    "sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde-slides",
     "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
     "sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde",
     "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-slides",

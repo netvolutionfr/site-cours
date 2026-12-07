@@ -286,14 +286,39 @@ function majCoffre() {
   });
 }
 
+// Coloration en superposition : une couche colorée, sans pointeur, par-dessus la zone de saisie au texte transparent.
+const MOTS_PY = new Set("False None True and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(" "));
+const FONCS_PY = new Set("print len range input int float str list dict tuple bool abs min max sum sorted round type enumerate zip".split(" "));
+const JETON_PY = /(#[^\n]*)|([rbfuRBFU]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?))|(\b\d+(?:\.\d+)?\b)|([\p{L}_][\p{L}\p{N}_]*)|([^#"'\p{L}\p{N}_]+|[\s\S])/gu;
+const echapper = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function colorerPy(code) {
+  const html = code.replace(JETON_PY, (t, com, txt, nb, mot) => {
+    const c = com ? "com" : txt ? "txt" : nb ? "nb" : MOTS_PY.has(mot) ? "mot" : FONCS_PY.has(mot) ? "fn" : "";
+    return c ? `<span class="py-${c}">${echapper(t)}</span>` : echapper(t);
+  });
+  return html + "\n"; // une dernière ligne vide garde sa hauteur
+}
+
 document.querySelectorAll(".exo-py").forEach((exo, i) => {
   const zone = exo.querySelector("textarea");
+  zone.setAttribute("wrap", "off");
+  const enveloppe = document.createElement("div");
+  enveloppe.className = "zone-py";
+  const couche = document.createElement("pre");
+  couche.className = "coloration";
+  couche.setAttribute("aria-hidden", "true");
+  zone.replaceWith(enveloppe);
+  enveloppe.append(zone, couche);
+  const st = getComputedStyle(zone);
+  Object.assign(couche.style, { font: st.font, padding: st.padding, borderWidth: st.borderWidth, tabSize: st.tabSize });
+  const peindre = () => { couche.innerHTML = colorerPy(zone.value); couche.scrollLeft = zone.scrollLeft; couche.scrollTop = zone.scrollTop; };
+  zone.addEventListener("scroll", () => { couche.scrollLeft = zone.scrollLeft; couche.scrollTop = zone.scrollTop; });
   const depart = zone.value;
   const cle = "exo-py:" + location.pathname + ":" + i;
   const sauve = lire(cle);
   if (sauve !== null) zone.value = sauve;
   // La zone suit la hauteur du code : plus besoin de l'agrandir à la main.
-  const ajuster = () => { if (!zone.offsetParent) return; zone.style.height = "auto"; zone.style.height = zone.scrollHeight + 2 + "px"; };
+  const ajuster = () => { peindre(); if (!zone.offsetParent) return; zone.style.height = "auto"; zone.style.height = zone.scrollHeight + 2 + "px"; };
   ajuster();
   const tests = JSON.parse(exo.querySelector("script.tests").textContent);
   const sortie = exo.querySelector(".sortie");
