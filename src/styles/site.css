@@ -58,7 +58,8 @@ details.corriges > summary { cursor: pointer; font-weight: 700; font-size: var(-
 .exo-py { border: 1px solid var(--sl-color-hairline); border-radius: .6rem; padding: .2rem 1rem 1rem; }
 .editeur textarea { width: 100%; min-height: 9.5em; font: 15px/1.45 var(--sl-font-mono); background: var(--sl-color-bg-inline-code); color: var(--sl-color-white); border: 1px solid var(--sl-color-hairline); border-radius: .5rem; padding: 10px; tab-size: 4; resize: vertical; }
 .zone-py { position: relative; }
-.zone-py textarea { display: block; color: transparent; caret-color: var(--sl-color-white); white-space: pre; }
+.zone-py textarea { display: block; color: transparent; caret-color: var(--sl-color-white); white-space: pre; padding-left: calc(2.8em + 10px); }
+.zone-py .gouttiere { position: absolute; top: 0; left: 0; bottom: 0; width: 2.8em; margin: 0; padding: 0 .6em 0 0; box-sizing: border-box; border: 0 solid transparent; border-right: 1px solid var(--sl-color-hairline); border-radius: .5rem 0 0 .5rem; background: var(--sl-color-bg-inline-code); color: var(--sl-color-gray-3); text-align: right; white-space: pre; overflow: hidden; pointer-events: none; user-select: none; }
 .zone-py .coloration { position: absolute; inset: 0; margin: 0; overflow: hidden; pointer-events: none; box-sizing: border-box; border: 1px solid transparent; border-radius: .5rem; background: none; color: var(--sl-color-white); white-space: pre; }
 .zone-py .py-mot { color: var(--sl-color-blue-high); }
 .zone-py .py-fn { color: var(--sl-color-purple); }
