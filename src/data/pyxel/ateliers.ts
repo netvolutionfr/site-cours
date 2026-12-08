@@ -166,11 +166,11 @@ Jeu()
 	},
 	'atelier-pyxel-labyrinthe': {
 		id: 'labyrinthe',
-		titre: 'Où va l’octet ?',
+		titre: 'Où va le héros ?',
 		consigne:
-			"Projet de l'année : un octet ramasse des bits dans un labyrinthe, des bugs le poursuivent. Le moteur du jeu a besoin de <code>case_suivante</code> pour déplacer chaque personnage. Une position est un <strong>tuple</strong> <code>(ligne, colonne)</code> ; la ligne 0 est en haut. Complétez la fonction, vérifiez les tests, puis lancez le jeu.",
+			"Projet de l'année : un héros ramasse des pastilles dans un labyrinthe, des fantômes le poursuivent. Le moteur du jeu a besoin de <code>case_suivante</code> pour déplacer chaque personnage. Une position est un <strong>tuple</strong> <code>(ligne, colonne)</code> ; la ligne 0 est en haut. Complétez la fonction, vérifiez les tests, puis lancez le jeu.",
 		commandes:
-			"Cliquez dans l'écran de jeu pour démarrer, puis flèches pour déplacer l'octet. R : rejouer. Démonstration : L amène au niveau 255, puis N passe au niveau suivant. Après une modification, « Lancer le jeu » relance avec votre nouveau code.",
+			"Cliquez dans l'écran de jeu pour démarrer, puis flèches pour déplacer le héros. R : rejouer. Démonstration : L amène au niveau 255, puis N passe au niveau suivant. Après une modification, « Lancer le jeu » relance avec votre nouveau code.",
 		depart: `def case_suivante(position, direction):
     """Renvoie la position voisine dans la direction donnée, sous forme de tuple.
     position : tuple (ligne, colonne) ; la ligne 0 est en haut
@@ -192,7 +192,7 @@ Jeu()
 import pyxel
 
 # --- Fonctions du projet (version du professeur) ---
-POINTS_BIT = 10
+POINTS_PASTILLE = 10
 DIRECTIONS = ("haut", "bas", "gauche", "droite")
 
 
@@ -217,8 +217,8 @@ def est_mur(carte, ligne, col):
     return carte[ligne][col] == "#"
 
 
-def compter_gommes(carte):
-    """Renvoie le nombre de bits ('.') qui restent dans la carte."""
+def compter_pastilles(carte):
+    """Renvoie le nombre de pastilles ('.') qui restent dans la carte."""
     total = 0
     for rangee in carte:
         for case in rangee:
@@ -228,11 +228,11 @@ def compter_gommes(carte):
 
 
 def manger(carte, ligne, col):
-    """Si la case contient un bit, le remplace par une case vide et renvoie les points
+    """Si la case contient une pastille, le remplace par une case vide et renvoie les points
     gagnés ; sinon renvoie 0."""
     if carte[ligne][col] == ".":
         carte[ligne][col] = " "
-        return POINTS_BIT
+        return POINTS_PASTILLE
     return 0
 
 
@@ -267,9 +267,9 @@ CARTE = [
     "#.###.###.#.###.###.#",
     "#...................#",
     "#.###.#.#####.#.###.#",
-    "#.....#...B...#.....#",
+    "#.....#...F...#.....#",
     "#####.###.#.###.#####",
-    "#.........B.........#",
+    "#.........F.........#",
     "#.###.#.#####.#.###.#",
     "#...#.....H.....#...#",
     "###.#.#.#####.#.#.###",
@@ -291,16 +291,16 @@ jeu = {}
 def charger_niveau():
     """Recharge la carte et replace les personnages (le score et les vies restent)."""
     carte = convertir_carte(CARTE)
-    jeu["bugs"] = []
+    jeu["fantomes"] = []
     for ligne in range(len(carte)):
         for col in range(len(carte[0])):
             if carte[ligne][col] == "H":
                 jeu["depart"] = (ligne, col)
                 carte[ligne][col] = " "
-            elif carte[ligne][col] == "B":
-                jeu["bugs"].append([(ligne, col), "gauche"])
+            elif carte[ligne][col] == "F":
+                jeu["fantomes"].append([(ligne, col), "gauche"])
                 carte[ligne][col] = " "
-    jeu["depart_bugs"] = [b[0] for b in jeu["bugs"]]
+    jeu["depart_fantomes"] = [b[0] for b in jeu["fantomes"]]
     jeu["carte"] = carte
     jeu["heros"] = jeu["depart"]
     jeu["direction"] = None
@@ -312,16 +312,16 @@ def demarrer_partie():
     charger_niveau()
 
 
-def deplacer_bug(bug):
+def deplacer_fantome(fantome):
     """Au hasard parmi les directions libres, sans faire demi-tour sauf impasse."""
-    position, direction = bug
+    position, direction = fantome
     libres = [d for d in DIRECTIONS if peut_avancer(jeu["carte"], position, d)]
     sans_demi_tour = [d for d in libres if d != OPPOSE[direction]]
     choix = sans_demi_tour or libres
     if choix:
         direction = choix[pyxel.rndi(0, len(choix) - 1)]
-        bug[0] = case_suivante(position, direction)
-        bug[1] = direction
+        fantome[0] = case_suivante(position, direction)
+        fantome[1] = direction
 
 
 def perdre_vie():
@@ -332,8 +332,8 @@ def perdre_vie():
         return
     jeu["heros"] = jeu["depart"]
     jeu["direction"] = None
-    for bug, depart in zip(jeu["bugs"], jeu["depart_bugs"]):
-        bug[0] = depart
+    for fantome, depart in zip(jeu["fantomes"], jeu["depart_fantomes"]):
+        fantome[0] = depart
 
 
 def update():
@@ -358,14 +358,14 @@ def update():
             ligne, col = jeu["heros"]
             partie["score"] = partie["score"] + manger(jeu["carte"], ligne, col)
 
-    lenteur = max(6, 14 - partie["niveau"] % 8)        # les bugs accélèrent
+    lenteur = max(6, 14 - partie["niveau"] % 8)        # les fantômes accélèrent
     if pyxel.frame_count % lenteur == 0:
-        for bug in jeu["bugs"]:
-            deplacer_bug(bug)
+        for fantome in jeu["fantomes"]:
+            deplacer_fantome(fantome)
 
-    if collision(jeu["heros"], [b[0] for b in jeu["bugs"]]):
+    if collision(jeu["heros"], [b[0] for b in jeu["fantomes"]]):
         perdre_vie()
-    elif compter_gommes(jeu["carte"]) == 0:
+    elif compter_pastilles(jeu["carte"]) == 0:
         niveau_suivant(partie)
         charger_niveau()
 
@@ -376,19 +376,21 @@ def ecran(position):
     return col * TAILLE, ligne * TAILLE + HAUT_INFOS
 
 
-def dessiner_octet(x, y):
+def dessiner_heros(x, y):
     pyxel.circ(x + 3, y + 3, 3, 11)
     pyxel.pset(x + 2, y + 2, 0)
     pyxel.pset(x + 5, y + 2, 0)
     pyxel.line(x + 2, y + 5, x + 4, y + 5, 3)
 
 
-def dessiner_bug(x, y):
-    pyxel.line(x, y + 2, x + 7, y + 5, 2)              # pattes
-    pyxel.line(x, y + 5, x + 7, y + 2, 2)
-    pyxel.elli(x + 1, y + 1, 6, 6, 8)
-    pyxel.pset(x + 2, y + 3, 7)
-    pyxel.pset(x + 5, y + 3, 7)
+def dessiner_fantome(x, y):
+    pyxel.circ(x + 3, y + 3, 3, 12)                    # tête arrondie
+    pyxel.rect(x, y + 3, 7, 4, 12)                     # drap
+    pyxel.pset(x + 1, y + 7, 12)                       # bas ondulé
+    pyxel.pset(x + 3, y + 7, 12)
+    pyxel.pset(x + 5, y + 7, 12)
+    pyxel.pset(x + 2, y + 3, 0)                        # yeux
+    pyxel.pset(x + 4, y + 3, 0)
 
 
 def dessiner_ecran_casse():
@@ -413,9 +415,9 @@ def draw():
                 pyxel.rectb(x, y, TAILLE, TAILLE, 5)
             elif case == ".":
                 pyxel.rect(x + 3, y + 3, 2, 2, 7)
-    for bug in jeu["bugs"]:
-        dessiner_bug(*ecran(bug[0]))
-    dessiner_octet(*ecran(jeu["heros"]))
+    for fantome in jeu["fantomes"]:
+        dessiner_fantome(*ecran(fantome[0]))
+    dessiner_heros(*ecran(jeu["heros"]))
     if partie["niveau"] == 0:
         dessiner_ecran_casse()
 
