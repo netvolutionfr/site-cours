@@ -1,0 +1,897 @@
+<div class="sequence-overview">
+<section id="objectifs" class="objectives">
+<h3>Objectifs</h3>
+<ul>
+<li>Reprendre les notions évaluées : RPO, RTO, intégrité, script de
+sauvegarde, règle 3-2-1, rançongiciel, violation de données.</li>
+<li>S’entraîner à justifier chaque réponse par un élément précis d’un
+document.</li>
+<li>Vérifier, sans notes, ce que l’on sait refaire seul.</li>
+</ul>
+</section>
+<section id="à-relire-avant" class="prerequisites">
+<h3>À relire avant</h3>
+<ul>
+<li>Bloc 2 : activités « Serveur perdu » (P12) et « Sauvegarde terminée…
+vraiment ? » (P13).</li>
+<li>Bloc 3 : « Auditer une politique de sauvegarde » (P14) ; RGPD,
+notification d’une violation (SQ01).</li>
+</ul>
+</section>
+<section id="sommaire" class="outline">
+<h3>Sommaire</h3>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ce que le DS évalue, et comment</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bloc 2 : sauvegarder, restaurer, mesurer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bloc 3 : rançongiciel, 3-2-1, RGPD, recommandations</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Exercices d’entraînement</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Auto-évaluation</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<p><strong>Le DS :</strong> mercredi 9 décembre, <strong>1
+heure</strong>, sur copie, sans document ni outil numérique. <strong>IA
+interdite</strong>, comme à l’épreuve E7. Deux dossiers indépendants :
+un par bloc.</p>
+<h2 id="partie-1-ce-que-le-ds-évalue-et-comment">Partie 1 — Ce que le DS
+évalue, et comment</h2>
+<p>Le DS ressemble aux activités des 7 et 8 décembre : on vous donne des
+<strong>documents</strong> (script, traces, main courante, politique de
+sauvegarde) et vous les exploitez. Ce n’est pas un contrôle de
+définitions : une réponse juste mais sans appui dans les documents vaut
+peu.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ce qu’on attend</th>
+<th>Ce qui ne suffit pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« RPO = 2 h 15, de 09:00 (dernière copie exploitable, document 2) à
+11:15 (panne, document 3) »</td>
+<td>« Le RPO n’est pas tenu. »</td>
+</tr>
+<tr>
+<td>« L’archive du 12 fait 0 octet (ligne 4 du <code>ls</code>) : elle
+est vide »</td>
+<td>« L’archive semble bizarre. »</td>
+</tr>
+<tr>
+<td>« Le NAS est monté avec le compte administrateur volé : il est
+chiffré »</td>
+<td>« Le NAS n’est pas sécurisé. »</td>
+</tr>
+<tr>
+<td>« Mettre en place la double authentification sur l’accès distant
+»</td>
+<td>« Améliorer la sécurité. »</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Méthode, pour chaque question :</strong></p>
+<ol type="1">
+<li>Souligner le <strong>verbe</strong> (indiquer, calculer, justifier,
+expliquer, proposer) : il dit la forme de la réponse.</li>
+<li>Repérer <strong>combien</strong> d’éléments sont demandés (« trois
+mesures », « les deux instants »).</li>
+<li>Chercher dans les documents la <strong>ligne, l’heure ou la
+valeur</strong> qui sert de preuve.</li>
+<li>Écrire une réponse courte : affirmation, puis preuve, puis
+conséquence.</li>
+</ol>
+<h2 id="partie-2-bloc-2-sauvegarder-restaurer-mesurer">Partie 2 — Bloc 2
+: sauvegarder, restaurer, mesurer</h2>
+<h3 id="sauvegarde-et-restauration">Sauvegarde et restauration</h3>
+<p>Une <strong>sauvegarde</strong> est une copie ; une
+<strong>restauration</strong> remet le service en état. Une sauvegarde
+n’est prouvée utilisable qu’après une restauration réussie.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Vérification</th>
+<th>Ce qu’elle prouve</th>
+<th>Ce qu’elle ne prouve pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message « OK » dans un journal</td>
+<td>que la ligne <code>echo</code> s’est exécutée</td>
+<td>que les commandes précédentes ont réussi</td>
+</tr>
+<tr>
+<td>Taille du fichier</td>
+<td>un <strong>indice</strong> (0 octet, taille qui s’effondre)</td>
+<td>qu’une archive de bonne taille est saine</td>
+</tr>
+<tr>
+<td>Empreinte SHA-256 identique au manifeste</td>
+<td>que le fichier <strong>n’a pas changé</strong> depuis le calcul</td>
+<td>que le contenu était complet et correct au départ</td>
+</tr>
+<tr>
+<td><code>tar tzf archive.tar.gz</code></td>
+<td>que l’archive se <strong>relit</strong> en entier</td>
+<td>que les fichiers qu’elle contient sont utiles (un fichier vide se
+relit très bien)</td>
+</tr>
+<tr>
+<td>Restauration de test, service vérifié</td>
+<td>que la sauvegarde est <strong>exploitable</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>À retenir : l’empreinte d’un fichier vide ou incomplet est
+<strong>parfaitement valide</strong>. Elle garantit seulement que la
+copie téléchargée est identique à ce qui a été produit.</p>
+<h3 id="rpo-et-rto-objectif-et-mesure">RPO et RTO : objectif et
+mesure</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>RPO</th>
+<th>RTO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Combien de <strong>données</strong> peut-on perdre ?</td>
+<td>Combien de <strong>temps</strong> le service peut-il s’arrêter
+?</td>
+</tr>
+<tr>
+<td>Mesuré <strong>de</strong></td>
+<td>la dernière sauvegarde <strong>exploitable</strong></td>
+<td>le <strong>début</strong> de l’interruption</td>
+</tr>
+<tr>
+<td>Mesuré <strong>jusqu’à</strong></td>
+<td>l’instant de la perte (panne, chiffrement)</td>
+<td>le service <strong>vérifié du côté de l’utilisateur</strong></td>
+</tr>
+<tr>
+<td>S’améliore par</td>
+<td>des sauvegardes plus fréquentes, qui réussissent, stockées
+ailleurs</td>
+<td>une procédure écrite, des outils prêts, un TTL DNS court, des tests
+de restauration</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Les pièges des instants :</strong></p>
+<ul>
+<li><strong>RPO</strong> : on ne part pas de la dernière sauvegarde
+<em>produite</em>, mais de la dernière sauvegarde <em>exploitable</em>.
+Si les trois dernières archives sont vides, on remonte jusqu’à la
+bonne.</li>
+<li><strong>RTO, début</strong> : l’heure de la panne, pas l’heure où
+quelqu’un s’en aperçoit ou décide d’agir.</li>
+<li><strong>RTO, fin</strong> : un <code>curl http://127.0.0.1</code>
+réussi sur le serveur ne prouve que l’application en local. Le service
+est rendu quand un utilisateur <strong>depuis l’extérieur</strong>
+(HTTPS, nom de domaine, certificat valide) y accède. Le compte rendu
+envoyé ensuite est administratif : il ne compte pas.</li>
+<li><strong>Comparer</strong> : écrire la mesure, l’objectif, et
+conclure « tenu » ou « non tenu ».</li>
+</ul>
+<p><strong>Calculer une durée qui passe minuit :</strong> de lundi 22:30
+à mercredi 06:10 = 1 h 30 (jusqu’à minuit) + 24 h (mardi) + 6 h 10 =
+<strong>31 h 40</strong>.</p>
+<h3 id="la-procédure-de-reprise">La procédure de reprise</h3>
+<p>Dans l’ordre, chaque étape avec sa <strong>preuve</strong> :</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Preuve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nouvelle instance, accès SSH</td>
+<td>connexion réussie</td>
+</tr>
+<tr>
+<td>Logiciels installés (Docker, Nginx)</td>
+<td><code>docker ps</code>, <code>nginx -v</code> répondent</td>
+</tr>
+<tr>
+<td>Archive choisie, téléchargée, vérifiée</td>
+<td><code>sha256sum -c</code> : OK ; <code>tar tzf</code> relit
+l’archive</td>
+</tr>
+<tr>
+<td>Restauration (configuration, certificats, base)</td>
+<td>fichiers aux bons chemins, données présentes</td>
+</tr>
+<tr>
+<td>Services démarrés</td>
+<td><code>docker ps</code> : conteneurs actifs ; <code>nginx -t</code>
+réussi</td>
+</tr>
+<tr>
+<td>Test local</td>
+<td><code>curl http://127.0.0.1:…</code> répond <strong>avec les bonnes
+données</strong></td>
+</tr>
+<tr>
+<td>DNS mis à jour</td>
+<td><code>dig</code> renvoie la nouvelle adresse (délai : le
+<strong>TTL</strong>)</td>
+</tr>
+<tr>
+<td>Test de l’extérieur</td>
+<td>page en HTTPS depuis un réseau extérieur, certificat valide :
+<strong>fin du RTO</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lire-un-script-de-sauvegarde">Lire un script de sauvegarde</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">J</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> +%F<span class="va">)</span>                                    <span class="co"># date du jour : 2026-12-08</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">mysqldump</span> boutique <span class="op">&gt;</span> /backup/base-<span class="va">$J</span>.sql          <span class="co"># export de la base</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> czf /backup/site-<span class="va">$J</span>.tar.gz /etc/nginx /backup/base-<span class="va">$J</span>.sql   <span class="co"># archive</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> /backup/site-<span class="va">$J</span>.tar.gz <span class="op">&gt;</span> /backup/site-<span class="va">$J</span>.tar.gz.sha256 <span class="co"># empreinte</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">rclone</span> sync /backup distant:sauvegardes           <span class="co"># copie hors site</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> <span class="st">&#39;+%F %T&#39;</span><span class="va">)</span><span class="st"> sauvegarde OK&quot;</span> <span class="op">&gt;&gt;</span> /var/log/sauvegarde.log <span class="co"># journal</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Point à vérifier</th>
+<th>Ce qu’il faut savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code de retour</td>
+<td>chaque commande renvoie <code>0</code> si elle réussit, autre chose
+sinon (<code>$?</code>). Sans test, <strong>Bash passe à la ligne
+suivante</strong>.</td>
+</tr>
+<tr>
+<td>Redirection <code>&gt;</code></td>
+<td>le fichier est <strong>créé, même vide</strong>, avant que la
+commande s’exécute. Si la commande échoue, il reste un fichier de 0
+octet… qui sera archivé, haché et envoyé.</td>
+</tr>
+<tr>
+<td><code>echo … OK</code> en fin de script</td>
+<td>exécuté <strong>sans condition</strong> : le journal ment.</td>
+</tr>
+<tr>
+<td><code>set -euo pipefail</code></td>
+<td>arrête le script au premier échec (y compris dans un
+<code>|</code>).</td>
+</tr>
+<tr>
+<td><code>trap &#39;…&#39; ERR</code></td>
+<td>agit au moment de l’échec : journaliser,
+<strong>alerter</strong>.</td>
+</tr>
+<tr>
+<td>Erreurs de cron</td>
+<td>envoyées par courriel à la boîte locale de l’utilisateur, que
+personne ne lit.</td>
+</tr>
+<tr>
+<td><code>rclone sync</code></td>
+<td>rend le distant <strong>identique</strong> au local : propage
+suppressions, fichiers vides et fichiers chiffrés.</td>
+</tr>
+<tr>
+<td><code>rclone copy</code></td>
+<td>ajoute sans supprimer à distance ; un fichier abîmé remplace quand
+même l’ancien du même nom.</td>
+</tr>
+<tr>
+<td>Protection côté distant</td>
+<td><strong>versionnement</strong> ou <strong>verrouillage</strong> des
+objets (copie immuable) ; identifiants sans droit de suppression.</td>
+</tr>
+<tr>
+<td>Confidentialité</td>
+<td>une archive qui quitte le serveur se <strong>chiffre</strong>
+(<code>gpg</code>, <code>age</code>) : clés privées, données
+personnelles.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lire une ligne cron :</strong> <code>0 3 * * *</code> =
+minute 0, heure 3, tous les jours. <code>30 22 * * 1-5</code> = 22 h 30,
+du lundi au vendredi.</p>
+<h2 id="partie-3-bloc-3-rançongiciel-3-2-1-rgpd">Partie 3 — Bloc 3 :
+rançongiciel, 3-2-1, RGPD</h2>
+<h3 id="la-règle-3-2-1">La règle 3-2-1</h3>
+<table>
+<thead>
+<tr>
+<th>Chiffre</th>
+<th>Exigence</th>
+<th>Protège contre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3</strong></td>
+<td>trois copies (l’original compris)</td>
+<td>la panne d’une copie</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>deux supports différents</td>
+<td>la panne d’une technologie</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>une copie hors site</td>
+<td>incendie, vol, inondation</td>
+</tr>
+</tbody>
+</table>
+<p>Aujourd’hui on ajoute souvent : <strong>une copie hors ligne ou
+immuable</strong> (3-2-1-1), parce que le rançongiciel atteint tout ce
+qui est joignable.</p>
+<p><strong>Ne sont pas des copies indépendantes :</strong> un RAID
+(recopie instantanée), un dossier synchronisé (recopie les fichiers
+chiffrés), un export sur le même serveur, une copie hors site trop
+ancienne pour être utile, une sauvegarde jamais restaurée.</p>
+<p>Toujours distinguer <strong>« sur le papier »</strong> (on compte les
+copies décrites) et <strong>« face à l’incident »</strong> (on compte
+celles qui ont survécu).</p>
+<h3 id="ce-quun-rançongiciel-atteint">Ce qu’un rançongiciel atteint</h3>
+<p>L’attaquant agit <strong>avec les droits du compte volé</strong>.
+Pour chaque copie, une seule question : <strong>« le compte compromis
+pouvait-il l’écrire ou la joindre ? »</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Copie</th>
+<th>Survit ?</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lecteur réseau monté avec le compte volé</td>
+<td>Non</td>
+<td>le compte y écrit comme sur le serveur</td>
+</tr>
+<tr>
+<td>Copie synchronisée depuis une copie chiffrée</td>
+<td>Non</td>
+<td>la synchronisation recopie les fichiers chiffrés</td>
+</tr>
+<tr>
+<td>NAS qui <strong>tire</strong> la sauvegarde avec son propre compte,
+instantanés immuables</td>
+<td>Oui</td>
+<td>le compte volé ne peut ni l’écrire ni effacer les instantanés</td>
+</tr>
+<tr>
+<td>Disque débranché, bande dans un coffre</td>
+<td>Oui</td>
+<td>hors ligne… mais la perte remonte à sa date</td>
+</tr>
+<tr>
+<td>Service hébergé, autre compte</td>
+<td>En général oui</td>
+<td>hors de portée du compte volé</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Attaque type :</strong> accès (mot de passe volé, bureau à
+distance exposé, faille) → droits d’administrateur → repérage des
+sauvegardes → destruction des sauvegardes joignables → vol
+(<strong>exfiltration</strong>) puis chiffrement des données.</p>
+<p><strong>Perte de données en restaurant la seule copie saine
+:</strong> de la date de cette copie à l’attaque.</p>
+<h3 id="rgpd-violation-de-données-personnelles">RGPD : violation de
+données personnelles</h3>
+<p>Une <strong>violation de données personnelles</strong> est une
+atteinte à la sécurité qui entraîne la destruction, la perte,
+l’altération, la divulgation ou l’accès non autorisé à des données
+personnelles, accidentelle ou illicite. On la qualifie par les critères
+touchés :</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Atteint quand…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disponibilité</strong></td>
+<td>les données sont perdues, chiffrées, inaccessibles</td>
+</tr>
+<tr>
+<td><strong>Intégrité</strong></td>
+<td>les données sont modifiées ou altérées</td>
+</tr>
+<tr>
+<td><strong>Confidentialité</strong></td>
+<td>les données sont lues ou copiées par un tiers (exfiltration)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Niveau de risque pour les personnes</th>
+<th>Obligations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Risque improbable (données chiffrées, clé non compromise)</td>
+<td>inscription au <strong>registre des violations</strong>, pas de
+notification</td>
+</tr>
+<tr>
+<td>Risque</td>
+<td><strong>notification à la CNIL sous 72 h</strong> après la
+découverte + registre</td>
+</tr>
+<tr>
+<td>Risque élevé (données sensibles, financières, usurpation,
+hameçonnage possible)</td>
+<td>CNIL sous 72 h + <strong>information des personnes concernées sans
+délai</strong> + registre</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Le <strong>responsable de traitement</strong> (l’organisation)
+notifie. Le <strong>sous-traitant</strong> (le prestataire) prévient le
+responsable <strong>sans délai</strong>.</li>
+<li>La notification indique : la nature de la violation, les catégories
+et le nombre approximatif de personnes et de données, les conséquences
+probables, les mesures prises ou prévues.</li>
+<li>Une exfiltration de coordonnées expose les personnes à de
+l’<strong>hameçonnage ciblé</strong> : c’est un argument pour le risque
+élevé.</li>
+<li>Le dépôt de <strong>plainte</strong> et le signalement
+(cybermalveillance.gouv.fr) sont recommandés, à côté des obligations
+RGPD.</li>
+</ul>
+<h3 id="formuler-une-recommandation">Formuler une recommandation</h3>
+<p>Quatre éléments, chacun <strong>relié à un fait</strong> des
+documents :</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Faiblesse constatée</th>
+<th>Risque</th>
+<th>Mesure (vérifiable)</th>
+<th>Priorité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>un fait du document</td>
+<td>ce qui peut arriver</td>
+<td>une action précise</td>
+<td>1 = cette semaine, 2 = ce trimestre</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Priorité 1</strong> : risque grave déjà réalisé ou sans
+aucune protection, mesure rapide.</li>
+<li><strong>Priorité 2</strong> : améliore une protection existante,
+demande un achat, une procédure, une formation.</li>
+<li>Ordre de pensée : d’abord ce qui rend la <strong>restauration
+possible</strong> (une copie qui survit), puis ce qui <strong>ferme
+l’entrée</strong> de l’attaquant, puis ce qui réduit la
+<strong>perte</strong> (RPO), puis ce qui accélère la
+<strong>reprise</strong> (RTO).</li>
+</ul>
+<p><strong>Pas des mesures :</strong> « sécuriser le serveur », «
+sauvegarder plus », « sensibiliser ». <strong>Des mesures :</strong> «
+double authentification sur le VPN », « fermer le port 3389 sur la box
+et passer par un VPN », « mots de passe uniques et changés après une
+fuite », « comptes d’administration séparés des comptes du quotidien »,
+« compte de sauvegarde dédié, NAS non monté sur le serveur », «
+instantanés immuables », « alerte par courriel si le script échoue », «
+test de restauration trimestriel daté ».</p>
+<h2 class="new-page" id="partie-4-exercices-dentraînement">Partie 4 —
+Exercices d’entraînement</h2>
+<p>Seul, sur papier, sans regarder les parties 2 et 3. Corrigés à la
+fin.</p>
+<h3 id="exercice-1-choisir-larchive-mesurer-rpo-et-rto">Exercice 1 —
+Choisir l’archive, mesurer RPO et RTO</h3>
+<p>Une agence de voyages héberge son site de réservation sur une
+instance cloud. Sauvegarde chaque nuit à 02:00. Objectifs : <strong>RPO
+24 h</strong>, <strong>RTO 3 h</strong>.</p>
+<pre class="text"><code>$ sha256sum -c manifeste.sha256
+resa-2026-11-16.tar.gz: OK
+resa-2026-11-17.tar.gz: OK
+resa-2026-11-18.tar.gz: FAILED</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Heure (mercredi 18/11)</th>
+<th>Événement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:20</td>
+<td>L’instance est supprimée par erreur.</td>
+</tr>
+<tr>
+<td>09:45</td>
+<td>Un client signale que le site ne répond plus.</td>
+</tr>
+<tr>
+<td>10:15</td>
+<td>Décision de reconstruire.</td>
+</tr>
+<tr>
+<td>11:30</td>
+<td>Archive restaurée, <code>curl http://127.0.0.1</code> répond.</td>
+</tr>
+<tr>
+<td>11:40</td>
+<td>Enregistrement DNS modifié (TTL : 3 600 s).</td>
+</tr>
+<tr>
+<td>12:45</td>
+<td>Page en HTTPS affichée depuis un téléphone en 4G, certificat
+valide.</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>Rapport envoyé à la direction.</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Quelle archive restaurer ? Justifier.</li>
+<li>Calculer le RPO mesuré et le comparer à l’objectif.</li>
+<li>Calculer le RTO mesuré et le comparer à l’objectif. Pourquoi ne pas
+s’arrêter à 11:30 ?</li>
+<li>Quelle étape a coûté le plus de temps, et quelle mesure l’aurait
+réduite ?</li>
+</ol>
+<h3 id="exercice-2-le-script-qui-dit-ok">Exercice 2 — Le script qui dit
+« OK »</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">J</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> +%F<span class="va">)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> czf /mnt/nas/compta-<span class="va">$J</span>.tar.gz /srv/compta</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> /mnt/nas/compta-<span class="va">$J</span>.tar.gz <span class="op">&gt;</span> /mnt/nas/compta-<span class="va">$J</span>.tar.gz.sha256</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$J</span><span class="st"> sauvegarde OK&quot;</span> <span class="op">&gt;&gt;</span> /var/log/sauvegarde.log</span></code></pre></div>
+<p>Planifié par
+<code>45 23 * * 1-5 root /usr/local/sbin/sauve-compta.sh</code>. Depuis
+un redémarrage le lundi 30/11, le NAS n’est plus monté sur
+<code>/mnt/nas</code> : le dossier existe, mais il est vide et
+appartient au disque du serveur, qui se remplit.</p>
+<ol type="1">
+<li>Quand le script s’exécute-t-il ?</li>
+<li>Le journal affiche « OK » chaque soir. Pourquoi ?</li>
+<li>Où sont réellement écrites les archives depuis le 30/11 ? Quelle
+conséquence si le serveur tombe en panne ?</li>
+<li>Les empreintes recalculées sont identiques aux fichiers
+<code>.sha256</code>. Est-ce une preuve que la sauvegarde fonctionne ?
+Justifier.</li>
+<li>Proposer deux corrections du script et une vérification hors du
+script.</li>
+</ol>
+<h3 id="exercice-3-la-politique-dun-cabinet-darchitectes">Exercice 3 —
+La politique d’un cabinet d’architectes</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Copie</th>
+<th>Ce qui est fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serveur de fichiers</td>
+<td>Plans et contrats des clients.</td>
+</tr>
+<tr>
+<td>NAS (même local)</td>
+<td>Sauvegarde chaque soir à 21 h, NAS monté en <code>P:</code> sur le
+serveur avec le compte administrateur.</td>
+</tr>
+<tr>
+<td>Stockage en ligne</td>
+<td>Le NAS <strong>synchronise</strong> chaque nuit à 1 h son contenu
+vers un stockage en ligne.</td>
+</tr>
+<tr>
+<td>Disque externe</td>
+<td>Copie le 1er de chaque mois, emporté par le gérant à son domicile.
+Dernière copie : 1er décembre.</td>
+</tr>
+</tbody>
+</table>
+<p>Le <strong>samedi 5 décembre à 23 h 30</strong>, un attaquant se
+connecte au serveur avec le compte administrateur, dont le mot de passe
+avait été obtenu par hameçonnage. Tous les fichiers sont chiffrés à
+minuit ; 3 Go de données (dont les coordonnées et RIB des clients) sont
+partis vers l’extérieur. Constat le <strong>lundi 7 décembre à 8 h
+30</strong>.</p>
+<ol type="1">
+<li>Pour chaque copie, dire si elle survit, avec la raison.</li>
+<li>La règle 3-2-1 est-elle respectée sur le papier ? Face à l’attaque
+?</li>
+<li>Quelle quantité de données est perdue si l’on restaure la seule
+copie saine ?</li>
+<li>Qualifier la violation (critères touchés) et indiquer les
+obligations RGPD du cabinet : destinataires, délais.</li>
+<li>Proposer trois recommandations hiérarchisées dans un tableau
+(faiblesse, risque, mesure, priorité).</li>
+</ol>
+<h2 id="partie-5-auto-évaluation">Partie 5 — Auto-évaluation</h2>
+<p>Cocher ce que vous savez faire <strong>sans regarder vos
+notes</strong> ; revoir le reste dans la partie correspondante.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Je sais…</th>
+<th>Partie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dire ce que prouve et ne prouve pas une empreinte SHA-256</td>
+<td>2</td>
+</tr>
+<tr>
+<td>expliquer pourquoi un journal « OK » ne prouve rien</td>
+<td>2</td>
+</tr>
+<tr>
+<td>expliquer pourquoi une redirection <code>&gt;</code> laisse un
+fichier vide quand la commande échoue</td>
+<td>2</td>
+</tr>
+<tr>
+<td>choisir les deux bons instants d’un RPO et d’un RTO, et les comparer
+aux objectifs</td>
+<td>2</td>
+</tr>
+<tr>
+<td>calculer une durée qui passe minuit</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ordonner une reprise et donner la preuve de chaque étape</td>
+<td>2</td>
+</tr>
+<tr>
+<td>expliquer la différence entre <code>rclone sync</code> et
+<code>rclone copy</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>lire une ligne cron</td>
+<td>2</td>
+</tr>
+<tr>
+<td>appliquer la règle 3-2-1 « sur le papier » et « face à l’incident
+»</td>
+<td>3</td>
+</tr>
+<tr>
+<td>dire pour chaque copie si un rançongiciel l’atteint, et
+pourquoi</td>
+<td>3</td>
+</tr>
+<tr>
+<td>qualifier une violation de données et donner destinataires et
+délais</td>
+<td>3</td>
+</tr>
+<tr>
+<td>rédiger une recommandation avec faiblesse, risque, mesure et
+priorité</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<details class="corriges"><summary>Corrigés — à ouvrir après avoir cherché</summary>
+<h3 id="exercice-1">Exercice 1</h3>
+<ol type="1">
+<li><strong><code>resa-2026-11-17</code></strong> : son empreinte est
+identique au manifeste (« OK »). Celle du 18/11 est « FAILED » : le
+fichier n’est plus celui qui a été produit, on ne le restaure pas.</li>
+<li>De la dernière sauvegarde exploitable (<strong>17/11 à
+02:00</strong>) à la perte (<strong>18/11 à 09:20</strong>) : 24 h + 7 h
+20 = <strong>31 h 20</strong>. Objectif de 24 h <strong>non
+tenu</strong>. Avec l’archive du 18/11 saine, on aurait perdu 7 h
+20.</li>
+<li>De la panne (<strong>09:20</strong>) au service vérifié de
+l’extérieur (<strong>12:45</strong>) : <strong>3 h 25</strong>. Objectif
+de 3 h <strong>non tenu</strong>. 11:30 ne vérifie que l’application en
+local, sans le nom de domaine ni HTTPS ; 14:00 est administratif. Le
+début est 09:20, pas 09:45 : le service était déjà arrêté.</li>
+<li>La propagation DNS : de 11:40 à 12:45, à cause du TTL de 3 600 s.
+Abaisser le TTL à l’avance (300 s) ou conserver une adresse IP
+réutilisable (RTO). Accepter aussi les 55 min avant la décision : une
+procédure écrite permet de démarrer tout de suite.</li>
+</ol>
+<h3 id="exercice-2">Exercice 2</h3>
+<ol type="1">
+<li>À <strong>23 h 45, du lundi au vendredi</strong>.</li>
+<li>Le script ne teste aucun code de retour et n’a pas
+<code>set -e</code> : <code>echo</code> s’exécute quoi qu’il arrive. Le
+message prouve seulement que la dernière ligne a tourné.</li>
+<li>Sur le <strong>disque du serveur</strong> lui-même, dans le dossier
+<code>/mnt/nas</code> vide. La sauvegarde est sur la même machine que
+les données : si le serveur tombe, originaux et sauvegardes
+disparaissent ensemble. Le disque se remplit, et un jour
+<code>tar</code> échouera aussi.</li>
+<li>Non. L’empreinte prouve que le fichier n’a pas changé depuis son
+calcul, pas qu’il est au bon endroit ni complet. Ici les archives
+peuvent être correctes… mais stockées au mauvais endroit.</li>
+<li>Dans le script : <code>set -euo pipefail</code> et <code>trap</code>
+qui envoie une alerte en cas d’échec ; vérifier que le NAS est monté
+avant de commencer (<code>mountpoint -q /mnt/nas || exit 1</code>) ;
+relire l’archive (<code>tar tzf</code>) avant d’écrire « OK ». Hors du
+script : contrôler chaque matin la présence et la taille de l’archive
+<strong>sur le NAS</strong>, ou mieux, un test de restauration
+régulier.</li>
+</ol>
+<h3 id="exercice-3">Exercice 3</h3>
+<ol type="1">
+<li>Serveur : <strong>chiffré</strong> (compte administrateur). NAS :
+<strong>chiffré</strong>, monté en <code>P:</code> avec le compte
+administrateur, il est joignable comme un disque du serveur. Stockage en
+ligne : <strong>chiffré</strong>, la synchronisation de 1 h (dimanche
+6/12) a recopié les fichiers chiffrés. Disque externe :
+<strong>survit</strong>, il est débranché et au domicile du gérant.</li>
+<li>Sur le papier : oui (quatre copies, plusieurs supports, deux copies
+hors site). Face à l’attaque : <strong>non</strong>, une seule copie
+survit ; la synchronisation et le montage avec le compte administrateur
+rendent les autres dépendantes du serveur.</li>
+<li>Du <strong>1er décembre</strong> au <strong>5 décembre à
+minuit</strong> : environ <strong>5 jours</strong> de plans et de
+contrats.</li>
+<li>Violation de données personnelles : <strong>disponibilité</strong>
+(fichiers chiffrés) et <strong>confidentialité</strong> (exfiltration de
+coordonnées et de RIB). Risque élevé (données financières, hameçonnage
+et fraude possibles) : <strong>notification à la CNIL sous 72 h</strong>
+à partir du constat (lundi 7/12, 8 h 30, soit avant le jeudi 10/12 à 8 h
+30), <strong>information des clients sans délai</strong>, inscription au
+<strong>registre des violations</strong>. Plainte et signalement
+recommandés.</li>
+<li>Exemple :</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Faiblesse constatée</th>
+<th>Risque</th>
+<th>Mesure</th>
+<th>Priorité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compte administrateur protégé par un seul mot de passe, obtenu par
+hameçonnage</td>
+<td>Prise de contrôle de tout le serveur</td>
+<td>Double authentification, compte d’administration séparé du compte du
+quotidien, mot de passe changé</td>
+<td>1</td>
+</tr>
+<tr>
+<td>NAS monté en <code>P:</code> avec le compte administrateur</td>
+<td>Sauvegardes chiffrées avec les originaux</td>
+<td>Compte de sauvegarde dédié, NAS non monté (il tire la sauvegarde),
+instantanés immuables</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Stockage en ligne synchronisé</td>
+<td>La copie hors site recopie les fichiers chiffrés</td>
+<td>Versionnement ou verrouillage des objets, copie au lieu de
+synchronisation</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Disque externe mensuel seulement</td>
+<td>Jusqu’à un mois de perte</td>
+<td>Rotation hebdomadaire de deux disques hors ligne</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Aucun test de restauration</td>
+<td>Sauvegardes inutilisables sans le savoir</td>
+<td>Test trimestriel daté, durée mesurée</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</details>

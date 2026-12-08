@@ -3613,6 +3613,112 @@
    ]
   },
   {
+   "slug": "sio/2sisr-fil-rouge/revision-ds-sauvegarde-rancongiciel-rgpd",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Réviser le DS du 9 décembre",
+   "sousTitre": "Sauvegarde, reprise, rançongiciel et RGPD · Blocs 2 et 3",
+   "nature": "Révision",
+   "date": "2026-12-08",
+   "pdf": "/sio/2sisr-fil-rouge/revision-ds-sauvegarde-rancongiciel-rgpd.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 2,
+     "slug": "partie-1-ce-que-le-ds-évalue-et-comment",
+     "text": "Partie 1 — Ce que le DS évalue, et comment"
+    },
+    {
+     "depth": 2,
+     "slug": "partie-2-bloc-2-sauvegarder-restaurer-mesurer",
+     "text": "Partie 2 — Bloc 2 : sauvegarder, restaurer, mesurer"
+    },
+    {
+     "depth": 3,
+     "slug": "sauvegarde-et-restauration",
+     "text": "Sauvegarde et restauration"
+    },
+    {
+     "depth": 3,
+     "slug": "rpo-et-rto-objectif-et-mesure",
+     "text": "RPO et RTO : objectif et mesure"
+    },
+    {
+     "depth": 3,
+     "slug": "la-procédure-de-reprise",
+     "text": "La procédure de reprise"
+    },
+    {
+     "depth": 3,
+     "slug": "lire-un-script-de-sauvegarde",
+     "text": "Lire un script de sauvegarde"
+    },
+    {
+     "depth": 2,
+     "slug": "partie-3-bloc-3-rançongiciel-3-2-1-rgpd",
+     "text": "Partie 3 — Bloc 3 : rançongiciel, 3-2-1, RGPD"
+    },
+    {
+     "depth": 3,
+     "slug": "la-règle-3-2-1",
+     "text": "La règle 3-2-1"
+    },
+    {
+     "depth": 3,
+     "slug": "ce-quun-rançongiciel-atteint",
+     "text": "Ce qu’un rançongiciel atteint"
+    },
+    {
+     "depth": 3,
+     "slug": "rgpd-violation-de-données-personnelles",
+     "text": "RGPD : violation de données personnelles"
+    },
+    {
+     "depth": 3,
+     "slug": "formuler-une-recommandation",
+     "text": "Formuler une recommandation"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-1-choisir-larchive-mesurer-rpo-et-rto",
+     "text": "Exercice 1 — Choisir l’archive, mesurer RPO et RTO"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-2-le-script-qui-dit-ok",
+     "text": "Exercice 2 — Le script qui dit « OK »"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-3-la-politique-dun-cabinet-darchitectes",
+     "text": "Exercice 3 — La politique d’un cabinet d’architectes"
+    },
+    {
+     "depth": 2,
+     "slug": "partie-5-auto-évaluation",
+     "text": "Partie 5 — Auto-évaluation"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-1",
+     "text": "Exercice 1"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-2",
+     "text": "Exercice 2"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-3",
+     "text": "Exercice 3"
+    }
+   ]
+  },
+  {
    "slug": "mastere/devops/SQ01-p01-culture-devops-cycle",
    "matiere": "mastere",
    "classe": "devops",
@@ -4497,7 +4603,8 @@
     "sio/2sisr-fil-rouge/p12-restauration-rpo-rto-distanciel",
     "sio/2sisr-fil-rouge/p14-audit-politique-sauvegarde",
     "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-slides",
-    "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit"
+    "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit",
+    "sio/2sisr-fil-rouge/revision-ds-sauvegarde-rancongiciel-rgpd"
    ]
   }
  ]
