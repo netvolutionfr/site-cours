@@ -879,6 +879,22 @@
    "composant": "Markdown"
   },
   {
+   "slug": "nsi/1g/SQ02-p03-tuple-definition-manipulation",
+   "matiere": "nsi",
+   "classe": "1g",
+   "rubrique": "",
+   "sequence": "nsi/1g/SQ02",
+   "titre": "Le tuple",
+   "sousTitre": "Définition, intérêt, manipulation et différences avec la liste",
+   "nature": "Diaporama",
+   "date": "2026-12-11",
+   "pdf": "/nsi/1g/SQ02-p03-tuple-definition-manipulation.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
+  },
+  {
    "slug": "nsi/1g/SQ02-p03-tuple-position-labyrinthe",
    "matiere": "nsi",
    "classe": "1g",
@@ -889,6 +905,22 @@
    "nature": "Diaporama",
    "date": "2026-12-07",
    "pdf": "/nsi/1g/SQ02-p03-tuple-position-labyrinthe.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
+  },
+  {
+   "slug": "nsi/1g/SQ02-p04-grille-carte-labyrinthe",
+   "matiere": "nsi",
+   "classe": "1g",
+   "rubrique": "",
+   "sequence": "nsi/1g/SQ02",
+   "titre": "Lire une grille",
+   "sousTitre": "Tableaux de tableaux : la carte du jeu et les scores des joueurs",
+   "nature": "Diaporama",
+   "date": "2026-12-11",
+   "pdf": "/nsi/1g/SQ02-p04-grille-carte-labyrinthe.pdf",
    "pieces": [],
    "brut": null,
    "titres": [],
@@ -4391,14 +4423,16 @@
    "code": "SQ02",
    "titre": "Types construits : des scores au tableau de bord",
    "debut": "2026-11-20",
-   "fin": "2026-12-07",
+   "fin": "2026-12-11",
    "supports": [
     "nsi/1g/SQ02-support-eleve",
     "nsi/1g/SQ02-p01-decouvrir-les-listes",
     "nsi/1g/SQ02-p02-parcourir-transformer",
     "nsi/1g/SQ02-defis-playlist-pyodide",
     "nsi/1g/SQ02-p03-tuple-position-labyrinthe",
-    "nsi/1g/atelier-pyxel-labyrinthe"
+    "nsi/1g/atelier-pyxel-labyrinthe",
+    "nsi/1g/SQ02-p03-tuple-definition-manipulation",
+    "nsi/1g/SQ02-p04-grille-carte-labyrinthe"
    ]
   },
   {

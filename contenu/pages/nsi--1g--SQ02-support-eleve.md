@@ -223,10 +223,31 @@ provoque une erreur <code>TypeError</code>.</p>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(position[<span class="dv">0</span>], position[<span class="dv">1</span>])   <span class="co"># 9 11</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>l, c <span class="op">=</span> case_suivante(<span class="dv">9</span>, <span class="dv">10</span>, <span class="st">&quot;haut&quot;</span>)</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(l, c)                       <span class="co"># 8 10</span></span></code></pre></div>
-<p>La ligne <code>l, c = …</code> <strong>déballe</strong> le tuple : la
-première valeur va dans <code>l</code>, la seconde dans <code>c</code>.
+<p>La ligne <code>l, c = …</code> <strong>déballe</strong>, ou
+décompose, le tuple : la première valeur va dans <code>l</code>, la
+seconde dans <code>c</code>. Il faut autant de variables que de valeurs
+: <code>x, y = (1, 2, 3)</code> provoque <code>ValueError</code>.
 L’ordre est une convention qu’il faut respecter partout dans le
 programme.</p>
+<p>Un tuple regroupe des valeurs qui <strong>vont ensemble</strong> et
+dont chaque place a un sens convenu : une position
+<code>(ligne, colonne)</code>, une date
+<code>(jour, mois, année)</code>, une couleur
+<code>(rouge, vert, bleu)</code>. Ses valeurs peuvent être de types
+différents, comme dans <code>(&quot;Ada&quot;, 17, &quot;1G&quot;)</code>. Les parenthèses
+sont facultatives (<code>9, 11</code> est un tuple), mais un tuple d’une
+seule valeur exige une virgule : <code>(5,)</code> est un tuple,
+<code>(5)</code> est l’entier 5.</p>
+<p>Tout ce qui <strong>lit</strong> une liste fonctionne sur un tuple :
+l’indice, y compris négatif (<code>date[-1]</code>), <code>len</code>,
+<code>in</code> et la boucle <code>for</code>. Ce qui
+<strong>modifie</strong> est refusé : <code>position[1] = 11</code>
+provoque <code>TypeError</code>, et un tuple n’a pas de méthode
+<code>append</code>. Pour déplacer le héros, on crée un nouveau tuple et
+on le range dans la variable :
+<code>position = (position[0], position[1] + 1)</code>. De même,
+<code>date + (8, 0)</code> crée un nouveau tuple sans modifier
+<code>date</code>.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -252,12 +273,20 @@ programme.</p>
 <td>impossible (<code>TypeError</code>)</td>
 </tr>
 <tr>
+<td>Lire : indice, <code>len</code>, <code>in</code>,
+<code>for</code></td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
 <td>Usage typique</td>
 <td>une série qui grandit : scores, playlist</td>
 <td>un enregistrement : position, date, bilan</td>
 </tr>
 </tbody>
 </table>
+<p>On combine souvent les deux : les positions des fantômes forment une
+<strong>liste de tuples</strong>, <code>[(5, 10), (7, 10)]</code>.</p>
 <p>Le même procédé sert pour les scores : le bilan d’une partie comporte
 le total <strong>et</strong> le nombre de manches réussies.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bilan(scores, seuil):</span>
@@ -312,6 +341,30 @@ reste.</p>
 <code>bilan_bonus(scores, seuil)</code>, qui renvoie le bilan après un
 bonus de deux points par manche, en réutilisant une compréhension et la
 fonction <code>bilan</code>.</p></li>
+<li><p><strong>Prévoir.</strong> Notez la sortie de chaque ligne, ou le
+nom de l’erreur, puis vérifiez dans EduPython.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>date <span class="op">=</span> (<span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">2026</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(date[<span class="dv">1</span>], <span class="bu">len</span>(date), date[<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>j, m, a <span class="op">=</span> date</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">-</span> <span class="dv">2009</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2026</span> <span class="kw">in</span> date, (<span class="dv">12</span>, <span class="dv">11</span>) <span class="op">==</span> (<span class="dv">11</span>, <span class="dv">12</span>))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(date <span class="op">+</span> (<span class="dv">8</span>,))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>date[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">12</span></span></code></pre></div></li>
+<li><p><strong>Tuple ou liste ?</strong> Pour chaque donnée, choisissez
+et justifiez en quelques mots : les scores d’une partie, manche après
+manche ; la position du héros ; votre date de naissance ; une playlist à
+laquelle on ajoute des titres ; les dimensions de la carte, 13 lignes et
+21 colonnes ; les positions des deux fantômes.</p></li>
+<li><p><strong>Les cases voisines.</strong> Avec
+<code>case_suivante(position, direction)</code>, écrivez
+<code>voisines(position)</code>, qui renvoie la liste des quatre
+positions voisines dans l’ordre haut, bas, gauche, droite.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> voisines((<span class="dv">9</span>, <span class="dv">10</span>)) <span class="op">==</span> [(<span class="dv">8</span>, <span class="dv">10</span>), (<span class="dv">10</span>, <span class="dv">10</span>), (<span class="dv">9</span>, <span class="dv">9</span>), (<span class="dv">9</span>, <span class="dv">11</span>)]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(voisines((<span class="dv">0</span>, <span class="dv">0</span>))) <span class="op">==</span> <span class="dv">4</span></span></code></pre></div></li>
+<li><p><strong>Tous les fantômes.</strong> Écrivez
+<code>deplacer_tous(positions, direction)</code>, qui renvoie la liste
+des nouvelles positions de tous les fantômes. Une compréhension
+suffit.</p></li>
 <li><p><strong>Extension — suivre un chemin.</strong> Écrivez
 <code>suivre(position, directions)</code>, qui part de
 <code>position</code>, applique une à une les directions de la liste et
@@ -324,13 +377,29 @@ scores</h3>
 <p>On range les scores de plusieurs joueurs dans une liste de listes.
 Chaque ligne représente un joueur. Chaque colonne correspond à une
 manche.</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>grille <span class="op">=</span> [</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">5</span>, <span class="dv">15</span>],  <span class="co"># joueur 1</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">9</span>,  <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">10</span>],  <span class="co"># joueur 2</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grille[<span class="dv">1</span>][<span class="dv">2</span>])</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>grille <span class="op">=</span> [</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">5</span>, <span class="dv">15</span>],  <span class="co"># joueur 1</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">9</span>,  <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">10</span>],  <span class="co"># joueur 2</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grille[<span class="dv">1</span>][<span class="dv">2</span>])</span></code></pre></div>
 <p><code>grille[1]</code> sélectionne la deuxième ligne. Le deuxième
-indice, <code>[2]</code>, sélectionne son troisième score.</p>
+indice, <code>[2]</code>, sélectionne son troisième score.
+<code>len(grille)</code> donne le nombre de lignes,
+<code>len(grille[0])</code> le nombre de colonnes.</p>
+<p>La carte du jeu se lit de la même façon : <code>CARTE[9][11]</code>
+est le caractère de la ligne 9, colonne 11, et le héros peut y aller
+s’il ne vaut pas <code>&quot;#&quot;</code>. Mais une chaîne, comme un tuple, ne
+se modifie pas : <code>CARTE[1][2] = &quot; &quot;</code> provoque
+<code>TypeError</code>. Pour faire disparaître une pastille, chaque
+ligne de la carte devient une liste de caractères :
+<code>list(&quot;#..##&quot;)</code> donne
+<code>[&#39;#&#39;, &#39;.&#39;, &#39;.&#39;, &#39;#&#39;, &#39;#&#39;]</code>.</p>
+<p>Pour parcourir une grille case par case, on imbrique deux boucles :
+la première choisit la ligne, la seconde parcourt ses colonnes.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(grille)):</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(grille[<span class="dv">0</span>])):</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        total <span class="op">=</span> total <span class="op">+</span> grille[i][j]</span></code></pre></div>
 <blockquote>
 <p><strong>À retenir.</strong> Dans <code>grille[i][j]</code>, le
 premier indice choisit la ligne (le joueur), le second la colonne (la
@@ -339,12 +408,26 @@ passer à une fonction comme <code>bilan</code>.</p>
 </blockquote>
 <h4 id="à-vous-3">À vous</h4>
 <ol type="1">
-<li>Prévoyez le résultat du programme, puis vérifiez.</li>
-<li>Le joueur 2 a marqué 14 à la deuxième manche. Corrigez la case
+<li><p>Prévoyez le résultat du programme, puis vérifiez.</p></li>
+<li><p>Le joueur 2 a marqué 14 à la deuxième manche. Corrigez la case
 correspondante puis affichez le bilan de la ligne du joueur 2 au seuil
-12.</li>
-<li>En extension, affichez le score de la première manche de chaque
-joueur en parcourant les lignes.</li>
+12.</p></li>
+<li><p>Affichez le score de la première manche de chaque joueur en
+parcourant les lignes. Que provoque <code>grille[2][0]</code> ?</p></li>
+<li><p><strong>Le total d’une manche.</strong> Écrivez
+<code>total_manche(grille, j)</code>, qui renvoie la somme des scores de
+la colonne <code>j</code>.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>grille <span class="op">=</span> [[<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">5</span>, <span class="dv">15</span>], [<span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">10</span>]]</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> total_manche(grille, <span class="dv">0</span>) <span class="op">==</span> <span class="dv">17</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> total_manche(grille, <span class="dv">3</span>) <span class="op">==</span> <span class="dv">25</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> total_manche([[<span class="dv">1</span>, <span class="dv">2</span>]], <span class="dv">1</span>) <span class="op">==</span> <span class="dv">2</span></span></code></pre></div></li>
+<li><p><strong>Tous les bilans.</strong> Écrivez
+<code>bilans(grille, seuil)</code>, qui renvoie la liste des tuples
+<code>(total, reussites)</code> de chaque joueur, avec
+<code>bilan</code>. Sur la grille ci-dessus,
+<code>bilans(grille, 12)</code> vaut <code>[(40, 2), (31, 0)]</code>. En
+extension, <code>meilleur_joueur(grille)</code> renvoie l’indice du
+joueur au plus grand total.</p></li>
 </ol>
 <h3 id="p05-nommer-les-informations-dans-un-dictionnaire">P05 — Nommer
 les informations dans un dictionnaire</h3>
@@ -355,13 +438,13 @@ nombres est le total ? Il faut se souvenir de l’ordre. On préférerait
 accède au champ <code>&quot;total&quot;</code> avec son nom. On peut aussi
 associer des enregistrements entiers aux noms des joueurs. L’exemple
 reprend la fonction <code>bilan</code> de P03 et la grille de P04.</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>total, reussites <span class="op">=</span> bilan(grille[<span class="dv">0</span>], <span class="dv">12</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>fiche_iris <span class="op">=</span> {<span class="st">&quot;total&quot;</span>: total, <span class="st">&quot;reussites&quot;</span>: reussites}</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fiche_iris[<span class="st">&quot;total&quot;</span>])</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>bilans <span class="op">=</span> {<span class="st">&quot;Iris&quot;</span>: fiche_iris}</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nom, fiche <span class="kw">in</span> bilans.items():</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nom, fiche[<span class="st">&quot;total&quot;</span>])</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>total, reussites <span class="op">=</span> bilan(grille[<span class="dv">0</span>], <span class="dv">12</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>fiche_iris <span class="op">=</span> {<span class="st">&quot;total&quot;</span>: total, <span class="st">&quot;reussites&quot;</span>: reussites}</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fiche_iris[<span class="st">&quot;total&quot;</span>])</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>bilans <span class="op">=</span> {<span class="st">&quot;Iris&quot;</span>: fiche_iris}</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nom, fiche <span class="kw">in</span> bilans.items():</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nom, fiche[<span class="st">&quot;total&quot;</span>])</span></code></pre></div>
 <p><code>keys()</code> fournit les clés, <code>values()</code> les
 valeurs et <code>items()</code> les couples (clé, valeur).</p>
 <blockquote>
@@ -406,12 +489,12 @@ transformer une liste</h3>
 <li><p>Au seuil 12, le compteur vaut successivement 0, 1, 1, 2 : deux
 manches réussies. Au seuil 16, il reste à 0.</p></li>
 <li><p>Les trois appels renvoient 2, 1 et 0.</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compter_reussites(scores, seuil):</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    compteur <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> score <span class="kw">in</span> scores:</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> score <span class="op">&gt;=</span> seuil:</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>            compteur <span class="op">=</span> compteur <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> compteur</span></code></pre></div></li>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compter_reussites(scores, seuil):</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    compteur <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> score <span class="kw">in</span> scores:</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> score <span class="op">&gt;=</span> seuil:</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>            compteur <span class="op">=</span> compteur <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> compteur</span></code></pre></div></li>
 <li><p><code>[score * 3 for score in scores]</code> donne
 <code>[24, 36, 15, 45]</code> : la première valeur est bien 3 × 8, la
 dernière 3 × 15.</p></li>
