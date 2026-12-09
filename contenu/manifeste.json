@@ -1650,6 +1650,82 @@
    ]
   },
   {
+   "slug": "sio/1sio-bloc1/SQ04-P06-tp-mariadb-machine-virtuelle",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc1",
+   "sequence": "sio/1sio-bloc1/SQ04",
+   "titre": "La boutique sur un vrai serveur",
+   "sousTitre": "Activité — une machine virtuelle, MariaDB en ligne de commande, puis phpMyAdmin",
+   "nature": "Activité",
+   "date": "2026-12-10",
+   "pdf": "/sio/1sio-bloc1/SQ04-P06-tp-mariadb-machine-virtuelle.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "consignes",
+     "text": "Consignes"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-1-importer-et-démarrer-la-machine-virtuelle",
+     "text": "Étape 1 — Importer et démarrer la machine virtuelle"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-2-se-connecter-au-serveur-mariadb",
+     "text": "Étape 2 — Se connecter au serveur MariaDB"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-3-rejouer-des-requêtes-de-la-boutique",
+     "text": "Étape 3 — Rejouer des requêtes de la boutique"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-4-la-même-base-dans-phpmyadmin",
+     "text": "Étape 4 — La même base dans phpMyAdmin"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-5-pour-aller-plus-loin-se-connecter-en-ssh",
+     "text": "Étape 5 — Pour aller plus loin : se connecter en SSH"
+    },
+    {
+     "depth": 3,
+     "slug": "vérification-avant-de-terminer",
+     "text": "Vérification avant de terminer"
+    },
+    {
+     "depth": 3,
+     "slug": "étapes-1-et-2",
+     "text": "Étapes 1 et 2"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-3",
+     "text": "Étape 3"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-4",
+     "text": "Étape 4"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-5",
+     "text": "Étape 5"
+    },
+    {
+     "depth": 3,
+     "slug": "restitution-atelier-en-ligne-ou-serveur",
+     "text": "Restitution : atelier en ligne ou serveur ?"
+    }
+   ]
+  },
+  {
    "slug": "sio/1sio-bloc1/markdown-readme-github-yaml-slides",
    "matiere": "sio",
    "classe": "1sio",
@@ -4683,7 +4759,7 @@
    "code": "SQ04",
    "titre": "Interroger la base de données d'une boutique en ligne (initiation SQL)",
    "debut": "2026-11-19",
-   "fin": "2026-12-03",
+   "fin": "2026-12-10",
    "supports": [
     "sio/1sio-bloc1/SQ04-P01-tableur-base-relationnelle",
     "sio/1sio-bloc1/SQ04-P02-atelier-select",
@@ -4691,7 +4767,8 @@
     "sio/1sio-bloc1/SQ04-P02-P03-animation-construire-select",
     "sio/1sio-bloc1/SQ04-P02-P03-atelier-select-agregats",
     "sio/1sio-bloc1/SQ04-P04-slides-jointures",
-    "sio/1sio-bloc1/SQ04-P04-atelier-jointures"
+    "sio/1sio-bloc1/SQ04-P04-atelier-jointures",
+    "sio/1sio-bloc1/SQ04-P06-tp-mariadb-machine-virtuelle"
    ]
   },
   {

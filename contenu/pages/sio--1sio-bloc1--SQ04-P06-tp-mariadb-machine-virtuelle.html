@@ -1,0 +1,295 @@
+<div class="sequence-overview">
+<section id="objectifs" class="objectives">
+<h3>Objectifs</h3>
+<ul>
+<li>Importer et démarrer une machine virtuelle dans VirtualBox.</li>
+<li>Se connecter à un serveur MariaDB en ligne de commande et y rejouer
+des requêtes de la boutique.</li>
+<li>Retrouver la même base dans phpMyAdmin, et dire ce qui change par
+rapport à l’atelier en ligne.</li>
+</ul>
+</section>
+<section id="prérequis" class="prerequisites">
+<h3>Prérequis</h3>
+<ul>
+<li><code>SELECT</code>, <code>WHERE</code>, agrégats, <code>JOIN</code>
+sur la base de la boutique (ateliers en ligne).</li>
+<li>VirtualBox installé sur votre PC ; le fichier
+<code>sio-mariadb.ova</code> (clé USB ou partage).</li>
+</ul>
+</section>
+<section id="sommaire" class="outline">
+<h3>Sommaire</h3>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Importer et démarrer la machine virtuelle</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Se connecter au serveur MariaDB</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rejouer des requêtes de la boutique</td>
+</tr>
+<tr>
+<td>4</td>
+<td>La même base dans phpMyAdmin</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Pour aller plus loin : se connecter en SSH</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<h3 id="consignes">Consignes</h3>
+<p>Seul, sur votre PC. Notez vos réponses dans un fichier texte ou sur
+papier : elles servent à la restitution. <strong>IA</strong> : autorisée
+seulement pour comprendre un message d’erreur de VirtualBox, pas pour
+écrire les requêtes.</p>
+<p>Jusqu’ici, la base de la boutique tournait <strong>dans votre
+navigateur</strong> (SQLite, un fichier). Aujourd’hui, elle est sur un
+<strong>serveur</strong> : un programme, MariaDB, qui tourne en
+permanence sur une machine Debian, attend des connexions et vérifie qui
+a le droit de faire quoi. Cette machine est <strong>virtuelle</strong> :
+un ordinateur simulé par VirtualBox, à l’intérieur de votre PC.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Information</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compte de la machine (Debian)</td>
+<td><code>etudiant</code> / <code>etudiant</code></td>
+</tr>
+<tr>
+<td>Compte MariaDB et phpMyAdmin</td>
+<td><code>etudiant</code> / <code>etudiant</code></td>
+</tr>
+<tr>
+<td>Base de données</td>
+<td><code>boutique</code> : <code>clients</code>, <code>produits</code>,
+<code>commandes</code>, <code>lignes_commande</code></td>
+</tr>
+<tr>
+<td>phpMyAdmin, depuis votre PC</td>
+<td><code>http://localhost:8080/phpmyadmin</code></td>
+</tr>
+<tr>
+<td>Remettre la base à zéro</td>
+<td><code>reinitialiser-boutique</code>, dans la machine virtuelle</td>
+</tr>
+</tbody>
+</table>
+<h3 id="étape-1-importer-et-démarrer-la-machine-virtuelle">Étape 1 —
+Importer et démarrer la machine virtuelle</h3>
+<ol type="1">
+<li>Copier <code>sio-mariadb.ova</code> sur votre PC (pas d’import
+depuis la clé : c’est très lent).</li>
+<li>VirtualBox : <strong>Fichier → Importer un appareil
+virtuel</strong>, choisir le fichier, garder les réglages proposés,
+<strong>Terminer</strong>. Compter quelques minutes.</li>
+<li>Sélectionner la machine <strong>sio-mariadb</strong>, puis
+<strong>Démarrer</strong>.</li>
+<li>À l’invite <code>sio-mariadb login:</code>, se connecter avec
+<code>etudiant</code>, puis le mot de passe <code>etudiant</code> (rien
+ne s’affiche pendant la frappe : c’est normal).</li>
+<li>Lire le message d’accueil, puis taper :</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ip</span> <span class="at">-br</span> a</span></code></pre></div>
+<p><strong>Notez :</strong> le nom de la machine, et son adresse IP sur
+la carte <code>enp0s3</code>.</p>
+<h3 id="étape-2-se-connecter-au-serveur-mariadb">Étape 2 — Se connecter
+au serveur MariaDB</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mariadb</span> <span class="at">-u</span> etudiant <span class="at">-p</span> boutique</span></code></pre></div>
+<p><code>-u</code> donne l’utilisateur, <code>-p</code> demande le mot
+de passe, <code>boutique</code> est la base à ouvrir. L’invite devient
+<code>MariaDB [boutique]&gt;</code> : vous parlez maintenant au serveur.
+Chaque commande se termine par un <strong>point-virgule</strong>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>SHOW DATABASES;</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>SHOW <span class="kw">TABLES</span>;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>DESCRIBE clients;</span></code></pre></div>
+<p><strong>Notez :</strong> quelles bases voyez-vous ? Quelle est la clé
+primaire de <code>clients</code> ?</p>
+<p>Essayez ensuite d’ouvrir la base interne du serveur :</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> mysql;</span></code></pre></div>
+<p><strong>Notez :</strong> le message obtenu, et ce qu’il signifie.</p>
+<h3 id="étape-3-rejouer-des-requêtes-de-la-boutique">Étape 3 — Rejouer
+des requêtes de la boutique</h3>
+<p>Écrire et exécuter une requête pour chaque demande. <strong>Prévoyez
+le nombre de lignes avant d’appuyer sur Entrée.</strong></p>
+<ol type="1">
+<li>Combien de clients, de produits, de commandes la base contient-elle
+?</li>
+<li>Les produits de la plateforme <code>PS5</code> : nom et prix, du
+plus cher au moins cher.</li>
+<li>Les produits en rupture de stock (<code>stock = 0</code>).</li>
+<li>Le prix moyen des consoles
+(<code>categorie = &#39;console&#39;</code>).</li>
+<li>Les commandes <code>en préparation</code>, avec le nom et le prénom
+du client et la date de la commande.</li>
+</ol>
+<p>Une requête trop longue peut s’écrire sur plusieurs lignes : MariaDB
+attend le point-virgule. Une erreur de frappe ? La flèche
+<strong>↑</strong> rappelle la commande précédente. Pour quitter :
+<code>exit</code>.</p>
+<h3 id="étape-4-la-même-base-dans-phpmyadmin">Étape 4 — La même base
+dans phpMyAdmin</h3>
+<p>phpMyAdmin est une application web installée <strong>sur le
+serveur</strong> : elle se connecte à MariaDB à votre place et affiche
+les tables dans une page.</p>
+<ol type="1">
+<li>Sur votre PC (pas dans la machine virtuelle), ouvrir le navigateur à
+l’adresse <code>http://localhost:8080/phpmyadmin</code>.</li>
+<li>Se connecter avec <code>etudiant</code> /
+<code>etudiant</code>.</li>
+<li>Ouvrir la base <code>boutique</code>, puis la table
+<code>produits</code> : onglets <strong>Parcourir</strong> et
+<strong>Structure</strong>.</li>
+<li>Onglet <strong>SQL</strong> : coller la requête 5 de l’étape 3 et
+l’exécuter.</li>
+</ol>
+<p><strong>Notez :</strong> le résultat est-il le même qu’en ligne de
+commande ? Que montre l’onglet <strong>Structure</strong> que
+<code>DESCRIBE</code> montrait aussi ?</p>
+<p>Votre PC atteint la machine virtuelle par <code>localhost:8080</code>
+: VirtualBox <strong>redirige</strong> le port 8080 de votre PC vers le
+port 80 (le serveur web) de la machine virtuelle.</p>
+<h3 id="étape-5-pour-aller-plus-loin-se-connecter-en-ssh">Étape 5 — Pour
+aller plus loin : se connecter en SSH</h3>
+<p>Le port 2222 de votre PC est redirigé vers le port 22 (SSH) de la
+machine virtuelle. Dans un terminal de votre PC (PowerShell sous
+Windows) :</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-p</span> 2222 etudiant@localhost</span></code></pre></div>
+<p>Vous voilà dans la machine virtuelle, sans passer par sa fenêtre :
+c’est ainsi qu’on administre un serveur à distance. Puis :</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status mariadb</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ss <span class="at">-tlnp</span> <span class="kw">|</span> <span class="fu">grep</span> 3306</span></code></pre></div>
+<p><strong>Notez :</strong> le service MariaDB est-il actif ? Sur quel
+port attend-il les connexions ?</p>
+<h3 id="vérification-avant-de-terminer">Vérification avant de
+terminer</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Ma machine virtuelle démarre et je
+m’y connecte en <code>etudiant</code>.</label></li>
+<li><label><input type="checkbox"></input>Je me connecte à MariaDB en ligne de
+commande et je sais en sortir.</label></li>
+<li><label><input type="checkbox"></input>J’ai exécuté au moins quatre des
+cinq requêtes de l’étape 3, avec le bon nombre de lignes.</label></li>
+<li><label><input type="checkbox"></input>J’ai retrouvé la base et exécuté une
+requête dans phpMyAdmin.</label></li>
+<li><label><input type="checkbox"></input>Je sais dire deux différences entre
+l’atelier en ligne et ce serveur.</label></li>
+</ul>
+<p>Avant de partir : <code>sudo poweroff</code> dans la machine
+virtuelle. Si vous avez abîmé la base (un <code>DELETE</code> de trop),
+<code>reinitialiser-boutique</code> la remet dans son état
+d’origine.</p>
+<details class="corriges"><summary>Corrigés — à ouvrir après avoir cherché</summary>
+<h3 id="étapes-1-et-2">Étapes 1 et 2</h3>
+<ul>
+<li>Nom de la machine : <code>sio-mariadb</code>. Adresse sur
+<code>enp0s3</code> : <code>10.0.2.15</code> (le réseau privé que
+VirtualBox crée pour la machine, en mode NAT).</li>
+<li><code>SHOW DATABASES</code> : <code>boutique</code> et
+<code>information_schema</code>. Le compte <code>etudiant</code> ne voit
+que la base à laquelle il a droit.</li>
+<li>Clé primaire de <code>clients</code> : <code>id</code> (colonne
+<code>Key</code> = <code>PRI</code>).</li>
+<li><code>USE mysql;</code> : « Access denied for user
+‘etudiant’@‘localhost’ to database ‘mysql’ ». Le serveur
+<strong>contrôle les droits</strong> : <code>etudiant</code> n’a accès
+qu’à <code>boutique</code>. L’atelier en ligne ne connaissait ni comptes
+ni droits.</li>
+</ul>
+<h3 id="étape-3">Étape 3</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 1. 12 clients, 20 produits, 12 commandes</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> clients;</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> produits;</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> commandes;</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">-- 2. 4 lignes : console 389, manette 44,90, Gran Turismo 7 29,90, Ratchet &amp; Clank 24,90</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nom, prix <span class="kw">FROM</span> produits <span class="kw">WHERE</span> plateforme <span class="op">=</span> <span class="st">&#39;PS5&#39;</span> <span class="kw">ORDER</span> <span class="kw">BY</span> prix <span class="kw">DESC</span>;</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">-- 3. 4 lignes : Super Mario Odyssey, Console PS4 Slim, Super Nintendo, Carte mémoire 64 Go</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nom <span class="kw">FROM</span> produits <span class="kw">WHERE</span> stock <span class="op">=</span> <span class="dv">0</span>;</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">-- 4. 192,48 € (environ)</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">AVG</span>(prix) <span class="kw">FROM</span> produits <span class="kw">WHERE</span> categorie <span class="op">=</span> <span class="st">&#39;console&#39;</span>;</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 5. 4 lignes : Simon Adam, Petit Louis, Bernard Hugo, Lefebvre Tom</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> clients.nom, clients.prenom, commandes.date_commande</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> commandes</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> clients <span class="kw">ON</span> commandes.client_id <span class="op">=</span> clients.<span class="kw">id</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> commandes.statut <span class="op">=</span> <span class="st">&#39;en préparation&#39;</span>;</span></code></pre></div>
+<p>Les requêtes de l’atelier en ligne fonctionnent telles quelles :
+SQLite et MariaDB parlent le même SQL pour tout ce qu’on a vu.</p>
+<h3 id="étape-4">Étape 4</h3>
+<p>Même résultat qu’en ligne de commande : phpMyAdmin envoie la même
+requête au même serveur. L’onglet <strong>Structure</strong> montre,
+comme <code>DESCRIBE</code>, les colonnes, leur type, <code>NULL</code>
+autorisé ou non et la clé primaire.</p>
+<h3 id="étape-5">Étape 5</h3>
+<p><code>systemctl status mariadb</code> :
+<code>active (running)</code>. Le serveur écoute sur le port
+<strong>3306</strong>, le port standard de MySQL et MariaDB.</p>
+<h3 id="restitution-atelier-en-ligne-ou-serveur">Restitution : atelier
+en ligne ou serveur ?</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Atelier en ligne (SQLite)</th>
+<th>Serveur MariaDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Où est la base ?</td>
+<td>un fichier, dans votre navigateur</td>
+<td>sur un serveur, gérée par un service qui tourne en permanence</td>
+</tr>
+<tr>
+<td>Qui y accède ?</td>
+<td>vous seul</td>
+<td>plusieurs clients en même temps : ligne de commande, phpMyAdmin, le
+site web</td>
+</tr>
+<tr>
+<td>Sécurité</td>
+<td>aucun compte</td>
+<td>des comptes, des mots de passe, des droits par base</td>
+</tr>
+<tr>
+<td>Comment s’y connecter ?</td>
+<td>rien à faire</td>
+<td>un hôte, un port (3306), un utilisateur, un mot de passe</td>
+</tr>
+</tbody>
+</table>
+<p>Le site d’une boutique en ligne fait exactement comme phpMyAdmin :
+son code se connecte au serveur MariaDB avec un compte, envoie une
+requête, et affiche le résultat dans la page.</p>
+</details>
