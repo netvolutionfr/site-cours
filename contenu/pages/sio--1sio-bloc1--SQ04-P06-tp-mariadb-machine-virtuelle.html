@@ -170,9 +170,71 @@ l’exécuter.</li>
 <p><strong>Notez :</strong> le résultat est-il le même qu’en ligne de
 commande ? Que montre l’onglet <strong>Structure</strong> que
 <code>DESCRIBE</code> montrait aussi ?</p>
-<p>Votre PC atteint la machine virtuelle par <code>localhost:8080</code>
-: VirtualBox <strong>redirige</strong> le port 8080 de votre PC vers le
-port 80 (le serveur web) de la machine virtuelle.</p>
+<h4 id="comment-localhost-atteint-il-la-machine-virtuelle">Comment
+<code>localhost</code> atteint-il la machine virtuelle ?</h4>
+<p><code>localhost</code> désigne <strong>votre PC</strong>, pas la
+machine virtuelle. En mode réseau <strong>NAT</strong> (le réglage par
+défaut de VirtualBox), la machine virtuelle a une adresse privée,
+<code>10.0.2.15</code>, cachée derrière un petit routeur virtuel : elle
+peut sortir vers Internet, mais rien ne peut entrer vers elle, pas même
+votre PC. Taper <code>http://10.0.2.15</code> dans votre navigateur ne
+mène nulle part.</p>
+<p>VirtualBox contourne cette limite par une <strong>redirection de
+ports</strong>, comme l’ouverture de ports sur une box Internet : il
+ouvre lui-même un port sur votre PC et transmet tout ce qui y arrive au
+port correspondant de la machine virtuelle.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sur votre PC, vous demandez…</th>
+<th>VirtualBox écoute sur</th>
+<th>et transmet à la VM</th>
+<th>Qui répond</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http://localhost:8080/phpmyadmin</code></td>
+<td><code>127.0.0.1:8080</code></td>
+<td><code>10.0.2.15:80</code></td>
+<td>Apache et phpMyAdmin</td>
+</tr>
+<tr>
+<td><code>ssh -p 2222 etudiant@localhost</code></td>
+<td><code>127.0.0.1:2222</code></td>
+<td><code>10.0.2.15:22</code></td>
+<td>le serveur SSH</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>On choisit <strong>8080</strong> et <strong>2222</strong> plutôt que
+80 et 22 pour ne pas entrer en conflit avec un service de votre PC (et
+les ports sous 1024 demandent des droits d’administrateur sur
+l’hôte).</li>
+<li>La redirection n’écoute que sur <code>127.0.0.1</code> :
+<strong>seul votre PC</strong> atteint votre machine virtuelle ; un
+voisin de salle ne peut pas ouvrir votre phpMyAdmin.</li>
+</ul>
+<p>Pour voir ces règles : machine virtuelle <strong>éteinte ou
+allumée</strong>, <strong>Configuration → Réseau → Carte 1 (NAT) →
+Avancé → Redirection de ports</strong>.</p>
+<p><strong>Notez :</strong> les deux règles que vous y trouvez, avec
+leurs ports hôte et invité.</p>
+<p>D’autres modes existent. En <strong>accès par pont</strong>, la
+machine virtuelle prend une adresse sur le réseau du lycée : plus besoin
+de redirection, mais elle devient visible de toute la salle et dépend du
+réseau de l’établissement. En <strong>réseau privé hôte</strong>, elle a
+une adresse joignable depuis votre seul PC (du type
+<code>192.168.56.101</code>), mais il faut ajouter une carte réseau et
+retrouver cette adresse. Le NAT avec redirection fonctionne tel quel sur
+tous les postes.</p>
 <h3 id="étape-5-pour-aller-plus-loin-se-connecter-en-ssh">Étape 5 — Pour
 aller plus loin : se connecter en SSH</h3>
 <p>Le port 2222 de votre PC est redirigé vers le port 22 (SSH) de la
@@ -246,6 +308,10 @@ SQLite et MariaDB parlent le même SQL pour tout ce qu’on a vu.</p>
 requête au même serveur. L’onglet <strong>Structure</strong> montre,
 comme <code>DESCRIBE</code>, les colonnes, leur type, <code>NULL</code>
 autorisé ou non et la clé primaire.</p>
+<p>Redirection de ports : règle <code>phpmyadmin</code>, port hôte
+<strong>8080</strong> (sur <code>127.0.0.1</code>) vers port invité
+<strong>80</strong> ; règle <code>ssh</code>, port hôte
+<strong>2222</strong> vers port invité <strong>22</strong>.</p>
 <h3 id="étape-5">Étape 5</h3>
 <p><code>systemctl status mariadb</code> :
 <code>active (running)</code>. Le serveur écoute sur le port

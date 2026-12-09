@@ -1689,6 +1689,11 @@
      "text": "Étape 4 — La même base dans phpMyAdmin"
     },
     {
+     "depth": 4,
+     "slug": "comment-localhost-atteint-il-la-machine-virtuelle",
+     "text": "Comment localhost atteint-il la machine virtuelle ?"
+    },
+    {
      "depth": 3,
      "slug": "étape-5-pour-aller-plus-loin-se-connecter-en-ssh",
      "text": "Étape 5 — Pour aller plus loin : se connecter en SSH"
