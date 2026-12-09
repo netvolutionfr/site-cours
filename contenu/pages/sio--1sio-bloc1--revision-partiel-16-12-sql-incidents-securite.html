@@ -1,0 +1,1057 @@
+<div class="sequence-overview">
+<section id="objectifs" class="objectives">
+<h3>Objectifs</h3>
+<ul>
+<li>Reprendre ce que le partiel évalue : lire un schéma, prévoir et
+écrire des requêtes SQL, décomposer un incident, qualifier une violation
+de données.</li>
+<li>S’entraîner sur une organisation que vous ne connaissez pas, comme
+le jour du partiel.</li>
+<li>Repérer, sans notes, ce que vous savez refaire seul.</li>
+</ul>
+</section>
+<section id="à-relire-avant" class="prerequisites">
+<h3>À relire avant</h3>
+<ul>
+<li>Bloc 1 : slides « Sélectionner et compter » et « Croiser les tables
+» ; les ateliers SQL en ligne.</li>
+<li>Bloc 3 : support de la séquence « Menaces et attaques », parties 1
+et 2 ; « 72 heures pour réagir ».</li>
+</ul>
+</section>
+<section id="sommaire" class="outline">
+<h3>Sommaire</h3>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ce que le partiel évalue, et comment</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bloc 1 : l’essentiel du SQL</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bloc 3 : décrire un incident, réagir à une violation</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Questions rapides</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Exercices d’entraînement : l’atelier Rayon Vert</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Auto-évaluation</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<p><strong>Le partiel :</strong> mercredi 16 décembre, <strong>1
+heure</strong>, sur copie, sans document ni outil numérique. <strong>IA
+interdite.</strong> Deux parties indépendantes, de même poids : une par
+bloc.</p>
+<h2 id="partie-1-ce-que-le-partiel-évalue-et-comment">Partie 1 — Ce que
+le partiel évalue, et comment</h2>
+<p>Le sujet présente une <strong>organisation nouvelle</strong> et des
+<strong>documents</strong> : un schéma de base de données, le contenu
+des tables, des récits d’incidents. Vous ne connaissez pas cette
+organisation : c’est voulu. On vérifie que vous savez
+<strong>transposer</strong> ce que vous avez fait sur la boutique en
+ligne.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ce qu’on attend</th>
+<th>Ce qui ne suffit pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« <code>id_client</code> dans <code>velos</code> est une clé
+étrangère : elle renvoie à <code>clients</code> »</td>
+<td>« Il y a des liens entre les tables. »</td>
+</tr>
+<tr>
+<td>La requête complète, avec <code>FROM</code>, la condition de
+jointure et le filtre</td>
+<td>Le seul <code>WHERE</code></td>
+</tr>
+<tr>
+<td>« Critère C : le fichier a été copié par un tiers (document 3)
+»</td>
+<td>« C’est grave pour la sécurité. »</td>
+</tr>
+<tr>
+<td>« Échéance : vendredi 10 h, 72 h après que l’atelier a été prévenu
+»</td>
+<td>« Il faut prévenir la CNIL rapidement. »</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Méthode, pour chaque question :</strong></p>
+<ol type="1">
+<li>Souligner le <strong>verbe</strong> (indiquer, écrire, expliquer,
+justifier) : il dit la forme de la réponse.</li>
+<li>Repérer <strong>le document</strong> à utiliser, et
+<strong>combien</strong> d’éléments sont demandés.</li>
+<li>Justifier par <strong>un fait du document</strong>, cité
+précisément.</li>
+<li>En SQL : prévoir le nombre de lignes attendu <strong>avant</strong>
+d’écrire, puis vérifier sa requête ligne par ligne sur le contenu des
+tables.</li>
+</ol>
+<h2 id="partie-2-bloc-1-lessentiel-du-sql">Partie 2 — Bloc 1 :
+l’essentiel du SQL</h2>
+<h3 id="le-schéma-tables-et-clés">Le schéma : tables et clés</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Notion</th>
+<th>Ce qu’elle garantit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clé primaire</strong></td>
+<td>identifie chaque ligne de façon unique (<code>id_client</code>) ;
+jamais vide, jamais en double</td>
+</tr>
+<tr>
+<td><strong>Clé étrangère</strong></td>
+<td>une colonne qui reprend la clé primaire d’une autre table : elle
+<strong>relie</strong> les deux</td>
+</tr>
+<tr>
+<td>Plusieurs tables plutôt qu’une</td>
+<td>chaque information n’est écrite <strong>qu’une fois</strong> : pas
+de doublons, pas d’incohérence quand on la modifie</td>
+</tr>
+</tbody>
+</table>
+<div class="callout warning">
+<p><strong>Attention</strong></p>
+<p>Le piège du tableur unique : si un client a trois vélos, son e-mail
+est recopié trois fois. Il change d’adresse : on en corrige deux sur
+trois, et la base se contredit. Avec une table <code>clients</code>, on
+corrige une seule ligne.</p>
+</div>
+<h3 id="lordre-des-clauses">L’ordre des clauses</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> colonnes          <span class="co">-- ce qu&#39;on affiche</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> <span class="kw">table</span>               <span class="co">-- où on le cherche</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> autre <span class="kw">ON</span> cle <span class="op">=</span> cle  <span class="co">-- (si besoin) relier une deuxième table</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> condition          <span class="co">-- quelles lignes on garde</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> colonne <span class="kw">DESC</span>;   <span class="co">-- dans quel ordre on les affiche</span></span></code></pre></div>
+<h3 id="filtrer-avec-where">Filtrer avec <code>WHERE</code></h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Écriture</th>
+<th>Garde les lignes où…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prix &lt; 50</code>, <code>prix &gt;= 50</code>,
+<code>statut &lt;&gt; &#39;terminée&#39;</code></td>
+<td>la comparaison est vraie (<code>&lt;&gt;</code> : différent)</td>
+</tr>
+<tr>
+<td><code>type = &#39;VTT&#39; AND prix &lt; 50</code></td>
+<td>les <strong>deux</strong> conditions sont vraies</td>
+</tr>
+<tr>
+<td><code>type = &#39;VTT&#39; OR type = &#39;ville&#39;</code></td>
+<td><strong>au moins une</strong> condition est vraie</td>
+</tr>
+<tr>
+<td><code>prestation LIKE &#39;%frein%&#39;</code></td>
+<td>le texte <strong>contient</strong> « frein » (<code>%</code> :
+n’importe quels caractères)</td>
+</tr>
+<tr>
+<td><code>email IS NULL</code></td>
+<td>la case est <strong>vide</strong> ; jamais <code>= NULL</code>, qui
+ne renvoie rien</td>
+</tr>
+</tbody>
+</table>
+<p><code>AND</code> est évalué avant <code>OR</code> : dès qu’on mélange
+les deux, mettre des <strong>parenthèses</strong>. <code>DISTINCT</code>
+après <code>SELECT</code> supprime les lignes identiques du
+résultat.</p>
+<h3 id="compter-et-totaliser">Compter et totaliser</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Renvoie</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COUNT(*)</code></td>
+<td>le nombre de lignes</td>
+<td>combien d’interventions en attente ?</td>
+</tr>
+<tr>
+<td><code>SUM(prix)</code></td>
+<td>la somme d’une colonne</td>
+<td>combien a rapporté le mois ?</td>
+</tr>
+<tr>
+<td><code>AVG(prix)</code></td>
+<td>la moyenne</td>
+<td>prix moyen d’une révision ?</td>
+</tr>
+<tr>
+<td><code>MIN(prix)</code>, <code>MAX(prix)</code></td>
+<td>la plus petite, la plus grande valeur</td>
+<td>intervention la plus chère ?</td>
+</tr>
+</tbody>
+</table>
+<p>Une fonction d’agrégat renvoie <strong>une seule ligne</strong>. Le
+<code>WHERE</code> s’applique <strong>avant</strong> le calcul :
+<code>SELECT AVG(prix) FROM interventions WHERE prestation = &#39;révision&#39;;</code>
+fait la moyenne des seules révisions.</p>
+<h3 id="croiser-les-tables-avec-join">Croiser les tables avec
+<code>JOIN</code></h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> clients.nom, velos.marque</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> velos</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> clients <span class="kw">ON</span> velos.id_client <span class="op">=</span> clients.id_client;</span></code></pre></div>
+<ul>
+<li>La condition <code>ON</code> relie la <strong>clé étrangère</strong>
+à la <strong>clé primaire</strong> qu’elle reprend.</li>
+<li>On préfixe une colonne par sa table (<code>clients.nom</code>) dès
+que deux tables ont des colonnes de même nom. Un <strong>alias</strong>
+raccourcit :
+<code>FROM velos v JOIN clients c ON v.id_client = c.id_client</code>.</li>
+<li>Trois tables : deux <code>JOIN</code>, chacun avec sa condition
+<code>ON</code>.</li>
+</ul>
+<div class="callout warning">
+<p><strong>Attention</strong></p>
+<p>La <strong>jointure oubliée</strong> :
+<code>FROM velos, clients</code> sans condition associe chaque vélo à
+<strong>chaque</strong> client. 7 vélos × 6 clients = 42 lignes, presque
+toutes fausses. La requête ne provoque aucune erreur : seul le nombre de
+lignes trahit l’oubli. D’où l’habitude de <strong>prévoir</strong> ce
+nombre.</p>
+</div>
+<h2 id="partie-3-bloc-3-décrire-un-incident-réagir-à-une-violation">Partie 3
+— Bloc 3 : décrire un incident, réagir à une violation</h2>
+<h3 id="cinq-mots-pour-décrire-un-incident">Cinq mots pour décrire un
+incident</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Question</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Actif</strong></td>
+<td>qu’est-ce qui a de la valeur ?</td>
+<td>la base des clients, le site de réservation</td>
+</tr>
+<tr>
+<td><strong>Vulnérabilité</strong></td>
+<td>quelle faiblesse, même sans attaquant ?</td>
+<td>un mot de passe réutilisé, une extension pas à jour</td>
+</tr>
+<tr>
+<td><strong>Menace</strong></td>
+<td>qui, et pour quel motif ?</td>
+<td>un fraudeur, pour revendre les données</td>
+</tr>
+<tr>
+<td><strong>Attaque</strong></td>
+<td>quelle action ?</td>
+<td>se connecter avec le mot de passe volé, copier la base</td>
+</tr>
+<tr>
+<td><strong>Impact</strong></td>
+<td>quelles conséquences ?</td>
+<td>clients exposés à l’hameçonnage, image abîmée, amende</td>
+</tr>
+</tbody>
+</table>
+<p>Question test : « est-ce que ça existe même s’il n’y a personne pour
+attaquer ? » Si oui, c’est une <strong>vulnérabilité</strong> (dans le
+système, on la corrige). Sinon, c’est une <strong>menace</strong> (hors
+du système, on s’en protège).</p>
+<h3 id="le-critère-atteint">Le critère atteint</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Atteint quand…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D</strong>isponibilité</td>
+<td>le service n’est plus accessible quand on en a besoin</td>
+</tr>
+<tr>
+<td><strong>I</strong>ntégrité</td>
+<td>une donnée ou une page est modifiée sans autorisation</td>
+</tr>
+<tr>
+<td><strong>C</strong>onfidentialité</td>
+<td>une donnée est lue ou copiée par une personne non autorisée</td>
+</tr>
+<tr>
+<td><strong>P</strong>reuve</td>
+<td>on ne peut plus prouver qui a fait quoi, ou quelqu’un se fait passer
+pour un autre</td>
+</tr>
+</tbody>
+</table>
+<p>Une cause <strong>involontaire</strong> (panne, erreur, inondation)
+relève de la <strong>sûreté</strong> ; une cause
+<strong>malveillante</strong> relève de la
+<strong>sécurité</strong>.</p>
+<h3 id="fait-hypothèse-revendication">Fait, hypothèse,
+revendication</h3>
+<p>Dans un récit d’incident, séparer ce qui est <strong>établi</strong>
+(constaté, confirmé par la victime), ce qui est <strong>supposé</strong>
+(une cause probable), et ce que les <strong>pirates affirment</strong> :
+une revendication est une source intéressée, qui exagère volontiers. On
+ne la recopie pas comme un fait.</p>
+<h3 id="violation-de-données-et-obligations">Violation de données et
+obligations</h3>
+<p>Une <strong>violation de données à caractère personnel</strong> : un
+incident qui entraîne la destruction, la perte, l’altération, la
+divulgation de données personnelles, ou un accès non autorisé à ces
+données. Les données d’une entreprise sans donnée de personne (un tarif,
+un planning) ne sont pas concernées.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Obligation</th>
+<th>Quand</th>
+<th>Délai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inscrire au <strong>registre des violations</strong></td>
+<td>toujours</td>
+<td>au fil de l’eau</td>
+</tr>
+<tr>
+<td><strong>Notifier la CNIL</strong></td>
+<td>sauf si aucun risque probable pour les personnes</td>
+<td><strong>72 heures</strong> après la prise de connaissance</td>
+</tr>
+<tr>
+<td><strong>Informer les personnes</strong></td>
+<td>si le risque pour elles est <strong>élevé</strong></td>
+<td>dans les meilleurs délais</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>La <strong>prise de connaissance</strong> : le moment où
+l’organisation a une <strong>certitude raisonnable</strong> que des
+données personnelles sont compromises. Pas le moment de l’attaque.</li>
+<li>C’est le <strong>responsable du traitement</strong> (l’organisation)
+qui notifie. Son prestataire doit le prévenir sans tarder.</li>
+<li>Risque <strong>élevé</strong> : coordonnées utilisables pour un
+hameçonnage ciblé, mots de passe mal protégés, données bancaires ou
+sensibles.</li>
+</ul>
+<h3 id="conserver-les-preuves">Conserver les preuves</h3>
+<ol type="1">
+<li>Copier les journaux <strong>avant</strong> toute réparation, et
+calculer leur empreinte.</li>
+<li>Capturer ce qui est visible : page, adresse, date et heure.</li>
+<li>Dater chaque action dans un journal de crise.</li>
+<li>Porter plainte ; se faire aider par cybermalveillance.gouv.fr.</li>
+</ol>
+<h2 id="partie-4-questions-rapides">Partie 4 — Questions rapides</h2>
+<p>Sur le site, chaque question se corrige immédiatement. Sur papier,
+réponses dans les corrigés.</p>
+<fieldset class="qcm">
+<p>Que renvoie
+<code>SELECT COUNT(*) FROM clients WHERE ville = &#39;Lens&#39;;</code> ?</p>
+<label><input type="radio" name="qcm-1" value="1"> <span>
+La liste des clients de Lens
+</span></label>
+<label><input type="radio" name="qcm-1" value="2" data-ok> <span>
+Une seule ligne : le nombre de clients de Lens
+</span></label>
+<label><input type="radio" name="qcm-1" value="3"> <span>
+Le nombre de villes différentes
+</span></label>
+<div class="fb" aria-live="polite"></div><div class="explication" hidden>
+<p>Un agrégat renvoie une seule valeur, calculée sur les lignes gardées
+par le <code>WHERE</code>.</p>
+</div></fieldset>
+<fieldset class="qcm">
+<p>Comment trouver les clients qui n’ont pas donné d’e-mail ?</p>
+<label><input type="radio" name="qcm-2" value="1"> <span>
+<code>WHERE email = NULL</code>
+</span></label>
+<label><input type="radio" name="qcm-2" value="2"> <span>
+<code>WHERE email = &#39;&#39;</code>
+</span></label>
+<label><input type="radio" name="qcm-2" value="3" data-ok> <span>
+<code>WHERE email IS NULL</code>
+</span></label>
+<div class="fb" aria-live="polite"></div><div class="explication" hidden>
+<p>Une case vide se teste avec <code>IS NULL</code> ;
+<code>= NULL</code> ne renvoie jamais rien.</p>
+</div></fieldset>
+<fieldset class="qcm">
+<p>Une requête sur deux tables de 8 et 5 lignes renvoie 40 lignes. Que
+s’est-il probablement passé ?</p>
+<label><input type="radio" name="qcm-3" value="1" data-ok> <span>
+La condition de jointure a été oubliée
+</span></label>
+<label><input type="radio" name="qcm-3" value="2"> <span>
+La base contient des doublons
+</span></label>
+<label><input type="radio" name="qcm-3" value="3"> <span>
+Le <code>WHERE</code> est trop strict
+</span></label>
+<div class="fb" aria-live="polite"></div><div class="explication" hidden>
+<p>8 × 5 = 40 : chaque ligne de la première table est associée à chaque
+ligne de la seconde.</p>
+</div></fieldset>
+<fieldset class="qcm">
+<p>« Les employés utilisent tous le même mot de passe pour le logiciel
+de caisse. » C’est…</p>
+<label><input type="radio" name="qcm-4" value="1" data-ok> <span>
+Une vulnérabilité
+</span></label>
+<label><input type="radio" name="qcm-4" value="2"> <span>
+Une menace
+</span></label>
+<label><input type="radio" name="qcm-4" value="3"> <span>
+Une attaque
+</span></label>
+<div class="fb" aria-live="polite"></div><div class="explication" hidden>
+<p>La faiblesse existe même sans personne pour attaquer : elle est dans
+le système.</p>
+</div></fieldset>
+<fieldset class="qcm">
+<p>Le serveur de l’atelier tombe en panne à cause d’un disque usé. Cet
+incident relève…</p>
+<label><input type="radio" name="qcm-5" value="1" data-ok> <span>
+De la sûreté
+</span></label>
+<label><input type="radio" name="qcm-5" value="2"> <span>
+De la sécurité
+</span></label>
+<label><input type="radio" name="qcm-5" value="3"> <span>
+D’une violation de la confidentialité
+</span></label>
+<div class="fb" aria-live="polite"></div><div class="explication" hidden>
+<p>La cause est involontaire. Le critère atteint est la
+disponibilité.</p>
+</div></fieldset>
+<fieldset class="qcm">
+<p>Une fuite est détectée lundi 8 h, l’organisation en a la certitude
+lundi 14 h. Échéance de la notification à la CNIL ?</p>
+<label><input type="radio" name="qcm-6" value="1"> <span>
+Jeudi 8 h
+</span></label>
+<label><input type="radio" name="qcm-6" value="2" data-ok> <span>
+Jeudi 14 h
+</span></label>
+<label><input type="radio" name="qcm-6" value="3"> <span>
+Il n’y a pas de délai si l’enquête est en cours
+</span></label>
+<div class="fb" aria-live="polite"></div><div class="explication" hidden>
+<p>72 heures après la prise de connaissance, c’est-à-dire la certitude
+raisonnable. On peut notifier en plusieurs fois.</p>
+</div></fieldset>
+<h2 class="new-page" id="partie-5-exercices-dentraînement-latelier-rayon-vert">Partie 5 —
+Exercices d’entraînement : l’atelier Rayon Vert</h2>
+<p>Seul, sur papier, sans regarder les parties 2 et 3. Corrigés à la
+fin.</p>
+<p><strong>Rayon Vert</strong> est un atelier de réparation de vélos
+installé à Lens. Les clients prennent rendez-vous sur le site de
+l’atelier ; un prestataire héberge le site et sa base de données. Vous y
+êtes <strong>technicien ou technicienne informatique en
+alternance</strong>.</p>
+<p><strong>Document 1 — schéma de la base</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Table</th>
+<th>Colonnes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clients</code></td>
+<td><code>id_client</code> (clé primaire), <code>nom</code>,
+<code>prenom</code>, <code>email</code>, <code>ville</code></td>
+</tr>
+<tr>
+<td><code>velos</code></td>
+<td><code>id_velo</code> (clé primaire), <code>marque</code>,
+<code>type</code>, <code>id_client</code></td>
+</tr>
+<tr>
+<td><code>interventions</code></td>
+<td><code>id_intervention</code> (clé primaire), <code>id_velo</code>,
+<code>date_depot</code>, <code>prestation</code>, <code>prix</code>,
+<code>statut</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Document 2 — contenu des tables</strong></p>
+<p><code>clients</code></p>
+<table>
+<thead>
+<tr>
+<th>id_client</th>
+<th>nom</th>
+<th>prenom</th>
+<th>email</th>
+<th>ville</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lefebvre</td>
+<td>Inès</td>
+<td>ines.l@mail.fr</td>
+<td>Lens</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Martin</td>
+<td>Hugo</td>
+<td>hugo.m@mail.fr</td>
+<td>Liévin</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dupont</td>
+<td>Sarah</td>
+<td>sarah.d@mail.fr</td>
+<td>Lens</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Benali</td>
+<td>Yanis</td>
+<td>yanis.b@mail.fr</td>
+<td>Arras</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Petit</td>
+<td>Chloé</td>
+<td><em>(vide)</em></td>
+<td>Lens</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Morel</td>
+<td>Lucas</td>
+<td>lucas.m@mail.fr</td>
+<td>Béthune</td>
+</tr>
+</tbody>
+</table>
+<p><code>velos</code></p>
+<table>
+<thead>
+<tr>
+<th>id_velo</th>
+<th>marque</th>
+<th>type</th>
+<th>id_client</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Decathlon</td>
+<td>route</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Peugeot</td>
+<td>ville</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Moustache</td>
+<td>électrique</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lapierre</td>
+<td>VTT</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Gitane</td>
+<td>ville</td>
+<td>5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Moustache</td>
+<td>électrique</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Btwin</td>
+<td>VTT</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p><code>interventions</code></p>
+<table>
+<thead>
+<tr>
+<th>id_intervention</th>
+<th>id_velo</th>
+<th>date_depot</th>
+<th>prestation</th>
+<th>prix</th>
+<th>statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2026-11-02</td>
+<td>révision</td>
+<td>45.00</td>
+<td>terminée</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>2026-11-05</td>
+<td>batterie</td>
+<td>120.00</td>
+<td>terminée</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>2026-11-09</td>
+<td>freins</td>
+<td>30.00</td>
+<td>en cours</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6</td>
+<td>2026-11-12</td>
+<td>révision</td>
+<td>60.00</td>
+<td>en cours</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4</td>
+<td>2026-11-16</td>
+<td>pneus</td>
+<td>40.00</td>
+<td>terminée</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>2026-11-20</td>
+<td>freins avant</td>
+<td>35.00</td>
+<td>en attente</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>2026-11-23</td>
+<td>révision</td>
+<td>45.00</td>
+<td>en attente</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5</td>
+<td>2026-11-25</td>
+<td>chaîne</td>
+<td>25.00</td>
+<td>en cours</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercice-1-lire-le-schéma">Exercice 1 — Lire le schéma</h3>
+<ol type="1">
+<li>Nommer les clés étrangères des tables <code>velos</code> et
+<code>interventions</code>, et la table à laquelle chacune renvoie.</li>
+<li>Avant la base, l’atelier notait tout dans un tableur : une ligne par
+intervention, avec le nom, l’e-mail du client et la marque du vélo. Inès
+Lefebvre change d’adresse e-mail. Expliquer le problème, et comment le
+schéma l’évite.</li>
+</ol>
+<h3 id="exercice-2-prévoir-le-résultat">Exercice 2 — Prévoir le
+résultat</h3>
+<p>Sans l’exécuter, écrire le tableau renvoyé (en-têtes compris, dans
+l’ordre d’affichage) :</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> marque, <span class="kw">type</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> velos</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">type</span> <span class="op">=</span> <span class="st">&#39;électrique&#39;</span> <span class="kw">OR</span> <span class="kw">type</span> <span class="op">=</span> <span class="st">&#39;VTT&#39;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> marque;</span></code></pre></div>
+<p>Combien de lignes renverrait la même requête avec
+<code>SELECT DISTINCT marque, type</code> ?</p>
+<h3 id="exercice-3-répondre-aux-demandes-de-latelier">Exercice 3 —
+Répondre aux demandes de l’atelier</h3>
+<p>Écrire une requête SQL pour chaque demande.</p>
+<ol type="1">
+<li>« Quels clients n’ont pas laissé d’e-mail ? Nom et prénom. »</li>
+<li>« Combien d’interventions sont en cours ? »</li>
+<li>« Combien ont rapporté les interventions terminées ? »</li>
+<li>« Quel est le prix moyen d’une révision ? »</li>
+<li>« Quelles interventions concernent les freins ? Je veux la
+prestation et le prix. »</li>
+<li>« Quels vélos appartiennent à Inès Lefebvre ? Marque et type. »</li>
+<li>« Je veux relancer les clients dont un vélo est en attente : nom,
+prénom et e-mail. »</li>
+</ol>
+<h3 id="exercice-4-la-requête-qui-renvoie-trop">Exercice 4 — La requête
+qui renvoie trop</h3>
+<p>Pour la demande 7, un collègue a écrit :</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> clients.nom, clients.prenom, clients.email</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> interventions, clients</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> interventions.statut <span class="op">=</span> <span class="st">&#39;en attente&#39;</span>;</span></code></pre></div>
+<p>Elle renvoie 12 lignes. Combien en attendait-on ? D’où vient 12 ?
+Corriger la requête.</p>
+<h3 id="exercice-5-trois-incidents-chez-rayon-vert">Exercice 5 — Trois
+incidents chez Rayon Vert</h3>
+<p><strong>Document 3 — main courante de l’atelier</strong></p>
+<ul>
+<li><strong>Samedi 28/11, 9 h.</strong> La page d’accueil du site
+affiche un drapeau et « Hacked by » ; les rendez-vous ne peuvent plus
+être pris. Le prestataire constate qu’une extension du site n’avait pas
+été mise à jour depuis deux ans.</li>
+<li><strong>Lundi 30/11.</strong> Plusieurs clients reçoivent un SMS : «
+Rayon Vert : votre vélo est prêt, réglez 2,50 € de frais de garde sur ce
+lien. » L’atelier n’a envoyé aucun SMS.</li>
+<li><strong>Mardi 1/12, 10 h.</strong> Le prestataire appelle : la
+veille à 16 h, il a trouvé sur le serveur une copie complète de la base,
+téléchargée depuis l’étranger avec le compte administrateur du site. Le
+mot de passe de ce compte, <code>RayonVert2024</code>, servait aussi à
+la messagerie du gérant. La base contient les noms, e-mails, téléphones
+et adresses de 850 clients, et leurs mots de passe hachés avec un
+algorithme ancien (MD5). <strong>Mercredi 2/12</strong>, un message sur
+un forum annonce la vente de « 200 000 comptes clients de Rayon Vert
+».</li>
+</ul>
+<ol type="1">
+<li>Pour les incidents du samedi et du lundi, nommer l’attaque et le
+critère principalement atteint. Justifier par un fait.</li>
+<li>Décomposer l’incident du mardi : actif, vulnérabilité, menace,
+attaque, impact.</li>
+<li>Le gérant dit : « Avant samedi, on n’avait jamais été attaqués : on
+n’avait donc aucune vulnérabilité. » Corriger.</li>
+<li>Le message du forum annonce 200 000 comptes. Que faut-il en penser
+?</li>
+<li>L’incident du mardi est-il une violation de données personnelles ?
+Faut-il notifier la CNIL, et avant quel jour et quelle heure ? Justifier
+le point de départ du délai.</li>
+<li>Faut-il aussi prévenir les clients ? Justifier.</li>
+<li>Le prestataire propose de réinstaller le serveur dès ce soir pour «
+repartir propre ». Que faut-il faire avant ?</li>
+</ol>
+<h2 id="partie-6-auto-évaluation">Partie 6 — Auto-évaluation</h2>
+<p>Cocher ce que vous savez faire <strong>sans regarder vos
+notes</strong> ; revoir le reste dans la partie indiquée.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Je sais…</th>
+<th>Partie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>repérer clés primaires et étrangères, et expliquer pourquoi on
+sépare les tables</td>
+<td>2</td>
+</tr>
+<tr>
+<td>prévoir le résultat d’une requête, lignes et ordre compris</td>
+<td>2</td>
+</tr>
+<tr>
+<td>filtrer avec <code>AND</code>, <code>OR</code>, <code>LIKE</code>,
+<code>IS NULL</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>choisir entre <code>COUNT</code>, <code>SUM</code>,
+<code>AVG</code>, <code>MIN</code>, <code>MAX</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>écrire une jointure sur deux, puis trois tables</td>
+<td>2</td>
+</tr>
+<tr>
+<td>reconnaître et corriger une jointure oubliée</td>
+<td>2</td>
+</tr>
+<tr>
+<td>décomposer un incident en cinq mots et donner le critère
+atteint</td>
+<td>3</td>
+</tr>
+<tr>
+<td>distinguer vulnérabilité et menace, sûreté et sécurité</td>
+<td>3</td>
+</tr>
+<tr>
+<td>séparer fait, hypothèse et revendication</td>
+<td>3</td>
+</tr>
+<tr>
+<td>qualifier une violation, dater l’échéance de la CNIL, décider
+d’informer les personnes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>dire ce qu’on fait avant de réparer pour conserver les preuves</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<details class="corriges"><summary>Corrigés — à ouvrir après avoir cherché</summary>
+<h3 id="partie-4-questions-rapides-1">Partie 4 — Questions rapides</h3>
+<ol type="1">
+<li>Une seule ligne : le nombre de clients de Lens.</li>
+<li><code>WHERE email IS NULL</code>.</li>
+<li>La condition de jointure a été oubliée (8 × 5 = 40).</li>
+<li>Une vulnérabilité.</li>
+<li>De la sûreté (critère atteint : disponibilité).</li>
+<li>Jeudi 14 h : 72 heures après la certitude raisonnable.</li>
+</ol>
+<h3 id="exercice-1">Exercice 1</h3>
+<ol type="1">
+<li><code>velos.id_client</code> renvoie à <code>clients</code> ;
+<code>interventions.id_velo</code> renvoie à <code>velos</code>.</li>
+<li>Dans le tableur, l’e-mail d’Inès est recopié sur chaque ligne de ses
+interventions (vélos 1 et
+6) : il faut le corriger partout, et un oubli rend la base
+contradictoire. Avec le schéma, l’e-mail n’est écrit qu’une fois, dans
+<code>clients</code> ; les autres tables n’en gardent que
+l’identifiant.</li>
+</ol>
+<h3 id="exercice-2">Exercice 2</h3>
+<table>
+<thead>
+<tr>
+<th>marque</th>
+<th>type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Btwin</td>
+<td>VTT</td>
+</tr>
+<tr>
+<td>Lapierre</td>
+<td>VTT</td>
+</tr>
+<tr>
+<td>Moustache</td>
+<td>électrique</td>
+</tr>
+<tr>
+<td>Moustache</td>
+<td>électrique</td>
+</tr>
+</tbody>
+</table>
+<p>Quatre lignes, triées par marque (ordre alphabétique). Avec
+<code>DISTINCT</code> : <strong>trois</strong> lignes, les deux
+Moustache électriques n’en font plus qu’une.</p>
+<h3 id="exercice-3">Exercice 3</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 1. Petit Chloé</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nom, prenom <span class="kw">FROM</span> clients <span class="kw">WHERE</span> email <span class="kw">IS</span> <span class="kw">NULL</span>;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- 2. 3 (interventions 3, 4 et 8)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> interventions <span class="kw">WHERE</span> statut <span class="op">=</span> <span class="st">&#39;en cours&#39;</span>;</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- 3. 205 € (45 + 120 + 40)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(prix) <span class="kw">FROM</span> interventions <span class="kw">WHERE</span> statut <span class="op">=</span> <span class="st">&#39;terminée&#39;</span>;</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">-- 4. 50 € ((45 + 60 + 45) / 3)</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">AVG</span>(prix) <span class="kw">FROM</span> interventions <span class="kw">WHERE</span> prestation <span class="op">=</span> <span class="st">&#39;révision&#39;</span>;</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">-- 5. freins (30) et freins avant (35)</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> prestation, prix <span class="kw">FROM</span> interventions <span class="kw">WHERE</span> prestation <span class="kw">LIKE</span> <span class="st">&#39;%frein%&#39;</span>;</span></code></pre></div>
+<p>Pour la 5, <code>= &#39;freins&#39;</code> oublierait « freins avant » :
+<code>LIKE</code> garde tout texte qui contient « frein ».</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 6. Decathlon route, Moustache électrique</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> velos.marque, velos.<span class="kw">type</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> velos</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> clients <span class="kw">ON</span> velos.id_client <span class="op">=</span> clients.id_client</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> clients.nom <span class="op">=</span> <span class="st">&#39;Lefebvre&#39;</span> <span class="kw">AND</span> clients.prenom <span class="op">=</span> <span class="st">&#39;Inès&#39;</span>;</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- 7. Dupont Sarah, Morel Lucas</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> clients.nom, clients.prenom, clients.email</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> interventions</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> velos <span class="kw">ON</span> interventions.id_velo <span class="op">=</span> velos.id_velo</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> clients <span class="kw">ON</span> velos.id_client <span class="op">=</span> clients.id_client</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> interventions.statut <span class="op">=</span> <span class="st">&#39;en attente&#39;</span>;</span></code></pre></div>
+<p>La 7 traverse les trois tables : l’intervention connaît le vélo, le
+vélo connaît le client. Interventions 6 (vélo 3, Sarah Dupont) et 7
+(vélo 7, Lucas Morel).</p>
+<h3 id="exercice-4">Exercice 4</h3>
+<ul>
+<li>On attendait <strong>2</strong> lignes (Sarah Dupont, Lucas
+Morel).</li>
+<li><strong>12 = 2 × 6</strong> : les 2 interventions en attente sont
+associées à chacun des 6 clients, faute de condition qui les relie.</li>
+<li>Correction : la requête 7 de l’exercice 3. Passer de
+<code>interventions</code> à <code>clients</code> demande de traverser
+<code>velos</code>, avec deux conditions de jointure.</li>
+</ul>
+<h3 id="exercice-5">Exercice 5</h3>
+<ol type="1">
+<li><strong>Samedi</strong> : défiguration du site ; critère
+<strong>intégrité</strong> (la page a été modifiée sans autorisation),
+puis <strong>disponibilité</strong> (plus de rendez-vous).
+<strong>Lundi</strong> : hameçonnage par SMS en se faisant passer pour
+l’atelier ; critère <strong>preuve</strong> (quelqu’un se fait passer
+pour l’atelier), et la confidentialité des données bancaires des clients
+qui cliquent.</li>
+<li>Décomposition :</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Mardi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actif</td>
+<td>la base des 850 clients (coordonnées, mots de passe)</td>
+</tr>
+<tr>
+<td>Vulnérabilité</td>
+<td>mot de passe administrateur réutilisé sur la messagerie ; mots de
+passe clients hachés en MD5</td>
+</tr>
+<tr>
+<td>Menace</td>
+<td>un pirate, pour revendre les données (forum)</td>
+</tr>
+<tr>
+<td>Attaque</td>
+<td>connexion avec le compte administrateur, puis copie de la base</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>clients exposés à l’hameçonnage et à la réutilisation de leurs mots
+de passe ; image ; sanction possible</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>Une vulnérabilité existe <strong>même sans attaquant</strong> :
+l’extension pas à jour depuis deux ans et le mot de passe administrateur
+réutilisé étaient là bien avant samedi. L’attaque n’a fait que les
+exploiter. Ne pas confondre la vulnérabilité (dans le système, on la
+corrige) et la menace (le pirate, hors du système).</li>
+<li>C’est une <strong>revendication</strong> : l’atelier n’a que 850
+clients. Le chiffre est faux ou gonflé pour vendre. Seul le fait est
+établi : la base a été copiée.</li>
+<li><strong>Oui</strong> : les données personnelles de 850 clients ont
+été copiées par un tiers (confidentialité). L’atelier doit notifier la
+CNIL <strong>avant vendredi 4/12 à 10 h</strong> : 72 h à partir de
+mardi 10 h, quand le prestataire l’a prévenu et qu’il a eu une certitude
+raisonnable. C’est l’atelier, responsable du traitement, qui notifie ;
+le prestataire aurait dû le prévenir dès lundi 16 h.</li>
+<li><strong>Oui</strong> : le risque est élevé. Les coordonnées
+permettent un hameçonnage ciblé (celui du lundi l’illustre), et des mots
+de passe en MD5 se retrouvent vite ; les clients qui les réutilisent
+ailleurs sont exposés. Leur dire de changer leur mot de passe partout où
+il est réutilisé.</li>
+<li><strong>Conserver les preuves</strong> d’abord : copier les journaux
+du serveur et calculer leur empreinte, capturer le message du forum
+(adresse, date, heure), dater chaque action. Changer aussi le mot de
+passe administrateur et celui de la messagerie du gérant. Puis porter
+plainte, et seulement ensuite réinstaller.</li>
+</ol>
+</details>

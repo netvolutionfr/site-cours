@@ -1671,6 +1671,152 @@
    ]
   },
   {
+   "slug": "sio/1sio-bloc1/revision-partiel-16-12-sql-incidents-securite",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc1",
+   "sequence": "sio/1sio-bloc1/",
+   "titre": "Réviser le partiel du 16 décembre",
+   "sousTitre": "SQL et incidents de sécurité · Blocs 1 et 3",
+   "nature": "Révision",
+   "date": "2026-12-10",
+   "pdf": "/sio/1sio-bloc1/revision-partiel-16-12-sql-incidents-securite.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 2,
+     "slug": "partie-1-ce-que-le-partiel-évalue-et-comment",
+     "text": "Partie 1 — Ce que le partiel évalue, et comment"
+    },
+    {
+     "depth": 2,
+     "slug": "partie-2-bloc-1-lessentiel-du-sql",
+     "text": "Partie 2 — Bloc 1 : l’essentiel du SQL"
+    },
+    {
+     "depth": 3,
+     "slug": "le-schéma-tables-et-clés",
+     "text": "Le schéma : tables et clés"
+    },
+    {
+     "depth": 3,
+     "slug": "lordre-des-clauses",
+     "text": "L’ordre des clauses"
+    },
+    {
+     "depth": 3,
+     "slug": "filtrer-avec-where",
+     "text": "Filtrer avec WHERE"
+    },
+    {
+     "depth": 3,
+     "slug": "compter-et-totaliser",
+     "text": "Compter et totaliser"
+    },
+    {
+     "depth": 3,
+     "slug": "croiser-les-tables-avec-join",
+     "text": "Croiser les tables avec JOIN"
+    },
+    {
+     "depth": 2,
+     "slug": "partie-3-bloc-3-décrire-un-incident-réagir-à-une-violation",
+     "text": "Partie 3 — Bloc 3 : décrire un incident, réagir à une violation"
+    },
+    {
+     "depth": 3,
+     "slug": "cinq-mots-pour-décrire-un-incident",
+     "text": "Cinq mots pour décrire un incident"
+    },
+    {
+     "depth": 3,
+     "slug": "le-critère-atteint",
+     "text": "Le critère atteint"
+    },
+    {
+     "depth": 3,
+     "slug": "fait-hypothèse-revendication",
+     "text": "Fait, hypothèse, revendication"
+    },
+    {
+     "depth": 3,
+     "slug": "violation-de-données-et-obligations",
+     "text": "Violation de données et obligations"
+    },
+    {
+     "depth": 3,
+     "slug": "conserver-les-preuves",
+     "text": "Conserver les preuves"
+    },
+    {
+     "depth": 2,
+     "slug": "partie-4-questions-rapides",
+     "text": "Partie 4 — Questions rapides"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-1-lire-le-schéma",
+     "text": "Exercice 1 — Lire le schéma"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-2-prévoir-le-résultat",
+     "text": "Exercice 2 — Prévoir le résultat"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-3-répondre-aux-demandes-de-latelier",
+     "text": "Exercice 3 — Répondre aux demandes de l’atelier"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-4-la-requête-qui-renvoie-trop",
+     "text": "Exercice 4 — La requête qui renvoie trop"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-5-trois-incidents-chez-rayon-vert",
+     "text": "Exercice 5 — Trois incidents chez Rayon Vert"
+    },
+    {
+     "depth": 2,
+     "slug": "partie-6-auto-évaluation",
+     "text": "Partie 6 — Auto-évaluation"
+    },
+    {
+     "depth": 3,
+     "slug": "partie-4-questions-rapides-1",
+     "text": "Partie 4 — Questions rapides"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-1",
+     "text": "Exercice 1"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-2",
+     "text": "Exercice 2"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-3",
+     "text": "Exercice 3"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-4",
+     "text": "Exercice 4"
+    },
+    {
+     "depth": 3,
+     "slug": "exercice-5",
+     "text": "Exercice 5"
+    }
+   ]
+  },
+  {
    "slug": "sio/1sio-bloc3/SQ01-support-eleve",
    "matiere": "sio",
    "classe": "1sio",
@@ -4475,6 +4621,20 @@
     "nsi/1g/atelier-pyxel-labyrinthe",
     "nsi/1g/SQ02-p03-tuple-definition-manipulation",
     "nsi/1g/SQ02-p04-grille-carte-labyrinthe"
+   ]
+  },
+  {
+   "id": "sio/1sio-bloc1/",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc1",
+   "rubriqueLibelle": "Bloc 1",
+   "code": "",
+   "titre": "Bloc 1",
+   "debut": "2026-12-10",
+   "fin": "2026-12-10",
+   "supports": [
+    "sio/1sio-bloc1/revision-partiel-16-12-sql-incidents-securite"
    ]
   },
   {
