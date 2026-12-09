@@ -1,0 +1,681 @@
+<section id="écrire-en-markdown" class="slide title">
+<h2>Écrire en Markdown</h2>
+<h3 id="du-texte-brut-au-readme-dun-dépôt-github-puis-yaml">Du texte
+brut au README d’un dépôt GitHub, puis YAML</h3>
+</section>
+<section id="objectifs" class="slide concept">
+<h2>Objectifs</h2>
+<ul>
+<li><strong>Rédiger</strong> un document structuré en Markdown : titres,
+listes, liens, tableaux, code.</li>
+<li><strong>Ajouter</strong> des métadonnées dans un en-tête
+(<em>frontmatter</em>) et exporter le document.</li>
+<li><strong>Écrire</strong> le <code>README.md</code> d’un projet, tel
+que GitHub l’affiche.</li>
+</ul>
+<p><strong>Prérequis :</strong> aucun.</p>
+</section>
+<section id="documenter-une-compétence-du-bts" class="slide concept">
+<h2>Documenter : une compétence du BTS</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Compétence du Bloc 1</th>
+<th>Ce que le référentiel attend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1.2 — Répondre aux incidents</td>
+<td>un compte rendu d’intervention clair ; une base de connaissances
+(FAQ)</td>
+</tr>
+<tr>
+<td>B1.4 — Travailler en mode projet</td>
+<td>« le projet est documenté »</td>
+</tr>
+<tr>
+<td>B1.5 — Mettre à disposition un service</td>
+<td>« un support d’information est disponible » pour les
+utilisateurs</td>
+</tr>
+<tr>
+<td>B1.6 — Développement professionnel</td>
+<td>une identité professionnelle visible en ligne</td>
+</tr>
+</tbody>
+</table>
+<p>En entreprise, la documentation se rédige souvent dans un wiki ou un
+dépôt Git : en Markdown.</p>
+</section>
+<section id="le-problème-écrire-une-documentation" class="slide compare">
+<h2>Le problème : écrire une documentation</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Traitement de texte (Word)</th>
+<th>HTML</th>
+<th>Markdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lisible sans logiciel</td>
+<td>non (format binaire)</td>
+<td>difficilement (balises)</td>
+<td><strong>oui</strong></td>
+</tr>
+<tr>
+<td>Suivi avec Git</td>
+<td>mauvais</td>
+<td>bon</td>
+<td><strong>excellent</strong></td>
+</tr>
+<tr>
+<td>Rapide à écrire</td>
+<td>souris, menus</td>
+<td>balises ouvrantes et fermantes</td>
+<td><strong>quelques symboles</strong></td>
+</tr>
+<tr>
+<td>Convertible</td>
+<td>export limité</td>
+<td>déjà une page web</td>
+<td><strong>HTML, PDF, Word, diaporama</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="markdown" class="slide definition">
+<h2>Markdown</h2>
+<p>Un <strong>langage de balisage léger</strong> : du texte brut,
+enrichi de quelques symboles, qui reste lisible tel quel et se convertit
+en page mise en forme.</p>
+<ul>
+<li>Créé en <strong>2004</strong> par John Gruber, pour écrire du HTML
+sans écrire de balises.</li>
+<li>Fichiers <code>.md</code>, ouverts par n’importe quel éditeur de
+texte.</li>
+<li>Normalisé par <strong>CommonMark</strong> ; GitHub y ajoute ses
+extensions (<strong>GFM</strong>, <em>GitHub Flavored Markdown</em>) :
+tableaux, cases à cocher, alertes.</li>
+</ul>
+</section>
+<section id="vous-en-écrivez-déjà-sans-le-savoir" class="slide concept">
+<h2>Vous en écrivez déjà sans le savoir</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Où</th>
+<th>Ce qu’on y écrit en Markdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub, GitLab</td>
+<td><code>README.md</code>, tickets (<em>issues</em>), wiki,
+commentaires de code</td>
+</tr>
+<tr>
+<td>Discord, Slack, Teams</td>
+<td><code>**gras**</code>, <code>`code`</code>, blocs de code dans les
+messages</td>
+</tr>
+<tr>
+<td>Notion, Obsidian, Joplin</td>
+<td>prise de notes, bases de connaissances</td>
+</tr>
+<tr>
+<td>Sites de documentation</td>
+<td>MkDocs, Docusaurus, Starlight : <strong>cours.siovision.fr</strong>
+est écrit en Markdown</td>
+</tr>
+<tr>
+<td>ChatGPT, Claude, Mistral</td>
+<td>leurs réponses sont rédigées en Markdown, puis affichées mises en
+forme</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-syntaxe-1-structurer" class="slide code">
+<h2>La syntaxe (1) : structurer</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>J’écris</th>
+<th>J’obtiens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code># Titre</code>, <code>## Sous-titre</code>,
+<code>### Niveau 3</code></td>
+<td>trois niveaux de titres</td>
+</tr>
+<tr>
+<td><code>**gras**</code>, <code>*italique*</code>,
+<code>~~barré~~</code></td>
+<td><strong>gras</strong>, <em>italique</em>, <del>barré</del></td>
+</tr>
+<tr>
+<td><code>- élément</code> (ou <code>*</code>)</td>
+<td>une liste à puces</td>
+</tr>
+<tr>
+<td><code>1. étape</code></td>
+<td>une liste numérotée</td>
+</tr>
+<tr>
+<td>une ligne vide</td>
+<td>un nouveau paragraphe</td>
+</tr>
+</tbody>
+</table>
+<p>Le dièse et le tiret sont suivis d’<strong>une espace</strong> :
+<code>#Titre</code> reste du texte ordinaire.</p>
+</section>
+<section id="la-syntaxe-2-relier-et-illustrer" class="slide code">
+<h2>La syntaxe (2) : relier et illustrer</h2>
+<table>
+<thead>
+<tr>
+<th>J’écris</th>
+<th>J’obtiens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[le site](https://cours.siovision.fr)</code></td>
+<td>un lien cliquable</td>
+</tr>
+<tr>
+<td><code>![logo](images/logo.png)</code></td>
+<td>une image (le <code>!</code> fait la différence)</td>
+</tr>
+<tr>
+<td><code>`ls -l`</code></td>
+<td>du code dans une phrase</td>
+</tr>
+<tr>
+<td><code>&gt; Attention…</code></td>
+<td>une citation, un encadré</td>
+</tr>
+<tr>
+<td><code>---</code> seul sur sa ligne</td>
+<td>une ligne de séparation</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-syntaxe-3-tableaux-et-blocs-de-code" class="slide code">
+<h2>La syntaxe (3) : tableaux et blocs de code</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Produit       <span class="pp">|</span> Prix   <span class="pp">|</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|---------------|-------:|</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Console       <span class="pp">|</span> 299 €  <span class="pp">|</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Manette       <span class="pp">|</span>  59 €  <span class="pp">|</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="in">```sql</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nom, prix <span class="kw">FROM</span> produits <span class="kw">WHERE</span> prix <span class="op">&lt;</span> <span class="dv">100</span>;</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<p>La ligne de tirets sépare l’en-tête ; le <code>:</code> à droite
+aligne la colonne à droite. Le nom du langage après les trois accents
+graves active la <strong>coloration syntaxique</strong>.</p>
+</section>
+<section id="les-extensions-de-github-gfm" class="slide code">
+<h2>Les extensions de GitHub (GFM)</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[x]</span> Créer la base</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Écrire les requêtes</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="co">[</span><span class="ot">!WARNING</span><span class="co">]</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Ne jamais publier le mot de passe de la base.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>Corrigé par @lea-martin dans #12 <span class="sc">:rocket:</span></span></code></pre></div>
+<p>Cases à cocher, <strong>alertes</strong> colorées (<code>NOTE</code>,
+<code>TIP</code>, <code>WARNING</code>…), mentions d’un utilisateur
+(<code>@</code>), lien vers un ticket (<code>#12</code>), émojis. Un
+bloc <code>```mermaid</code> devient même un diagramme.</p>
+</section>
+<section id="les-pièges-classiques" class="slide warning">
+<h2>Les pièges classiques</h2>
+<ul>
+<li>Oublier l’<strong>espace</strong> après <code>#</code> ou
+<code>-</code> : le symbole s’affiche tel quel.</li>
+<li>Oublier la <strong>ligne vide</strong> entre deux paragraphes : ils
+sont fusionnés.</li>
+<li>Un retour à la ligne simple <strong>n’est pas</strong> un saut de
+ligne à l’affichage.</li>
+<li>Un <code>**</code> ou un bloc <code>```</code> <strong>non
+fermé</strong> : tout ce qui suit est en gras, ou en code.</li>
+<li>Indenter une sous-liste de façon irrégulière : elle remonte au
+premier niveau.</li>
+</ul>
+</section>
+<section id="métadonnées-et-exports" class="slide">
+<h2>Métadonnées et exports</h2>
+</section>
+<section id="le-frontmatter-des-données-sur-le-document" class="slide code">
+<h2>Le frontmatter : des données sur le document</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Boutique en ligne&quot;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">auteur</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Léa Martin&quot;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> 2026-12-10</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tags</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">sql</span><span class="kw">,</span><span class="at"> mariadb</span><span class="kw">]</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<p>Un bloc encadré par <code>---</code>, <strong>en tout début de
+fichier</strong>, écrit en <strong>YAML</strong> : il ne s’affiche pas,
+il <strong>décrit</strong> le document.</p>
+</section>
+<section id="qui-lit-le-frontmatter" class="slide concept">
+<h2>Qui lit le frontmatter ?</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Ce qu’il en fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astro, Hugo, Jekyll</td>
+<td>titre, date et auteur d’un article de site web</td>
+</tr>
+<tr>
+<td>Obsidian</td>
+<td>les « propriétés » d’une note, pour la trier et la retrouver</td>
+</tr>
+<tr>
+<td>Pandoc</td>
+<td>la page de garde d’un PDF ou d’un document Word</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>l’affiche sous forme de tableau en tête du fichier</td>
+</tr>
+</tbody>
+</table>
+<p>Ce diaporama en a un : son titre, son niveau et sa date en
+viennent.</p>
+</section>
+<section id="une-source-plusieurs-sorties" class="slide full-image">
+<h2>Une source, plusieurs sorties</h2>
+<figure>
+<img role="img" aria-label="Un même fichier README.md est affiché par GitHub, ouvert par un éditeur, et converti par Pandoc en HTML, PDF, Word ou diaporama." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDY2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPlVuZSBzb3VyY2UgTWFya2Rvd24sIHBsdXNpZXVycyBzb3J0aWVzPC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzYyI+VW4gbcOqbWUgZmljaGllciBSRUFETUUubWQsIMOpY3JpdCBlbiB0ZXh0ZSBicnV0IGF2ZWMgdW4gZW4tdMOqdGUgZGUgbcOpdGFkb25uw6llcywgZXN0IGFmZmljaMOpIHRlbCBxdWVsIHBhciBHaXRIdWIsIG91dmVydCBwYXIgdW4gw6lkaXRldXIgY29tbWUgT2JzaWRpYW4sIGV0IGNvbnZlcnRpIHBhciBQYW5kb2MgZW4gcGFnZSB3ZWIgSFRNTCwgZW4gZG9jdW1lbnQgUERGLCBlbiBmaWNoaWVyIFdvcmQgRE9DWCBvdSBlbiBkaWFwb3JhbWEuIExlIGNvbnRlbnUgZXN0IMOpY3JpdCB1bmUgZm9pcyA7IGxhIG1pc2UgZW4gZm9ybWUgZXN0IGTDqWNpZMOpZSBwYXIgbCdvdXRpbCBkZSBzb3J0aWUuPC9kZXNjPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYWIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCAwTDEwIDVMMCAxMHoiIGZpbGw9IiMzNTY4RDQiLz48L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9ImFzIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMEwxMCA1TDAgMTB6IiBmaWxsPSIjMDg3RThCIi8+PC9tYXJrZXI+CiAgPC9kZWZzPgogIDxzdHlsZT4KICAgIC56b25le2ZpbGw6I2ZmZjtzdHJva2U6IzE3MjAzMztzdHJva2Utd2lkdGg6Mi41fQogICAgLm91dHtmaWxsOiNmZmY7c3Ryb2tlOiMzNTY4RDQ7c3Ryb2tlLXdpZHRoOjJ9CiAgICAub3V0MntmaWxsOiNmZmY7c3Ryb2tlOiMwODdFOEI7c3Ryb2tlLXdpZHRoOjJ9CiAgICAuaHtmb250OjcwMCAxOHB4IEFyaWFsLHNhbnMtc2VyaWY7ZmlsbDojMTcyMDMzfQogICAgLnR7Zm9udDo1MDAgMTRweCBBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6IzNjNGI1Y30KICAgIC5je2ZvbnQ6NjAwIDE0cHggbW9ub3NwYWNlO2ZpbGw6IzE2NGQ3OX0KICAgIC5jbXtmb250OjYwMCAxNHB4IG1vbm9zcGFjZTtmaWxsOiM4YTVhMTJ9CiAgICAudGFndHtmb250OjcwMCAxNHB4IEFyaWFsLHNhbnMtc2VyaWY7ZmlsbDojZmZmfQogICAgLmJpZ3tmb250OjcwMCAyMnB4IEFyaWFsLHNhbnMtc2VyaWY7ZmlsbDojMTcyMDMzfQogIDwvc3R5bGU+CiAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjYwIiBmaWxsPSIjRjdGOEZBIi8+CgogIDwhLS0gU291cmNlIC0tPgogIDxyZWN0IGNsYXNzPSJ6b25lIiB4PSIzMCIgeT0iMzAiIHdpZHRoPSIzODAiIGhlaWdodD0iNTAwIiByeD0iMTYiLz4KICA8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSIzODAiIGhlaWdodD0iMzYiIHJ4PSIxNiIgZmlsbD0iIzE3MjAzMyIvPjxyZWN0IHg9IjMwIiB5PSI1MCIgd2lkdGg9IjM4MCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzE3MjAzMyIvPgogIDx0ZXh0IHg9IjQ4IiB5PSI1NCIgY2xhc3M9InRhZ3QiPkonw4lDUklTIFVORSBGT0lTIDogUkVBRE1FLm1kPC90ZXh0PgogIDxyZWN0IHg9IjUwIiB5PSI4MiIgd2lkdGg9IjM0MCIgaGVpZ2h0PSI0MzAiIHJ4PSI4IiBmaWxsPSIjRjRGNkY4IiBzdHJva2U9IiNDQkQ2RTIiLz4KICA8dGV4dCB4PSI2NCIgeT0iMTEwIiBjbGFzcz0iY20iPi0tLTwvdGV4dD4KICA8dGV4dCB4PSI2NCIgeT0iMTMyIiBjbGFzcz0iY20iPnRpdGxlOiBCb3V0aXF1ZSBlbiBsaWduZTwvdGV4dD4KICA8dGV4dCB4PSI2NCIgeT0iMTU0IiBjbGFzcz0iY20iPmF1dGV1cjogTMOpYSBNYXJ0aW48L3RleHQ+CiAgPHRleHQgeD0iNjQiIHk9IjE3NiIgY2xhc3M9ImNtIj5kYXRlOiAyMDI2LTEyLTEwPC90ZXh0PgogIDx0ZXh0IHg9IjY0IiB5PSIxOTgiIGNsYXNzPSJjbSI+LS0tPC90ZXh0PgogIDx0ZXh0IHg9IjY0IiB5PSIyMzIiIGNsYXNzPSJjIj4jIEJvdXRpcXVlIGVuIGxpZ25lPC90ZXh0PgogIDx0ZXh0IHg9IjY0IiB5PSIyNjIiIGNsYXNzPSJjIj5CYXNlIGRlIGRvbm7DqWVzIGRlczwvdGV4dD4KICA8dGV4dCB4PSI2NCIgeT0iMjgyIiBjbGFzcz0iYyI+Kipjb21tYW5kZXMqKiBjbGllbnRzLjwvdGV4dD4KICA8dGV4dCB4PSI2NCIgeT0iMzE0IiBjbGFzcz0iYyI+IyMgSW5zdGFsbGF0aW9uPC90ZXh0PgogIDx0ZXh0IHg9IjY0IiB5PSIzNDQiIGNsYXNzPSJjIj4tIERlYmlhbiAxMzwvdGV4dD4KICA8dGV4dCB4PSI2NCIgeT0iMzY2IiBjbGFzcz0iYyI+LSBNYXJpYURCPC90ZXh0PgogIDx0ZXh0IHg9IjY0IiB5PSIzOTgiIGNsYXNzPSJjIj5gYGBzcWw8L3RleHQ+CiAgPHRleHQgeD0iNjQiIHk9IjQyMCIgY2xhc3M9ImMiPlNFTEVDVCAqIEZST00gY2xpZW50czs8L3RleHQ+CiAgPHRleHQgeD0iNjQiIHk9IjQ0MiIgY2xhc3M9ImMiPmBgYDwvdGV4dD4KICA8dGV4dCB4PSI2NCIgeT0iNDc2IiBjbGFzcz0iYyI+W0RvY10oaHR0cHM6Ly/igKYpPC90ZXh0PgogIDxyZWN0IHg9IjIzNiIgeT0iOTYiIHdpZHRoPSIxNDAiIGhlaWdodD0iMjYiIHJ4PSIxMyIgZmlsbD0iI0ZFRjlFNyIgc3Ryb2tlPSIjRTQ5QTM4Ii8+CiAgPHRleHQgeD0iMjQ4IiB5PSIxMTQiIHN0eWxlPSJmb250OjcwMCAxM3B4IEFyaWFsLHNhbnMtc2VyaWY7ZmlsbDojOGE1YTEyIj5tw6l0YWRvbm7DqWVzPC90ZXh0PgogIDxyZWN0IHg9IjI2NiIgeT0iMjIwIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiNFQUY0RkIiIHN0cm9rZT0iIzM1NjhENCIvPgogIDx0ZXh0IHg9IjI4MiIgeT0iMjM4IiBzdHlsZT0iZm9udDo3MDAgMTNweCBBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6IzE2NGQ3OSI+Y29udGVudTwvdGV4dD4KCiAgPCEtLSBPdXRpbCAtLT4KICA8cmVjdCB4PSI0NzAiIHk9IjIzNiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNDAiIHJ4PSIxNiIgZmlsbD0iIzM1NjhENCIvPgogIDx0ZXh0IHg9IjU3NSIgeT0iMjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHlsZT0iZm9udDo3MDAgMjZweCBBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6I2ZmZiI+UGFuZG9jPC90ZXh0PgogIDx0ZXh0IHg9IjU3NSIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHlsZT0iZm9udDo1MDAgMTRweCBBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6I0VBRjRGQiI+bGUgwqsgY291dGVhdSBzdWlzc2Ugwrs8L3RleHQ+CiAgPHRleHQgeD0iNTc1IiB5PSIzMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0eWxlPSJmb250OjUwMCAxNHB4IEFyaWFsLHNhbnMtc2VyaWY7ZmlsbDojRUFGNEZCIj5kZXMgY29udmVyc2lvbnM8L3RleHQ+CiAgPHRleHQgeD0iNTc1IiB5PSIzNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0eWxlPSJmb250OjYwMCAxM3B4IG1vbm9zcGFjZTtmaWxsOiNmZmYiPnBhbmRvYyAtbyDigKY8L3RleHQ+CiAgPGxpbmUgeDE9IjQxMCIgeTE9IjMwNiIgeDI9IjQ2NiIgeTI9IjMwNiIgc3Ryb2tlPSIjMzU2OEQ0IiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYWIpIi8+CgogIDwhLS0gU29ydGllcyBQYW5kb2MgLS0+CiAgPGc+CiAgICA8cmVjdCBjbGFzcz0ib3V0IiB4PSI3NDAiIHk9IjMwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE0MCIgcng9IjEyIi8+CiAgICA8dGV4dCB4PSI3NTgiIHk9IjU4IiBjbGFzcz0iaCI+UGFnZSB3ZWI8L3RleHQ+CiAgICA8dGV4dCB4PSI3NTgiIHk9IjgwIiBjbGFzcz0iYyI+cmVhZG1lLmh0bWw8L3RleHQ+CiAgICA8cmVjdCB4PSI3NTgiIHk9Ijk0IiB3aWR0aD0iMTY0IiBoZWlnaHQ9IjYwIiByeD0iNCIgZmlsbD0iI0VBRjRGQiIvPgogICAgPHJlY3QgeD0iNzU4IiB5PSI5NCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxNCIgcng9IjQiIGZpbGw9IiMzNTY4RDQiLz4KICAgIDxyZWN0IHg9Ijc2OCIgeT0iMTE4IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjgiIGZpbGw9IiM5ZGI2ZTgiLz48cmVjdCB4PSI3NjgiIHk9IjEzNCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI2IiBmaWxsPSIjYzlkN2YyIi8+CgogICAgPHJlY3QgY2xhc3M9Im91dCIgeD0iOTYwIiB5PSIzMCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNDAiIHJ4PSIxMiIvPgogICAgPHRleHQgeD0iOTc4IiB5PSI1OCIgY2xhc3M9ImgiPkRvY3VtZW50IFBERjwvdGV4dD4KICAgIDx0ZXh0IHg9Ijk3OCIgeT0iODAiIGNsYXNzPSJjIj5yZWFkbWUucGRmPC90ZXh0PgogICAgPHJlY3QgeD0iMTAzMCIgeT0iOTIiIHdpZHRoPSI1OCIgaGVpZ2h0PSI2OCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzY1Nzg4ZCIvPgogICAgPHJlY3QgeD0iMTAzOCIgeT0iMTAyIiB3aWR0aD0iNDAiIGhlaWdodD0iNiIgZmlsbD0iIzE3MjAzMyIvPjxyZWN0IHg9IjEwMzgiIHk9IjExNCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQiIGZpbGw9IiM5YWE3YjUiLz48cmVjdCB4PSIxMDM4IiB5PSIxMjIiIHdpZHRoPSI0MiIgaGVpZ2h0PSI0IiBmaWxsPSIjOWFhN2I1Ii8+PHJlY3QgeD0iMTAzOCIgeT0iMTMwIiB3aWR0aD0iMzAiIGhlaWdodD0iNCIgZmlsbD0iIzlhYTdiNSIvPgoKICAgIDxyZWN0IGNsYXNzPSJvdXQiIHg9Ijc0MCIgeT0iMTk2IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE0MCIgcng9IjEyIi8+CiAgICA8dGV4dCB4PSI3NTgiIHk9IjIyNCIgY2xhc3M9ImgiPkZpY2hpZXIgV29yZDwvdGV4dD4KICAgIDx0ZXh0IHg9Ijc1OCIgeT0iMjQ2IiBjbGFzcz0iYyI+cmVhZG1lLmRvY3g8L3RleHQ+CiAgICA8dGV4dCB4PSI3NTgiIHk9IjI3NiIgY2xhc3M9InQiPnBvdXIgdW4gY2xpZW50IG91IHVuPC90ZXh0PgogICAgPHRleHQgeD0iNzU4IiB5PSIyOTYiIGNsYXNzPSJ0Ij5jb2xsw6hndWUgcXVpIG4nYTwvdGV4dD4KICAgIDx0ZXh0IHg9Ijc1OCIgeT0iMzE2IiBjbGFzcz0idCI+cXVlIGxhIGJ1cmVhdXRpcXVlPC90ZXh0PgoKICAgIDxyZWN0IGNsYXNzPSJvdXQiIHg9Ijk2MCIgeT0iMTk2IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjE0MCIgcng9IjEyIi8+CiAgICA8dGV4dCB4PSI5NzgiIHk9IjIyNCIgY2xhc3M9ImgiPkRpYXBvcmFtYTwvdGV4dD4KICAgIDx0ZXh0IHg9Ijk3OCIgeT0iMjQ2IiBjbGFzcz0iYyI+cmVhZG1lLnBwdHg8L3RleHQ+CiAgICA8cmVjdCB4PSIxMDAwIiB5PSIyNjIiIHdpZHRoPSI5NiIgaGVpZ2h0PSI1NiIgcng9IjQiIGZpbGw9IiNFQUY0RkIiIHN0cm9rZT0iIzM1NjhENCIvPgogICAgPHJlY3QgeD0iMTAxMCIgeT0iMjc0IiB3aWR0aD0iNjAiIGhlaWdodD0iOCIgZmlsbD0iIzM1NjhENCIvPjxyZWN0IHg9IjEwMTAiIHk9IjI5MiIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjUiIGZpbGw9IiM5ZGI2ZTgiLz48cmVjdCB4PSIxMDEwIiB5PSIzMDIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI1IiBmaWxsPSIjOWRiNmU4Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik02ODAgMjgwIEM3MTAgMjgwIDcxMCAxMDAgNzM2IDEwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzU2OEQ0IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNhYikiLz4KICA8cGF0aCBkPSJNNjAwIDIzNiBMNjAwIDE2IEwxMDY1IDE2IEwxMDY1IDI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNTY4RDQiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2FiKSIvPgogIDxsaW5lIHgxPSI2ODAiIHkxPSIzMDYiIHgyPSI3MzYiIHkyPSIyNjYiIHN0cm9rZT0iIzM1NjhENCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYWIpIi8+CiAgPHBhdGggZD0iTTY4MCAzMzAgQzcyMCAzNTYgOTUwIDM1NiA5NTggMzQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzNTY4RDQiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2FiKSIvPgoKICA8IS0tIEFmZmljaGFnZSBkaXJlY3QgLS0+CiAgPHJlY3QgY2xhc3M9Im91dDIiIHg9Ijc0MCIgeT0iMzcyIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1OCIgcng9IjEyIi8+CiAgPHRleHQgeD0iNzU4IiB5PSI0MDAiIGNsYXNzPSJoIj5HaXRIdWIsIEdpdExhYjwvdGV4dD4KICA8dGV4dCB4PSI3NTgiIHk9IjQyNCIgY2xhc3M9InQiPmFmZmljaGVudCBsZSBSRUFETUU8L3RleHQ+CiAgPHRleHQgeD0iNzU4IiB5PSI0NDQiIGNsYXNzPSJ0Ij5yZW5kdSwgw6AgbGEgcmFjaW5lPC90ZXh0PgogIDx0ZXh0IHg9Ijc1OCIgeT0iNDY0IiBjbGFzcz0idCI+ZHUgZMOpcMO0dCA6IGF1Y3VuZTwvdGV4dD4KICA8dGV4dCB4PSI3NTgiIHk9IjQ4NCIgY2xhc3M9InQiPmNvbnZlcnNpb24gw6AgZmFpcmU8L3RleHQ+CiAgPHJlY3QgY2xhc3M9Im91dDIiIHg9Ijk2MCIgeT0iMzcyIiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjE1OCIgcng9IjEyIi8+CiAgPHRleHQgeD0iOTc4IiB5PSI0MDAiIGNsYXNzPSJoIj7DiWRpdGV1cnMsIHNpdGVzPC90ZXh0PgogIDx0ZXh0IHg9Ijk3OCIgeT0iNDI0IiBjbGFzcz0idCI+T2JzaWRpYW4sIFR5cG9yYeKApjwvdGV4dD4KICA8dGV4dCB4PSI5NzgiIHk9IjQ0NCIgY2xhc3M9InQiPmxpc2VudCBsJ2VuLXTDqnRlIDs8L3RleHQ+CiAgPHRleHQgeD0iOTc4IiB5PSI0NjQiIGNsYXNzPSJ0Ij5Bc3RybywgSHVnbywgSmVreWxsPC90ZXh0PgogIDx0ZXh0IHg9Ijk3OCIgeT0iNDg0IiBjbGFzcz0idCI+ZW4gZm9udCB1biBzaXRlIHdlYjwvdGV4dD4KICA8cGF0aCBkPSJNNDEwIDQ3MCBDNTYwIDQ3MCA2MDAgNDUwIDczNiA0NTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA4N0U4QiIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYXMpIi8+CiAgPHBhdGggZD0iTTQxMCA1MDAgQzYwMCA1NjAgODgwIDU2MCAxMDAwIDUzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDg3RThCIiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNhcykiLz4KICA8dGV4dCB4PSI1MjAiIHk9IjQ0MCIgc3R5bGU9ImZvbnQ6NzAwIDE0cHggQXJpYWwsc2Fucy1zZXJpZjtmaWxsOiMwODdFOEIiPmx1IGRpcmVjdGVtZW50PC90ZXh0PgoKICA8IS0tIFN5bnRow6hzZSAtLT4KICA8cmVjdCB4PSIzMCIgeT0iNTY2IiB3aWR0aD0iMTE0MCIgaGVpZ2h0PSI3MCIgcng9IjEyIiBmaWxsPSIjRUFGQUYxIiBzdHJva2U9IiMxRTg0NDkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjU0IiB5PSI1OTYiIHN0eWxlPSJmb250OjcwMCAxN3B4IEFyaWFsLHNhbnMtc2VyaWY7ZmlsbDojMUU4NDQ5Ij7DgCByZXRlbmlyPC90ZXh0PgogIDx0ZXh0IHg9IjU0IiB5PSI2MjAiIGNsYXNzPSJ0IiBzdHlsZT0iZm9udC1zaXplOjE2cHgiPkxlIGZvbmQgKHRleHRlLCBzdHJ1Y3R1cmUsIG3DqXRhZG9ubsOpZXMpIGVzdCDDqWNyaXQgdW5lIHNldWxlIGZvaXMgOyBsYSBmb3JtZSAoY291bGV1cnMsIHBvbGljZXMsIG1pc2UgZW4gcGFnZSkgZXN0IGTDqWNpZMOpZSBwYXIgbCdvdXRpbCBkZSBzb3J0aWUuPC90ZXh0Pgo8L3N2Zz4K" alt="Un même fichier README.md est affiché par GitHub, ouvert par un éditeur, et converti par Pandoc en HTML, PDF, Word ou diaporama." />
+<figcaption aria-hidden="true">Un même fichier README.md est affiché par
+GitHub, ouvert par un éditeur, et converti par Pandoc en HTML, PDF, Word
+ou diaporama.</figcaption>
+</figure>
+</section>
+<section id="exporter-avec-pandoc" class="slide terminal">
+<h2>Exporter avec Pandoc</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pandoc</span> README.md <span class="at">-o</span> README.html <span class="at">--standalone</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pandoc</span> README.md <span class="at">-o</span> README.docx</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pandoc</span> README.md <span class="at">-o</span> README.pdf <span class="at">--pdf-engine</span><span class="op">=</span>typst</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pandoc</span> cours.md  <span class="at">-o</span> cours.pptx</span></code></pre></div>
+<p>Pandoc devine le format de sortie à l’extension du fichier
+<code>-o</code>. Libre et gratuit (Windows, macOS, Linux). Ce diaporama
+est produit ainsi : Markdown → Pandoc → Typst → PDF.</p>
+</section>
+<section id="écrire-du-markdown-quel-logiciel" class="slide compare">
+<h2>Écrire du Markdown : quel logiciel ?</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Logiciel</th>
+<th>Usage</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Obsidian</strong></td>
+<td>notes reliées, propriétés</td>
+<td>gratuit, non libre</td>
+</tr>
+<tr>
+<td><strong>Typora</strong></td>
+<td>rendu pendant la frappe</td>
+<td>payant</td>
+</tr>
+<tr>
+<td><strong>MarkText</strong>, <strong>Zettlr</strong>,
+<strong>MarkEdit</strong></td>
+<td>éditeurs de bureau (MarkEdit : macOS)</td>
+<td>libres</td>
+</tr>
+<tr>
+<td><strong>Joplin</strong></td>
+<td>notes synchronisées, mobile</td>
+<td>libre</td>
+</tr>
+<tr>
+<td><strong>StackEdit</strong>, <strong>HedgeDoc</strong></td>
+<td>en ligne, sans installation</td>
+<td>libres</td>
+</tr>
+</tbody>
+</table>
+<p>Le Bloc-notes suffit ; les IDE (IntelliJ, PhpStorm) ont un
+aperçu.</p>
+</section>
+<section id="readme-et-github" class="slide">
+<h2>README et GitHub</h2>
+</section>
+<section id="le-readme-la-vitrine-dun-projet" class="slide concept">
+<h2>Le README : la vitrine d’un projet</h2>
+<p>Un fichier <code>README.md</code> à la racine d’un dépôt est
+<strong>affiché automatiquement</strong> par GitHub sous la liste des
+fichiers. C’est la première chose que lit un visiteur.</p>
+<ul>
+<li>Il répond à : <strong>quoi</strong> (le projet),
+<strong>comment</strong> (l’installer, l’utiliser), <strong>qui</strong>
+(auteurs).</li>
+<li>Il est versionné avec le code : la documentation évolue avec le
+projet.</li>
+<li>Il sert au recruteur, au collègue qui reprend le projet… et à vous
+dans six mois.</li>
+</ul>
+</section>
+<section id="structure-type-dun-readme" class="slide concept">
+<h2>Structure type d’un README</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Section</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code># Titre</code> + une phrase</td>
+<td>ce que fait le projet</td>
+</tr>
+<tr>
+<td><code>## Prérequis</code></td>
+<td>logiciels nécessaires, versions</td>
+</tr>
+<tr>
+<td><code>## Installation</code></td>
+<td>les commandes à copier, dans des blocs de code</td>
+</tr>
+<tr>
+<td><code>## Utilisation</code></td>
+<td>exemples, captures d’écran</td>
+</tr>
+<tr>
+<td><code>## Auteurs</code>, <code>## Licence</code></td>
+<td>qui a écrit le projet, ce qu’on a le droit d’en faire</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="les-autres-fichiers-markdown-dun-dépôt" class="slide concept">
+<h2>Les autres fichiers Markdown d’un dépôt</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fichier ou service</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CHANGELOG.md</code></td>
+<td>historique des versions : ce qui a changé, quand</td>
+</tr>
+<tr>
+<td><code>CONTRIBUTING.md</code></td>
+<td>règles pour proposer une modification</td>
+</tr>
+<tr>
+<td><code>LICENSE</code></td>
+<td>conditions de réutilisation du code</td>
+</tr>
+<tr>
+<td>Tickets, <em>pull requests</em>, wiki</td>
+<td>rédigés en Markdown, comme les commentaires</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>publie un site web à partir de fichiers Markdown</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="votre-readme-de-profil-github" class="slide concept">
+<h2>Votre README de profil GitHub</h2>
+<p>Un dépôt <strong>public</strong> qui porte <strong>exactement votre
+nom d’utilisateur</strong> (<code>lea-martin/lea-martin</code>) affiche
+son <code>README.md</code> en tête de votre profil.</p>
+<ul>
+<li>Une présentation : formation, compétences, projets du BTS.</li>
+<li>Des liens vers vos dépôts et votre <strong>portfolio</strong>
+(épreuve E5).</li>
+<li>Une vitrine pour les stages et l’alternance : les recruteurs en
+informatique regardent GitHub.</li>
+</ul>
+<p>Jamais d’information personnelle sensible : ni adresse, ni
+téléphone.</p>
+</section>
+<section id="exercice-1-cinq-erreurs" class="slide activity">
+<h2>Exercice 1 : cinq erreurs</h2>
+<p>Ensemble, au tableau · à l’oral</p>
+<p><strong>À trouver :</strong> les cinq erreurs de cet extrait, et la
+correction de chacune.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>#Ma boutique</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Bienvenue sur **la boutique en ligne.</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>Voir le <span class="co">[</span><span class="ot">catalogue</span><span class="co">]</span>(https://exemple.fr/catalogue</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Logo</span><span class="co">](images/logo.png)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Produit <span class="pp">|</span> Prix <span class="pp">|</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Console <span class="pp">|</span> 299 € <span class="pp">|</span></span></code></pre></div>
+<p>Les lignes vides ont été retirées pour tenir sur la page : ce n’est
+pas une erreur.</p>
+</section>
+<section id="correction-de-lexercice-1" class="slide summary">
+<h2>Correction de l’exercice 1</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ligne</th>
+<th>Erreur</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#Ma boutique</code></td>
+<td>pas d’espace après <code>#</code></td>
+<td><code># Ma boutique</code></td>
+</tr>
+<tr>
+<td><code>**la boutique en ligne.</code></td>
+<td>gras jamais fermé</td>
+<td><code>**la boutique en ligne**.</code></td>
+</tr>
+<tr>
+<td><code>[catalogue](https://…</code></td>
+<td>parenthèse non fermée</td>
+<td><code>(https://exemple.fr/catalogue)</code></td>
+</tr>
+<tr>
+<td><code>[Logo](images/logo.png)</code></td>
+<td>lien, pas image</td>
+<td><code>![Logo](images/logo.png)</code></td>
+</tr>
+<tr>
+<td>tableau</td>
+<td>ligne de séparation absente</td>
+<td>une ligne de tirets sous l’en-tête</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exercice-2-le-readme-de-la-boutique" class="slide activity">
+<h2>Exercice 2 : le README de la boutique</h2>
+<p>Ensemble, au tableau · vous dictez, l’enseignant écrit dans MarkEdit,
+projeté</p>
+<p><strong>À construire :</strong> le <code>README.md</code> de la base
+de données de la boutique en ligne.</p>
+<ol type="1">
+<li>Quelles sections ? Dans quel ordre ? Que met-on dans le frontmatter
+?</li>
+<li>Un tableau des quatre tables de la base : <code>clients</code>,
+<code>produits</code>, <code>commandes</code>,
+<code>lignes_commande</code>.</li>
+<li>Deux requêtes du cours dans un bloc <code>```sql</code> : lesquelles
+montrer à un nouveau venu ?</li>
+</ol>
+</section>
+<section id="pour-aller-plus-loin-votre-readme-de-profil" class="slide concept">
+<h2>Pour aller plus loin : votre README de profil</h2>
+<p>Chez vous, sur votre compte GitHub :</p>
+<ol type="1">
+<li>Créer le dépôt public <code>votre-pseudo/votre-pseudo</code>, cocher
+« Add a README file ».</li>
+<li>Le rédiger dans l’éditeur web de GitHub, onglet <em>Preview</em>
+pour vérifier.</li>
+<li>Présentation, formation, compétences, liens vers vos projets du
+BTS.</li>
+</ol>
+</section>
+<section id="yaml" class="slide">
+<h2>YAML</h2>
+</section>
+<section id="yaml-des-données-lisibles-par-un-humain" class="slide definition">
+<h2>YAML : des données lisibles par un humain</h2>
+<p><em>YAML Ain’t Markup Language</em> : un format pour écrire des
+<strong>données structurées</strong> (configurations, paramètres), pas
+des documents.</p>
+<ul>
+<li><code>clé: valeur</code>, avec une espace après les
+deux-points.</li>
+<li>Des listes avec <code>-</code>, ou entre crochets
+<code>[a, b]</code>.</li>
+<li>L’<strong>imbrication par l’indentation</strong> : des espaces,
+jamais de tabulation.</li>
+<li>Des commentaires avec <code>#</code>.</li>
+</ul>
+</section>
+<section id="les-mêmes-données-en-json-et-en-yaml" class="slide code">
+<h2>Les mêmes données en JSON et en YAML</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;produit&quot;</span><span class="fu">:</span> <span class="st">&quot;Console&quot;</span><span class="fu">,</span> <span class="dt">&quot;prix&quot;</span><span class="fu">:</span> <span class="dv">299</span><span class="fu">,</span> <span class="dt">&quot;plateformes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;salon&quot;</span><span class="ot">,</span> <span class="st">&quot;portable&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;stock&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;magasin&quot;</span><span class="fu">:</span> <span class="dv">4</span><span class="fu">,</span> <span class="dt">&quot;entrepot&quot;</span><span class="fu">:</span> <span class="dv">12</span><span class="fu">}}</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fiche produit</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">produit</span><span class="kw">:</span><span class="at"> Console</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">prix</span><span class="kw">:</span><span class="at"> </span><span class="dv">299</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plateformes</span><span class="kw">:</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> salon</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> portable</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">stock</span><span class="kw">:</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">magasin</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">entrepot</span><span class="kw">:</span><span class="at"> </span><span class="dv">12</span></span></code></pre></div>
+</section>
+<section id="où-vous-croiserez-yaml" class="slide concept">
+<h2>Où vous croiserez YAML</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Ce que décrit le fichier YAML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontmatter Markdown</td>
+<td>titre, date, auteur, étiquettes d’un document</td>
+</tr>
+<tr>
+<td>Docker Compose</td>
+<td>les conteneurs d’une application et leurs réseaux</td>
+</tr>
+<tr>
+<td>GitHub Actions</td>
+<td>les étapes d’intégration continue (tests, déploiement)</td>
+</tr>
+<tr>
+<td>Ansible</td>
+<td>les tâches de configuration d’un parc de serveurs</td>
+</tr>
+<tr>
+<td>Netplan (Ubuntu)</td>
+<td>la configuration réseau d’un serveur</td>
+</tr>
+</tbody>
+</table>
+<p>SISR comme SLAM : vous en écrirez dès l’an prochain.</p>
+</section>
+<section id="les-pièges-de-yaml" class="slide warning">
+<h2>Les pièges de YAML</h2>
+<ul>
+<li>Une <strong>tabulation</strong> au lieu d’espaces : le fichier est
+refusé.</li>
+<li>Une indentation décalée d’une espace : la donnée change de
+parent.</li>
+<li><code>pays: NO</code> (Norvège) peut être lu comme
+<strong>faux</strong> par certains outils : écrire
+<code>&quot;NO&quot;</code>.</li>
+<li>Un texte qui contient <code>:</code> ou commence par <code>#</code>
+doit être entre guillemets.</li>
+<li><code>version: 1.10</code> devient le nombre 1.1 : écrire
+<code>&quot;1.10&quot;</code>.</li>
+</ul>
+</section>
+<section id="à-retenir" class="slide summary">
+<h2>À retenir</h2>
+<ul>
+<li><strong>Markdown</strong> : du texte brut structuré par quelques
+symboles, lisible, versionnable, convertible (Pandoc) en HTML, PDF, Word
+ou diaporama.</li>
+<li>Le <strong>frontmatter</strong>, en tête de fichier, décrit le
+document en YAML.</li>
+<li>Le <strong>README.md</strong> est la vitrine d’un dépôt : quoi,
+comment l’installer, qui.</li>
+<li><strong>YAML</strong> décrit des données par indentation : les
+espaces comptent.</li>
+</ul>
+</section>

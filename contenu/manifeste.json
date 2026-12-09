@@ -1650,6 +1650,27 @@
    ]
   },
   {
+   "slug": "sio/1sio-bloc1/markdown-readme-github-yaml-slides",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc1",
+   "sequence": "sio/1sio-bloc1/hors-sequence",
+   "titre": "Écrire en Markdown",
+   "sousTitre": "Du texte brut au README d'un dépôt GitHub, puis YAML",
+   "nature": "Diaporama",
+   "date": "2026-12-10",
+   "pdf": "/sio/1sio-bloc1/markdown-readme-github-yaml-slides.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "du-texte-brut-au-readme-dun-dépôt-github-puis-yaml",
+     "text": "Du texte brut au README d’un dépôt GitHub, puis YAML"
+    }
+   ]
+  },
+  {
    "slug": "sio/1sio-bloc3/SQ01-support-eleve",
    "matiere": "sio",
    "classe": "1sio",
@@ -2659,6 +2680,27 @@
      "depth": 3,
      "slug": "conséquences-obligations-et-preuves",
      "text": "Conséquences, obligations et preuves"
+    }
+   ]
+  },
+  {
+   "slug": "sio/1sio-bloc3/SQ05-slides-gironde-numerique-fuite-vers-analyse-risque",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc3",
+   "sequence": "sio/1sio-bloc3/SQ05",
+   "titre": "Gironde Numérique",
+   "sousTitre": "Une fuite au plus près de chez nous, et ce qu'elle apprend sur le risque",
+   "nature": "Diaporama",
+   "date": "2026-12-10",
+   "pdf": "/sio/1sio-bloc3/SQ05-slides-gironde-numerique-fuite-vers-analyse-risque.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "une-fuite-au-plus-près-de-chez-nous-et-ce-quelle-apprend-sur-le-risque",
+     "text": "Une fuite au plus près de chez nous, et ce qu’elle apprend sur le risque"
     }
    ]
   },
@@ -4493,6 +4535,20 @@
    ]
   },
   {
+   "id": "sio/1sio-bloc1/hors-sequence",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc1",
+   "rubriqueLibelle": "Bloc 1",
+   "code": "hors-sequence",
+   "titre": "hors-sequence",
+   "debut": "2026-12-10",
+   "fin": "2026-12-10",
+   "supports": [
+    "sio/1sio-bloc1/markdown-readme-github-yaml-slides"
+   ]
+  },
+  {
    "id": "sio/1sio-bloc3/SQ01",
    "matiere": "sio",
    "classe": "1sio",
@@ -4568,13 +4624,14 @@
    "code": "SQ05",
    "titre": "Menaces et attaques contre les services en ligne",
    "debut": "2026-11-26",
-   "fin": "2026-12-03",
+   "fin": "2026-12-10",
    "supports": [
     "sio/1sio-bloc3/SQ05-support-eleve",
     "sio/1sio-bloc3/SQ05-P01-slides-menaces-services-en-ligne",
     "sio/1sio-bloc3/SQ05-P01-activite-trois-incidents",
     "sio/1sio-bloc3/SQ05-P02-slides-obligations-preuves",
-    "sio/1sio-bloc3/SQ05-P02-activite-72-heures"
+    "sio/1sio-bloc3/SQ05-P02-activite-72-heures",
+    "sio/1sio-bloc3/SQ05-slides-gironde-numerique-fuite-vers-analyse-risque"
    ]
   },
   {

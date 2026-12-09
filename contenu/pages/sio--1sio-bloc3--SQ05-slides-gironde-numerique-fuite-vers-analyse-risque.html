@@ -1,0 +1,514 @@
+<section id="gironde-numérique" class="slide title">
+<h2>Gironde Numérique</h2>
+<h3 id="une-fuite-au-plus-près-de-chez-nous-et-ce-quelle-apprend-sur-le-risque">Une
+fuite au plus près de chez nous, et ce qu’elle apprend sur le
+risque</h3>
+</section>
+<section id="objectifs" class="slide concept">
+<h2>Objectifs</h2>
+<ul>
+<li><strong>Séparer</strong> ce qui est confirmé de ce qui est seulement
+revendiqué dans un incident réel.</li>
+<li><strong>Décomposer</strong> l’incident : actif, vulnérabilité,
+menace, attaque, critère, impact.</li>
+<li><strong>Recenser</strong> ce qu’une collectivité redoute de perdre :
+premier pas vers l’analyse de risque.</li>
+</ul>
+<p><strong>Prérequis :</strong> décomposer un incident (26/11) ;
+violation de données, CNIL, 72 h (03/12).</p>
+</section>
+<section id="qui-est-gironde-numérique" class="slide concept">
+<h2>Qui est Gironde Numérique ?</h2>
+<p>Un <strong>syndicat mixte public</strong>, créé en 2007 à
+l’initiative du Département : un opérateur qui fournit les services
+numériques des collectivités girondines.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Chiffre</th>
+<th>Ce qu’il représente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>734</strong> collectivités adhérentes</td>
+<td>mairies, communautés de communes, syndicats, CCAS</td>
+</tr>
+<tr>
+<td><strong>17 500</strong> comptes d’agents</td>
+<td>les employés des collectivités qui utilisent ses services</td>
+</tr>
+</tbody>
+</table>
+<p>Une petite commune n’a pas d’informaticien : elle
+<strong>mutualise</strong> ses outils avec les autres.</p>
+</section>
+<section id="un-opérateur-pour-des-centaines-de-collectivités" class="slide full-image">
+<h2>Un opérateur pour des centaines de collectivités</h2>
+<figure>
+<img role="img" aria-label="Gironde Numérique héberge des services partagés par 734 collectivités ; une seule intrusion les touche toutes." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDY2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPlVuIG9ww6lyYXRldXIgbXV0dWFsaXPDqSA6IHVuIHNldWwgcG9pbnQgZCdlbnRyw6llIHBvdXIgZGVzIGNlbnRhaW5lcyBkZSBjb2xsZWN0aXZpdMOpczwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkdpcm9uZGUgTnVtw6lyaXF1ZSBow6liZXJnZSBwb3VyIDczNCBjb2xsZWN0aXZpdMOpcyBhZGjDqXJlbnRlcyBldCAxNyA1MDAgY29tcHRlcyBkJ2FnZW50cyBkZXMgc2VydmljZXMgcGFydGFnw6lzIDogZG9jdW1lbnRzLCB2YWxpZGF0aW9uLCBzaWduYXR1cmUgw6lsZWN0cm9uaXF1ZSwgdHJhbnNtaXNzaW9uIGRlcyBhY3RlcywgY291cnJpZWxzIGV0IFNNUyBhdXggaGFiaXRhbnRzLiBMZXMgbWFpcmllcywgbGVzIGludGVyY29tbXVuYWxpdMOpcywgbGV1cnMgYWdlbnRzIGV0IGxlcyBoYWJpdGFudHMgcXVpIHJlw6dvaXZlbnQgbGVzIG1lc3NhZ2VzIGTDqXBlbmRlbnQgdG91cyBkZSBsYSBtw6ptZSBwbGF0ZWZvcm1lLiBVbmUgaW50cnVzaW9uIHN1ciBjZXR0ZSBwbGF0ZWZvcm1lIHRvdWNoZSBlbiB1bmUgZm9pcyB0b3V0ZXMgbGVzIGNvbGxlY3Rpdml0w6lzIDogYydlc3QgdW4gcG9pbnQgdW5pcXVlIGRlIGTDqWZhaWxsYW5jZS48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhYiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMMTAgNUwwIDEweiIgZmlsbD0iIzM1NjhENCIvPjwvbWFya2VyPgogICAgPG1hcmtlciBpZD0iYXIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCAwTDEwIDVMMCAxMHoiIGZpbGw9IiNEOTVDNTkiLz48L21hcmtlcj4KICA8L2RlZnM+CiAgPHN0eWxlPgogICAgLnpvbmV7ZmlsbDojZmZmO3N0cm9rZTojMTcyMDMzO3N0cm9rZS13aWR0aDoyLjV9CiAgICAuY29se2ZpbGw6I0VBRjRGQjtzdHJva2U6IzM1NjhENDtzdHJva2Utd2lkdGg6Mn0KICAgIC5zdmN7ZmlsbDojZmZmO3N0cm9rZTojMDg3RThCO3N0cm9rZS13aWR0aDoyfQogICAgLmh7Zm9udDo3MDAgMThweCBBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6IzE3MjAzM30KICAgIC5ze2ZvbnQ6NzAwIDE1cHggQXJpYWwsc2Fucy1zZXJpZjtmaWxsOiMwNjVjNjZ9CiAgICAudHtmb250OjUwMCAxNHB4IEFyaWFsLHNhbnMtc2VyaWY7ZmlsbDojM2M0YjVjfQogICAgLnd7Zm9udDo3MDAgMTRweCBBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6I2ZmZn0KICAgIC5iYWR7Zm9udDo3MDAgMTVweCBBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6I0Q5NUM1OX0KICA8L3N0eWxlPgogIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY2MCIgZmlsbD0iI0Y3RjhGQSIvPgoKICA8IS0tIENvbGxlY3Rpdml0w6lzIC0tPgogIDx0ZXh0IHg9IjQwIiB5PSI0NCIgY2xhc3M9ImgiPjczNCBjb2xsZWN0aXZpdMOpcyBhZGjDqXJlbnRlczwvdGV4dD4KICA8Zz4KICAgIDxyZWN0IGNsYXNzPSJjb2wiIHg9IjQwIiB5PSI2NCIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI3NCIgcng9IjEwIi8+CiAgICA8dGV4dCB4PSI1NiIgeT0iOTQiIGNsYXNzPSJoIj5NYWlyaWUgQTwvdGV4dD48dGV4dCB4PSI1NiIgeT0iMTE4IiBjbGFzcz0idCI+ZMOpbGliw6lyYXRpb25zLCDDqXRhdCBjaXZpbDwvdGV4dD4KICAgIDxyZWN0IGNsYXNzPSJjb2wiIHg9IjQwIiB5PSIxNTYiIHdpZHRoPSIyMzAiIGhlaWdodD0iNzQiIHJ4PSIxMCIvPgogICAgPHRleHQgeD0iNTYiIHk9IjE4NiIgY2xhc3M9ImgiPk1haXJpZSBCPC90ZXh0Pjx0ZXh0IHg9IjU2IiB5PSIyMTAiIGNsYXNzPSJ0Ij5tYXJjaMOpcyBwdWJsaWNzLCBSSDwvdGV4dD4KICAgIDxyZWN0IGNsYXNzPSJjb2wiIHg9IjQwIiB5PSIyNDgiIHdpZHRoPSIyMzAiIGhlaWdodD0iNzQiIHJ4PSIxMCIvPgogICAgPHRleHQgeD0iNTYiIHk9IjI3OCIgY2xhc3M9ImgiPkNvbW11bmF1dMOpIGRlIGNvbW11bmVzPC90ZXh0Pjx0ZXh0IHg9IjU2IiB5PSIzMDIiIGNsYXNzPSJ0Ij5kw6ljaGV0cywgZWF1LCB0cmFuc3BvcnRzPC90ZXh0PgogICAgPHJlY3QgY2xhc3M9ImNvbCIgeD0iNDAiIHk9IjM0MCIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI3NCIgcng9IjEwIi8+CiAgICA8dGV4dCB4PSI1NiIgeT0iMzcwIiBjbGFzcz0iaCI+U3luZGljYXRzLCBDQ0FT4oCmPC90ZXh0Pjx0ZXh0IHg9IjU2IiB5PSIzOTQiIGNsYXNzPSJ0Ij5hY3Rpb24gc29jaWFsZSwgw6ljb2xlczwvdGV4dD4KICAgIDx0ZXh0IHg9IjU2IiB5PSI0NDYiIGNsYXNzPSJ0Ij7igKYgZXQgMTcgNTAwIGNvbXB0ZXMgZCdhZ2VudHM8L3RleHQ+CiAgPC9nPgogIDxsaW5lIHgxPSIyNzAiIHkxPSIxMDEiIHgyPSI0MDYiIHkyPSIyMzAiIHN0cm9rZT0iIzM1NjhENCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYWIpIi8+CiAgPGxpbmUgeDE9IjI3MCIgeTE9IjE5MyIgeDI9IjQwNiIgeTI9IjI2MCIgc3Ryb2tlPSIjMzU2OEQ0IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNhYikiLz4KICA8bGluZSB4MT0iMjcwIiB5MT0iMjg1IiB4Mj0iNDA2IiB5Mj0iMjkwIiBzdHJva2U9IiMzNTY4RDQiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2FiKSIvPgogIDxsaW5lIHgxPSIyNzAiIHkxPSIzNzciIHgyPSI0MDYiIHkyPSIzMjAiIHN0cm9rZT0iIzM1NjhENCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYWIpIi8+CgogIDwhLS0gUGxhdGVmb3JtZSAtLT4KICA8cmVjdCBjbGFzcz0iem9uZSIgeD0iNDEwIiB5PSI3MCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MzAiIHJ4PSIxNiIvPgogIDxyZWN0IHg9IjQxMCIgeT0iNzAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMzgiIHJ4PSIxNiIgZmlsbD0iIzA4N0U4QiIvPjxyZWN0IHg9IjQxMCIgeT0iOTIiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTYiIGZpbGw9IiMwODdFOEIiLz4KICA8dGV4dCB4PSI0MjgiIHk9Ijk1IiBjbGFzcz0idyI+R0lST05ERSBOVU3DiVJJUVVFIDogVU5FIFNFVUxFIFBMQVRFRk9STUU8L3RleHQ+CiAgPHJlY3QgY2xhc3M9InN2YyIgeD0iNDMwIiB5PSIxMjYiIHdpZHRoPSIxNzAiIGhlaWdodD0iNjQiIHJ4PSI4Ii8+PHRleHQgeD0iNDQ0IiB5PSIxNTIiIGNsYXNzPSJzIj5Qb2RvYzwvdGV4dD48dGV4dCB4PSI0NDQiIHk9IjE3NCIgY2xhc3M9InQiPnBhcnRhZ2UgZGUgZG9jdW1lbnRzPC90ZXh0PgogIDxyZWN0IGNsYXNzPSJzdmMiIHg9IjYyMCIgeT0iMTI2IiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjY0IiByeD0iOCIvPjx0ZXh0IHg9IjYzNCIgeT0iMTUyIiBjbGFzcz0icyI+VmlzYSwgaS1QYXJhcGhldXI8L3RleHQ+PHRleHQgeD0iNjM0IiB5PSIxNzQiIGNsYXNzPSJ0Ij52YWxpZGF0aW9uLCBjaXJjdWl0czwvdGV4dD4KICA8cmVjdCBjbGFzcz0ic3ZjIiB4PSI0MzAiIHk9IjIwNiIgd2lkdGg9IjE3MCIgaGVpZ2h0PSI2NCIgcng9IjgiLz48dGV4dCB4PSI0NDQiIHk9IjIzMiIgY2xhc3M9InMiPlNpZ25DbGljPC90ZXh0Pjx0ZXh0IHg9IjQ0NCIgeT0iMjU0IiBjbGFzcz0idCI+c2lnbmF0dXJlIMOpbGVjdHJvbmlxdWU8L3RleHQ+CiAgPHJlY3QgY2xhc3M9InN2YyIgeD0iNjIwIiB5PSIyMDYiIHdpZHRoPSIxNzAiIGhlaWdodD0iNjQiIHJ4PSI4Ii8+PHRleHQgeD0iNjM0IiB5PSIyMzIiIGNsYXNzPSJzIj5QYXN0ZWxsPC90ZXh0Pjx0ZXh0IHg9IjYzNCIgeT0iMjU0IiBjbGFzcz0idCI+dMOpbMOpdHJhbnNtaXNzaW9uPC90ZXh0PgogIDxyZWN0IGNsYXNzPSJzdmMiIHg9IjQzMCIgeT0iMjg2IiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjY0IiByeD0iOCIvPjx0ZXh0IHg9IjQ0NCIgeT0iMzEyIiBjbGFzcz0icyI+Q29tQ2xpYzwvdGV4dD48dGV4dCB4PSI0NDQiIHk9IjMzNCIgY2xhc3M9InQiPmNvdXJyaWVscywgU01TPC90ZXh0PgogIDxyZWN0IGNsYXNzPSJzdmMiIHg9IjYyMCIgeT0iMjg2IiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjY0IiByeD0iOCIvPjx0ZXh0IHg9IjYzNCIgeT0iMzEyIiBjbGFzcz0icyI+TWVzc2FnZXJpZTwvdGV4dD48dGV4dCB4PSI2MzQiIHk9IjMzNCIgY2xhc3M9InQiPnZpc2lvY29uZsOpcmVuY2U8L3RleHQ+CiAgPHJlY3QgeD0iNDMwIiB5PSIzNzAiIHdpZHRoPSIzNjAiIGhlaWdodD0iMTEwIiByeD0iOCIgZmlsbD0iI0Y0RjZGOCIgc3Ryb2tlPSIjQ0JENkUyIi8+CiAgPHRleHQgeD0iNDQ2IiB5PSIzOTYiIGNsYXNzPSJoIj5DZSBxdWkgZXN0IGRlcnJpw6hyZTwvdGV4dD4KICA8dGV4dCB4PSI0NDYiIHk9IjQyMCIgY2xhc3M9InQiPnNlcnZldXJzLCBiYXNlcyBkZSBkb25uw6llcywgc2F1dmVnYXJkZXM8L3RleHQ+CiAgPHRleHQgeD0iNDQ2IiB5PSI0NDIiIGNsYXNzPSJ0Ij5jb21wdGVzIGFkbWluaXN0cmF0ZXVyczwvdGV4dD4KICA8dGV4dCB4PSI0NDYiIHk9IjQ2NCIgY2xhc3M9InQiPnRyYW5zZmVydCBkZSBmaWNoaWVycyBlbnRyZSBjb2xsZWN0aXZpdMOpczwvdGV4dD4KCiAgPCEtLSBEZXN0aW5hdGFpcmVzIC0tPgogIDxyZWN0IGNsYXNzPSJjb2wiIHg9IjkwMCIgeT0iOTYiIHdpZHRoPSIyNjAiIGhlaWdodD0iOTYiIHJ4PSIxMCIvPgogIDx0ZXh0IHg9IjkxNiIgeT0iMTI2IiBjbGFzcz0iaCI+UHLDqWZlY3R1cmU8L3RleHQ+PHRleHQgeD0iOTE2IiB5PSIxNTAiIGNsYXNzPSJ0Ij5yZcOnb2l0IGxlcyBhY3RlcyBzaWduw6lzPC90ZXh0Pjx0ZXh0IHg9IjkxNiIgeT0iMTcwIiBjbGFzcz0idCI+KGNvbnRyw7RsZSBkZSBsw6lnYWxpdMOpKTwvdGV4dD4KICA8cmVjdCBjbGFzcz0iY29sIiB4PSI5MDAiIHk9IjIyMiIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI5NiIgcng9IjEwIi8+CiAgPHRleHQgeD0iOTE2IiB5PSIyNTIiIGNsYXNzPSJoIj5IYWJpdGFudHM8L3RleHQ+PHRleHQgeD0iOTE2IiB5PSIyNzYiIGNsYXNzPSJ0Ij5sZXR0cmVzIGQnaW5mb3JtYXRpb24sPC90ZXh0Pjx0ZXh0IHg9IjkxNiIgeT0iMjk2IiBjbGFzcz0idCI+YWxlcnRlcyBwYXIgU01TPC90ZXh0PgogIDxyZWN0IGNsYXNzPSJjb2wiIHg9IjkwMCIgeT0iMzQ4IiB3aWR0aD0iMjYwIiBoZWlnaHQ9Ijk2IiByeD0iMTAiLz4KICA8dGV4dCB4PSI5MTYiIHk9IjM3OCIgY2xhc3M9ImgiPkVudHJlcHJpc2VzLCDDqWx1czwvdGV4dD48dGV4dCB4PSI5MTYiIHk9IjQwMiIgY2xhc3M9InQiPnNpZ25lbnQgZGVzIGRvY3VtZW50czwvdGV4dD48dGV4dCB4PSI5MTYiIHk9IjQyMiIgY2xhc3M9InQiPsOgIGRpc3RhbmNlPC90ZXh0PgogIDxsaW5lIHgxPSI4MTAiIHkxPSIyMzgiIHgyPSI4OTYiIHkyPSIxNTAiIHN0cm9rZT0iIzM1NjhENCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYWIpIi8+CiAgPGxpbmUgeDE9IjgxMCIgeTE9IjMxOCIgeDI9Ijg5NiIgeTI9IjI3MCIgc3Ryb2tlPSIjMzU2OEQ0IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNhYikiLz4KICA8bGluZSB4MT0iODEwIiB5MT0iMzUwIiB4Mj0iODk2IiB5Mj0iMzkyIiBzdHJva2U9IiMzNTY4RDQiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2FiKSIvPgoKICA8IS0tIEF0dGFxdWFudCAtLT4KICA8cmVjdCB4PSI0NzAiIHk9IjUyNiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI0NCIgcng9IjIyIiBmaWxsPSIjRkRFREVDIiBzdHJva2U9IiNEOTVDNTkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjYxMCIgeT0iNTU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iYmFkIj5VbmUgaW50cnVzaW9uLCA0IGTDqWNlbWJyZSAyMDI2PC90ZXh0PgogIDxsaW5lIHgxPSI2MTAiIHkxPSI1MjYiIHgyPSI2MTAiIHkyPSI1MDQiIHN0cm9rZT0iI0Q5NUM1OSIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPgoKICA8IS0tIFN5bnRow6hzZSAtLT4KICA8cmVjdCB4PSIzMCIgeT0iNTg4IiB3aWR0aD0iMTE0MCIgaGVpZ2h0PSI1NiIgcng9IjEyIiBmaWxsPSIjRkVGOUU3IiBzdHJva2U9IiNFNDlBMzgiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjU0IiB5PSI2MjIiIGNsYXNzPSJoIiBzdHlsZT0iZm9udC1zaXplOjE3cHgiPk11dHVhbGlzZXIgY2/Du3RlIG1vaW5zIGNoZXIgZXQgYXBwb3J0ZSB1bmUgZXhwZXJ0aXNl4oCmIG1haXMgdW5lIHNldWxlIGZhaWxsZSB0b3VjaGUgdG91dGVzIGxlcyBjb2xsZWN0aXZpdMOpcyDDoCBsYSBmb2lzLjwvdGV4dD4KPC9zdmc+Cg==" alt="Gironde Numérique héberge des services partagés par 734 collectivités ; une seule intrusion les touche toutes." />
+<figcaption aria-hidden="true">Gironde Numérique héberge des services
+partagés par 734 collectivités ; une seule intrusion les touche
+toutes.</figcaption>
+</figure>
+</section>
+<section id="la-chronologie" class="slide concept">
+<h2>La chronologie</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Quand</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendredi 4 décembre</td>
+<td>intrusion détectée ; Podoc, Visa, SignClic, ComClic, Pastell, la
+messagerie… <strong>coupés</strong></td>
+</tr>
+<tr>
+<td>Samedi 5 décembre</td>
+<td>les premières investigations confirment une
+<strong>exfiltration</strong> de données</td>
+</tr>
+<tr>
+<td>Mardi 8 décembre</td>
+<td>communiqué : la faille est « identifiée et maîtrisée » ;
+gendarmerie, CNIL, ANSSI prévenues</td>
+</tr>
+<tr>
+<td>Mercredi 9 décembre</td>
+<td>redémarrage service par service, ceux qui sont « certains à 100 % »
+d’abord</td>
+</tr>
+</tbody>
+</table>
+<p>Sources : communiqué de Gironde Numérique ; Rue89 Bordeaux ; Banque
+des Territoires (Localtis).</p>
+</section>
+<section id="confirmé-revendiqué-ou-analysé-12" class="slide activity">
+<h2>Confirmé, revendiqué ou analysé ? (1/2)</h2>
+<p>Ensemble, au tableau · à l’oral</p>
+<p><strong>À trouver :</strong> pour chaque phrase lue dans la presse,
+qui l’affirme ?</p>
+<ol type="1">
+<li>« Une exfiltration concerne une partie des utilisateurs. »</li>
+<li>« 1,7 To volés », puis « 374 Go et 211 949 fichiers ».</li>
+<li>« Environ 55 000 personnes, surtout des abonnés aux lettres
+d’information. »</li>
+</ol>
+</section>
+<section id="confirmé-revendiqué-ou-analysé-22" class="slide activity">
+<h2>Confirmé, revendiqué ou analysé ? (2/2)</h2>
+<p>Ensemble, au tableau · à l’oral</p>
+<p><strong>À trouver :</strong> même question.</p>
+<ol start="4" type="1">
+<li>« Aucun mot de passe n’a été compromis. »</li>
+<li>« Les mots de passe étaient stockés en clair. »</li>
+<li>« Les fichiers contiennent des pièces d’identité et des relevés
+bancaires. »</li>
+</ol>
+</section>
+<section id="correction-trois-voix-différentes" class="slide summary">
+<h2>Correction : trois voix différentes</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phrase</th>
+<th>Qui l’affirme</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Exfiltration</td>
+<td>la <strong>victime</strong></td>
+<td>fait</td>
+</tr>
+<tr>
+<td>2. 1,7 To, 374 Go</td>
+<td>les <strong>pirates</strong></td>
+<td>revendication ; chiffres discordants</td>
+</tr>
+<tr>
+<td>3. 55 000 personnes</td>
+<td>un <strong>média spécialisé</strong></td>
+<td>analyse des fichiers publiés</td>
+</tr>
+<tr>
+<td>4. Aucun mot de passe</td>
+<td>la <strong>victime</strong> (presse)</td>
+<td>déclaration</td>
+</tr>
+<tr>
+<td>5. Mots de passe en clair</td>
+<td>les <strong>pirates</strong></td>
+<td>contredit par la victime</td>
+</tr>
+<tr>
+<td>6. Identité, relevés</td>
+<td>les <strong>pirates</strong></td>
+<td>non retrouvés par le média</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pourquoi-les-pirates-exagèrent-ils" class="slide concept">
+<h2>Pourquoi les pirates exagèrent-ils ?</h2>
+<p>Une revendication est un <strong>message publicitaire</strong>, pas
+un rapport d’enquête.</p>
+<ul>
+<li><strong>Faire pression</strong> sur la victime : plus la fuite
+paraît grave, plus elle inquiète.</li>
+<li><strong>Vendre</strong> les données : un « 1,7 To de documents
+d’identité » se vend mieux.</li>
+<li><strong>Se faire un nom</strong> sur les forums : le groupe signe
+plusieurs attaques à la suite (Mégalis Bretagne, autre opérateur public,
+revendiqué trois jours plus tard).</li>
+</ul>
+<p>Règle de P01 : une revendication est <strong>une source</strong>,
+jamais un fait. On la croise.</p>
+</section>
+<section id="décomposer-lincident" class="slide activity">
+<h2>Décomposer l’incident</h2>
+<p>Ensemble, au tableau · à l’oral</p>
+<p><strong>À construire :</strong> la fiche d’incident de Gironde
+Numérique, en marquant chaque case <strong>fait</strong>,
+<strong>hypothèse</strong> ou <strong>absent</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Actif</th>
+<th>Vulnérabilité</th>
+<th>Menace</th>
+<th>Attaque</th>
+<th>Critère</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="correction-la-fiche-dincident-12" class="slide summary">
+<h2>Correction : la fiche d’incident (1/2)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Ce qu’on peut écrire</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actif</td>
+<td>documents, signatures, listes de diffusion</td>
+<td>fait</td>
+</tr>
+<tr>
+<td>Vulnérabilité</td>
+<td>inconnue ; « mots de passe en clair » (pirates)</td>
+<td>absent, hypothèse</td>
+</tr>
+<tr>
+<td>Menace</td>
+<td>un groupe cybercriminel : vendre, se faire connaître</td>
+<td>fait (signé)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="correction-la-fiche-dincident-22" class="slide summary">
+<h2>Correction : la fiche d’incident (2/2)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Ce qu’on peut écrire</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attaque</td>
+<td>intrusion, puis extraction de fichiers pendant plusieurs jours</td>
+<td>fait ; durée : hypothèse</td>
+</tr>
+<tr>
+<td>Critère</td>
+<td><strong>confidentialité</strong> ; <strong>disponibilité</strong>
+pendant la coupure</td>
+<td>fait</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>734 collectivités sans leurs services ; personnes exposées à
+l’hameçonnage</td>
+<td>fait</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ce-que-le-syndicat-a-fait-ce-que-vous-avez-vu-le-3-décembre" class="slide compare">
+<h2>Ce que le syndicat a fait : ce que vous avez vu le 3 décembre</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ce qu’on attend (03/12)</th>
+<th>Gironde Numérique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Couper et contenir</td>
+<td>services suspendus dès le 4/12 ; redémarrage prudent, un par un</td>
+</tr>
+<tr>
+<td>Notifier la CNIL sous 72 h</td>
+<td>CNIL prévenue ; détection le vendredi 4, échéance le lundi 7</td>
+</tr>
+<tr>
+<td>Signaler, porter plainte, garder les preuves</td>
+<td>gendarmerie, ANSSI ; audit avec des spécialistes</td>
+</tr>
+<tr>
+<td>Informer les personnes</td>
+<td>« informés et accompagnés individuellement »</td>
+</tr>
+<tr>
+<td>Prévenir le risque suivant</td>
+<td>alerte : toute demande d’identifiants « avec la plus grande prudence
+»</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="peut-être-concernés-les-bons-réflexes" class="slide warning">
+<h2>Peut-être concernés : les bons réflexes</h2>
+<p>Vos parents travaillent pour une mairie ? Vous recevez la lettre
+d’information de votre commune ? Votre adresse est peut-être dans les
+fichiers.</p>
+<ul>
+<li>Un courriel « de la mairie » qui demande un mot de passe ou un RIB :
+<strong>ne pas répondre</strong>.</li>
+<li>Ne cliquer sur aucun lien inhabituel ; vérifier l’expéditeur par un
+autre canal.</li>
+<li><strong>Ne pas chercher</strong> les fichiers publiés : télécharger
+des données volées peut constituer un <strong>recel</strong> (code
+pénal, art. 321-1).</li>
+</ul>
+</section>
+<section id="vers-lanalyse-de-risque" class="slide">
+<h2>Vers l’analyse de risque</h2>
+</section>
+<section id="mutualiser-avantage-et-risque" class="slide concept">
+<h2>Mutualiser : avantage et risque</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pour les collectivités</th>
+<th>Avantage</th>
+<th>Risque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coût</td>
+<td>un seul abonnement, pas d’informaticien à recruter</td>
+<td>toutes dépendent du même fournisseur</td>
+</tr>
+<tr>
+<td>Expertise</td>
+<td>des spécialistes, des mises à jour suivies</td>
+<td>une faille chez lui = une faille chez toutes</td>
+</tr>
+<tr>
+<td>Disponibilité</td>
+<td>des serveurs surveillés</td>
+<td>une coupure arrête 734 collectivités à la fois</td>
+</tr>
+</tbody>
+</table>
+<p>C’est le même ressort que le <strong>prestataire commun</strong> des
+trois incidents du 26/11 : un tiers de confiance devient un
+<strong>point unique de défaillance</strong>.</p>
+</section>
+<section id="lévénement-redouté" class="slide definition">
+<h2>L’événement redouté</h2>
+<p>Ce qu’une organisation <strong>ne veut surtout pas</strong> qu’il
+arrive à ce qui a de la valeur pour elle, exprimé avec un critère de
+sécurité.</p>
+<ul>
+<li>Il part du <strong>métier</strong>, pas de la technique : « une
+délibération signée par un faux signataire », pas « une injection SQL
+».</li>
+<li>Il se rattache à un critère : <strong>D</strong>isponibilité,
+<strong>I</strong>ntégrité, <strong>C</strong>onfidentialité,
+<strong>P</strong>reuve.</li>
+<li>L’analyse de risque commence par la liste des événements redoutés,
+puis mesure leur <strong>gravité</strong>.</li>
+</ul>
+</section>
+<section id="que-redoute-une-mairie" class="slide activity">
+<h2>Que redoute une mairie ?</h2>
+<p>Ensemble, au tableau · à l’oral</p>
+<p><strong>À construire :</strong> pour chaque service, un événement
+redouté et son critère.</p>
+<table>
+<thead>
+<tr>
+<th>Service (à quoi il sert)</th>
+<th>Événement redouté</th>
+<th>Critère</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SignClic (signature)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Pastell (actes vers la préfecture)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>ComClic (SMS aux habitants)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Podoc (documents partagés)</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="correction-des-pistes-pas-une-liste-fermée" class="slide summary">
+<h2>Correction : des pistes, pas une liste fermée</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Événement redouté possible</th>
+<th>Critère</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SignClic</td>
+<td>un faux document signé au nom d’un élu</td>
+<td>I, P</td>
+</tr>
+<tr>
+<td>Pastell</td>
+<td>un acte bloqué, donc sans effet</td>
+<td>D</td>
+</tr>
+<tr>
+<td>ComClic</td>
+<td>un faux SMS ; les abonnés divulgués</td>
+<td>I ; C</td>
+</tr>
+<tr>
+<td>Podoc</td>
+<td>des documents personnels divulgués</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tous-les-événements-ne-se-valent-pas" class="slide concept">
+<h2>Tous les événements ne se valent pas</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Événement redouté</th>
+<th>Pour la mairie, c’est…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Une lettre d’information en retard</td>
+<td>gênant</td>
+</tr>
+<tr>
+<td>La liste des abonnés divulguée</td>
+<td>sérieux : 55 000 personnes exposées à l’hameçonnage</td>
+</tr>
+<tr>
+<td>Un faux SMS d’alerte envoyé à toute la commune</td>
+<td>grave : panique, confiance perdue</td>
+</tr>
+<tr>
+<td>Des pièces d’identité d’habitants divulguées</td>
+<td>critique : usurpation d’identité possible</td>
+</tr>
+</tbody>
+</table>
+<p>En janvier : mesurer cette <strong>gravité</strong>,
+l’<strong>évaluer</strong> avec la vraisemblance, et choisir une mesure
+qui la réduit.</p>
+</section>
+<section id="à-retenir" class="slide summary">
+<h2>À retenir</h2>
+<ul>
+<li>Dans un incident, distinguer <strong>la victime</strong>,
+<strong>les pirates</strong> et <strong>les analystes</strong> : une
+revendication se croise, elle ne se recopie pas.</li>
+<li>Gironde Numérique a coupé, notifié la CNIL, signalé, informé : la
+réponse vue le 03/12.</li>
+<li>Mutualiser fait d’un prestataire un <strong>point unique de
+défaillance</strong>.</li>
+<li>L’analyse de risque part des <strong>événements redoutés</strong> du
+métier, rattachés à un critère DICP.</li>
+</ul>
+</section>
