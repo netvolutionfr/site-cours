@@ -1,0 +1,432 @@
+<div class="sequence-overview">
+<section id="objectifs" class="objectives">
+<h3>Objectifs</h3>
+<ul>
+<li>Lire un journal de connexions et séparer ce qui est certain de ce
+qui est supposé.</li>
+<li>Distinguer « le compte a le droit » et « la personne est légitime
+».</li>
+<li>Choisir une protection, dire ce qu’elle empêche et ce qu’elle laisse
+passer.</li>
+</ul>
+</section>
+<section id="prérequis" class="prerequisites">
+<h3>Prérequis</h3>
+<ul>
+<li>Critères DICP ; fait, hypothèse, revendication (séance en classe
+entière).</li>
+<li>Aucune connaissance technique supplémentaire.</li>
+</ul>
+</section>
+<section id="sommaire" class="outline">
+<h3>Sommaire</h3>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Le dossier : les droits d’Alice et le journal de la nuit</td>
+</tr>
+<tr>
+<td>2</td>
+<td>L’enquête : certain ou supposé ?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Le rebondissement : l’événement E7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Deux protections, et leurs limites</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<h3 id="consignes">Consignes</h3>
+<p>En binôme, sur papier : cette fiche suffit, aucun ordinateur n’est
+nécessaire. <strong>IA</strong> : interdite, c’est votre raisonnement
+qui est travaillé. Vous serez interrogés à l’oral à la fin : chaque
+membre du binôme doit pouvoir expliquer les réponses.</p>
+<blockquote>
+<p>« Les attaquants ne cassent plus les systèmes pour rentrer. Ils se
+loguent. »</p>
+<p>Pascal Andrei, responsable de la sécurité d’Airbus, <em>L’Usine
+Digitale</em>, 14 septembre 2026.</p>
+</blockquote>
+<p>Autrement dit : pas besoin de forcer la porte quand on a la clé. Vous
+êtes l’équipe sécurité de <strong>SIO Industries</strong>, entreprise
+fictive de 120 salariés. Ce matin, une alerte vous arrive sur le compte
+d’Alice, développeuse. Tout ce dossier est fictif.</p>
+<h3 id="étape-1-le-dossier">Étape 1 — Le dossier</h3>
+<p>Alice travaille d’habitude sur le poste <code>PC-A17</code>. Pour
+l’accès à distance, le service vérifie <strong>uniquement le mot de
+passe</strong>, puis ouvre une session. Chaque service vérifie ensuite
+les droits du compte. Pas de second facteur, pas d’alerte automatique ;
+des journaux enregistrent les connexions et les actions.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ressource</th>
+<th>Droits du compte d’Alice</th>
+<th>Besoin professionnel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accès distant</td>
+<td>Connexion autorisée</td>
+<td>Télétravail</td>
+</tr>
+<tr>
+<td>Projet web</td>
+<td>Lire et modifier</td>
+<td>Développement</td>
+</tr>
+<tr>
+<td>Documentation technique</td>
+<td>Tout lire, sans limite de volume</td>
+<td>Consulter les procédures</td>
+</tr>
+<tr>
+<td>Dossiers RH</td>
+<td>Aucun accès</td>
+<td>Aucun</td>
+</tr>
+<tr>
+<td>Administration du serveur</td>
+<td>Aucun accès</td>
+<td>Compte d’administration distinct</td>
+</tr>
+</tbody>
+</table>
+<p>Le journal de la nuit. Les actions E2 à E6 appartiennent à la session
+ouverte en E1.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 7%" />
+<col style="width: 81%" />
+</colgroup>
+<thead>
+<tr>
+<th>Repère</th>
+<th>Heure</th>
+<th>Observation enregistrée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>02:17</td>
+<td>Compte Alice : mot de passe accepté, session S42 ouverte depuis un
+terminal inconnu.</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>02:18</td>
+<td>Lecture d’un fichier du projet web : acceptée.</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>02:19</td>
+<td>Lecture de 2 800 documents techniques en deux minutes :
+acceptée.</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>02:24</td>
+<td>Lecture d’un dossier RH : refusée.</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>02:26</td>
+<td>Accès à l’administration du serveur : refusé.</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>02:28</td>
+<td>Modification d’un fichier du projet web : acceptée.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="étape-2-lenquête-certain-ou-supposé">Étape 2 — L’enquête :
+certain ou supposé ?</h3>
+<ol type="1">
+<li>Pour E1, E3, E4 et E6 : l’action est-elle conforme aux droits du
+compte ? Qu’est-ce qui est certain, qu’est-ce qu’on ignore ? Quel
+critère DICP est menacé, et pourquoi ? Un risque n’est pas forcément un
+dommage déjà constaté.</li>
+</ol>
+<p><strong>E1</strong> ……………………………………………………………………………………………..</p>
+<p>……………………………………………………………………………………………..</p>
+<p><strong>E3</strong> ……………………………………………………………………………………………..</p>
+<p>……………………………………………………………………………………………..</p>
+<p><strong>E4</strong> ……………………………………………………………………………………………..</p>
+<p>……………………………………………………………………………………………..</p>
+<p><strong>E6</strong> ……………………………………………………………………………………………..</p>
+<p>……………………………………………………………………………………………..</p>
+<ol start="2" type="1">
+<li><p>Une action <strong>acceptée</strong> est-elle forcément légitime
+? Une action <strong>refusée</strong> prouve-t-elle qu’il ne s’est rien
+passé ? Répondez en citant un événement pour chaque question.</p>
+<p>……………………………………………………………………………………………..</p>
+<p>……………………………………………………………………………………………..</p></li>
+<li><p>Le journal dit « Alice ». Pourquoi cela ne prouve-t-il pas
+qu’Alice était au clavier ?</p>
+<p>……………………………………………………………………………………………..</p></li>
+</ol>
+<p><strong>Notez</strong> votre verdict en une phrase : incident, fausse
+alerte, ou impossible à dire pour l’instant ?</p>
+<p>……………………………………………………………………………………………..</p>
+<h3 id="étape-3-le-rebondissement">Étape 3 — Le rebondissement</h3>
+<p><strong>Au signal</strong>, l’enseignant annonce un nouvel événement,
+E7. Notez-le ici :</p>
+<p>E7 — 08:30 : …………………………………………………………………</p>
+<p>……………………………………………………………………………….</p>
+<p>Votre verdict de l’étape 2 tient-il toujours ? Quels événements
+changent de sens ?</p>
+<p>……………………………………………………………………………………………..</p>
+<h3 id="étape-4-deux-protections-et-leurs-limites">Étape 4 — Deux
+protections, et leurs limites</h3>
+<p>Choisissez <strong>deux</strong> cartes complémentaires. Vous pouvez
+proposer une autre mesure si vous expliquez comment elle fonctionne.</p>
+<table>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 95%" />
+</colgroup>
+<thead>
+<tr>
+<th>Carte</th>
+<th>Mesure proposée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Exiger un second facteur, distinct du mot de passe, à chaque
+nouvelle connexion.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Réduire les accès aux ressources réellement nécessaires.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>N’accepter l’accès distant que depuis un poste géré par
+l’entreprise.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Déclencher une alerte sur un téléchargement inhabituel, avec un
+responsable qui la traite.</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Contenir : suspendre l’accès, couper les sessions ouvertes, changer
+les moyens d’accès, vérifier le poste.</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Exiger une validation par une seconde personne avant de publier en
+production.</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Chiffrer les échanges réseau.</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Restaurer une sauvegarde si des données ont été altérées.</td>
+</tr>
+</tbody>
+</table>
+<p>Pour chaque carte : l’événement ou le risque traité ; empêche,
+limite, détecte ou réagit ? ce qui reste possible malgré elle.</p>
+<p><strong>Carte …</strong> ……………………………………………………………………………………………..</p>
+<p>……………………………………………………………………………………………..</p>
+<p><strong>Carte …</strong> ……………………………………………………………………………………………..</p>
+<p>……………………………………………………………………………………………..</p>
+<p>Pour finir, une action d’Alice qui doit <strong>rester
+autorisée</strong> après vos mesures : ……………</p>
+<p><strong>Pour aller plus loin.</strong> L’attaquant ne vole plus le
+mot de passe, mais une session <strong>déjà ouverte</strong>, après le
+second facteur. Laquelle de vos cartes ne suffit plus ? Que faites-vous
+de cette session ?</p>
+<p>……………………………………………………………………………………………..</p>
+<h3 id="vérification-avant-de-terminer">Vérification avant de
+terminer</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>J’ai analysé au moins trois des
+quatre événements de l’étape 2.</label></li>
+<li><label><input type="checkbox"></input>Je sais dire pourquoi un mot de
+passe correct ne prouve pas l’identité de la personne.</label></li>
+<li><label><input type="checkbox"></input>J’ai noté E7 et j’ai révisé mon
+verdict.</label></li>
+<li><label><input type="checkbox"></input>Pour chacune de mes deux cartes, je
+sais dire ce qu’elle laisse encore passer.</label></li>
+</ul>
+<details class="corriges"><summary>Corrigés — à ouvrir après avoir cherché</summary>
+<h3 id="étape-3-texte-de-e7-à-lire-à-voix-haute">Étape 3 — Texte de E7,
+à lire à voix haute</h3>
+<blockquote>
+<p>08:30 — Alice signale qu’hier soir, elle a saisi son mot de passe sur
+une fausse page de connexion reçue par courriel. L’enquête confirme
+qu’un tiers a utilisé ce mot de passe pour ouvrir la session S42. On
+ignore encore ce qu’il a fait des documents consultés et ce que contient
+la modification du projet. Alice doit pouvoir continuer à
+travailler.</p>
+</blockquote>
+<p>Lire E7 quand la plupart des binômes ont rempli au moins trois lignes
+de l’étape 2. Un E7 annoncé trop tôt tue l’enquête : le rebondissement
+ne marche que si chacun a déjà parié.</p>
+<h3 id="étape-2">Étape 2</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Événement</th>
+<th>Analyse attendue</th>
+<th>DICP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Conforme : mot de passe accepté. L’heure et le terminal inconnu
+justifient une vérification, pas une conclusion. Avant E7, on ignore qui
+tient le clavier.</td>
+<td>La trace associe l’action au compte, pas avec certitude à Alice
+(P).</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Conforme à la matrice (« sans limite de volume ») mais inhabituel :
+2 800 documents en deux minutes, c’est un programme, pas une lecture. Le
+volume ne prouve ni la sortie des documents ni l’intention.</td>
+<td>C menacée si le lecteur est un tiers.</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Refusé, conforme : le compte n’a aucun droit RH. Le contrôle
+fonctionne, mais cela n’annule pas E2 et E3.</td>
+<td>Protection de C sur les dossiers RH.</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Accepté, conforme aux droits, légitimité non garantie. Après E7, il
+faut examiner le contenu modifié.</td>
+<td>I menacée ; D seulement si la modification casse le site, sans le
+supposer.</td>
+</tr>
+</tbody>
+</table>
+<p>Q2. Non : E3 et E6 sont acceptés et pourtant suspects ; E4 est
+refusé, mais E2 et E3 sont passés. Le système n’a pas « tout raté » : il
+a appliqué les droits du compte.</p>
+<p>Q3. Le système vérifie un <strong>secret</strong> associé au compte,
+pas une <strong>personne</strong>. Quiconque connaît le mot de passe «
+est » Alice pour le système (authentification ≠ identité physique).
+Avoir le droit technique (autorisation) ne dit rien de la
+légitimité.</p>
+<p>Verdict avant E7 : « impossible à dire, mais à investiguer d’urgence
+» est la meilleure réponse ; « incident » est accepté si l’argument
+repose sur E1 + E3, pas sur une intuition.</p>
+<h3 id="étape-4-cartes">Étape 4 — Cartes</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Carte</th>
+<th>Apport</th>
+<th>Limite à faire formuler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — Second facteur</td>
+<td>Un mot de passe volé ne suffit plus pour ouvrir une session.</td>
+<td>Ne protège pas une session déjà ouverte ; certains facteurs se font
+eux aussi hameçonner.</td>
+</tr>
+<tr>
+<td>B — Droits</td>
+<td>Limite ce qu’un compte volé peut toucher (ici : le volume de
+documentation).</td>
+<td>Les droits nécessaires au travail restent exploitables ; RH et admin
+étaient déjà refusés.</td>
+</tr>
+<tr>
+<td>C — Poste géré</td>
+<td>Ajoute une condition sur l’appareil : le terminal inconnu de E1
+serait refusé.</td>
+<td>Un poste géré peut lui-même être compromis.</td>
+</tr>
+<tr>
+<td>D — Alerte</td>
+<td>E3 aurait été vu à 02:19, pas à 08:30.</td>
+<td>Détecte, ne bloque pas ; une alerte sans personne pour la traiter ne
+sert à rien.</td>
+</tr>
+<tr>
+<td>E — Contenir</td>
+<td>Réponse immédiate à E7 : coupe S42 et le mot de passe volé.</td>
+<td>Changer le mot de passe ne coupe pas forcément les sessions ouvertes
+; un document déjà copié reste copié.</td>
+</tr>
+<tr>
+<td>F — Validation</td>
+<td>La modification E6 n’irait pas en production sans un second
+regard.</td>
+<td>Ne protège pas les lectures (E2, E3).</td>
+</tr>
+<tr>
+<td>G — Chiffrement</td>
+<td>Protège contre l’écoute du réseau.</td>
+<td><strong>Hors sujet ici</strong> : l’attaquant est authentifié, le
+chiffrement le sert aussi.</td>
+</tr>
+<tr>
+<td>H — Sauvegarde</td>
+<td>Permet de revenir avant E6 si le projet a été altéré.</td>
+<td>Ne prévient rien et ne récupère pas la confidentialité perdue.</td>
+</tr>
+</tbody>
+</table>
+<p>Combinaisons recevables : <strong>E + A</strong> (réagir maintenant,
+empêcher la répétition), <strong>A + D</strong>, <strong>B + D</strong>.
+Le piège à faire verbaliser : la carte G. Pas de combinaison unique
+imposée ; évaluer le lien avec un événement précis et la limite
+formulée.</p>
+<p>Action qui reste autorisée : Alice se connecte en télétravail avec
+son second facteur et modifie le projet web.</p>
+<p><strong>Pour aller plus loin</strong> : la carte A ne suffit plus, le
+second facteur a déjà été franchi. Il faut couper la session volée
+(carte E), regarder d’où elle vient et conserver les traces.</p>
+<h3 id="restitution-au-tableau">Restitution, au tableau</h3>
+<p>Deux binômes aux verdicts différents à l’étape 2 présentent leur
+argument, puis deux binômes présentent leurs cartes, et la classe
+propose une attaque à laquelle leur plan ne résiste pas. Phrase à faire
+formuler avant de partir : <strong>le système sait que le mot de passe
+est bon, pas qui le tape ; une protection a toujours une limite, d’où
+plusieurs protections complémentaires.</strong></p>
+</details>

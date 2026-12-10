@@ -2789,6 +2789,72 @@
    ]
   },
   {
+   "slug": "sio/1sio-bloc3/SQ05-P01-tp-compte-compromis-enquete-journal",
+   "matiere": "sio",
+   "classe": "1sio",
+   "rubrique": "bloc3",
+   "sequence": "sio/1sio-bloc3/SQ05",
+   "titre": "Le mot de passe est correct. Faut-il laisser passer ?",
+   "sousTitre": "Activité — enquête sur un compte compromis, à partir d'un journal de connexions",
+   "nature": "Activité",
+   "date": "2026-12-10",
+   "pdf": "/sio/1sio-bloc3/SQ05-P01-tp-compte-compromis-enquete-journal.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "consignes",
+     "text": "Consignes"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-1-le-dossier",
+     "text": "Étape 1 — Le dossier"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-2-lenquête-certain-ou-supposé",
+     "text": "Étape 2 — L’enquête : certain ou supposé ?"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-3-le-rebondissement",
+     "text": "Étape 3 — Le rebondissement"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-4-deux-protections-et-leurs-limites",
+     "text": "Étape 4 — Deux protections, et leurs limites"
+    },
+    {
+     "depth": 3,
+     "slug": "vérification-avant-de-terminer",
+     "text": "Vérification avant de terminer"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-3-texte-de-e7-à-lire-à-voix-haute",
+     "text": "Étape 3 — Texte de E7, à lire à voix haute"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-2",
+     "text": "Étape 2"
+    },
+    {
+     "depth": 3,
+     "slug": "étape-4-cartes",
+     "text": "Étape 4 — Cartes"
+    },
+    {
+     "depth": 3,
+     "slug": "restitution-au-tableau",
+     "text": "Restitution, au tableau"
+    }
+   ]
+  },
+  {
    "slug": "sio/1sio-bloc3/SQ05-P02-activite-72-heures",
    "matiere": "sio",
    "classe": "1sio",
@@ -4873,7 +4939,8 @@
     "sio/1sio-bloc3/SQ05-P01-activite-trois-incidents",
     "sio/1sio-bloc3/SQ05-P02-slides-obligations-preuves",
     "sio/1sio-bloc3/SQ05-P02-activite-72-heures",
-    "sio/1sio-bloc3/SQ05-slides-gironde-numerique-fuite-vers-analyse-risque"
+    "sio/1sio-bloc3/SQ05-slides-gironde-numerique-fuite-vers-analyse-risque",
+    "sio/1sio-bloc3/SQ05-P01-tp-compte-compromis-enquete-journal"
    ]
   },
   {
