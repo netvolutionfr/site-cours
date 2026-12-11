@@ -975,6 +975,22 @@
    "composant": "Pyxel"
   },
   {
+   "slug": "nsi/1g/atelier-pyxel-heros-avancer",
+   "matiere": "nsi",
+   "classe": "1g",
+   "rubrique": "",
+   "sequence": "nsi/1g/SQ02",
+   "titre": "Atelier Pyxel — le héros peut-il avancer ?",
+   "sousTitre": "Étape 2 du projet labyrinthe — lire la grille, et le tunnel qui sort de la carte",
+   "nature": "Activité",
+   "date": "2026-12-11",
+   "pdf": null,
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Pyxel"
+  },
+  {
    "slug": "nsi/1g/atelier-pyxel-labyrinthe",
    "matiere": "nsi",
    "classe": "1g",
@@ -4767,7 +4783,8 @@
     "nsi/1g/SQ02-p03-tuple-position-labyrinthe",
     "nsi/1g/atelier-pyxel-labyrinthe",
     "nsi/1g/SQ02-p03-tuple-definition-manipulation",
-    "nsi/1g/SQ02-p04-grille-carte-labyrinthe"
+    "nsi/1g/SQ02-p04-grille-carte-labyrinthe",
+    "nsi/1g/atelier-pyxel-heros-avancer"
    ]
   },
   {
