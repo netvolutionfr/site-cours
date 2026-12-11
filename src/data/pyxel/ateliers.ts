@@ -438,6 +438,68 @@ pyxel.run(update, draw)
 	},
 };
 
+// Étape 2 du projet : même moteur, mais est_mur et peut_avancer viennent de l'élève, et la ligne 7
+// s'ouvre sur les deux bords (un tunnel) : sans contrôle des bornes, l'indice -1 lit l'autre bord.
+const remplacer = (texte: string, avant: string, apres: string) => {
+	if (!texte.includes(avant)) throw new Error(`Moteur Pyxel : « ${avant.slice(0, 40)} » introuvable`);
+	return texte.replace(avant, apres);
+};
+const moteurLaby = ateliersPyxel['atelier-pyxel-labyrinthe'].moteur;
+const debutEstMur = moteurLaby.indexOf('def est_mur(');
+const finEstMur = moteurLaby.indexOf('def compter_pastilles(');
+const debutAvancer = moteurLaby.indexOf('def peut_avancer(');
+const finAvancer = moteurLaby.indexOf('def collision(');
+ateliersPyxel['atelier-pyxel-heros-avancer'] = {
+	id: 'avancer',
+	titre: 'Le héros peut-il avancer ?',
+	consigne:
+		"Étape 2 du projet. La carte est une <strong>grille</strong> : une liste de lignes, et <code>carte[ligne][col]</code> est le caractère d'une case (<code>#</code> mur, <code>.</code> pastille, espace vide). Écrivez <code>est_mur</code>, puis <code>peut_avancer</code>, qui utilise votre <code>case_suivante</code> de l'étape 1. Attention : cette carte a un <strong>tunnel</strong> ouvert sur les deux bords. Une case hors de la grille doit compter comme un mur… sinon, lancez le jeu, prenez le tunnel et observez.",
+	commandes:
+		"Cliquez dans l'écran de jeu pour démarrer, puis flèches pour déplacer le héros. Le tunnel est sur la ligne du milieu, à gauche et à droite. R : rejouer. Après une modification, « Lancer le jeu » relance avec votre nouveau code.",
+	depart: `def case_suivante(position, direction):
+    """Étape 1 : renvoie la position voisine, sous forme de tuple (ligne, colonne)."""
+    ligne, col = position
+    if direction == "haut":
+        return (ligne - 1, col)
+    if direction == "bas":
+        return (ligne + 1, col)
+    if direction == "gauche":
+        return (ligne, col - 1)
+    return (ligne, col + 1)
+
+
+def est_mur(carte, ligne, col):
+    """Renvoie True si la case (ligne, col) de la carte est un mur "#".
+    Une case hors de la grille compte comme un mur.
+    carte : liste de lignes, chaque ligne est une liste de caractères
+    """
+    ...
+
+
+def peut_avancer(carte, position, direction):
+    """Renvoie True si la case voisine de position, dans cette direction,
+    n'est pas un mur. Utilise case_suivante et est_mur.
+    """
+    ...
+`,
+	tests: [
+		'est_mur([list("####"), list("#.  "), list("####")], 0, 1) == True',
+		'est_mur([list("####"), list("#.  "), list("####")], 1, 1) == False',
+		'est_mur([list("####"), list("#.  "), list("####")], 1, 3) == False',
+		'est_mur([list("####"), list("#.  "), list("####")], 1, 4) == True',
+		'est_mur([list("####"), list("#.  "), list("####")], 1, -1) == True',
+		'est_mur([list("####"), list("#.  "), list("####")], -1, 1) == True',
+		'peut_avancer([list("####"), list("#.  "), list("####")], (1, 1), "droite") == True',
+		'peut_avancer([list("####"), list("#.  "), list("####")], (1, 1), "haut") == False',
+		'peut_avancer([list("####"), list("#.  "), list("####")], (1, 3), "droite") == False',
+	],
+	moteur: remplacer(
+		moteurLaby.slice(0, debutEstMur) + moteurLaby.slice(finEstMur, debutAvancer) + moteurLaby.slice(finAvancer),
+		'    "#.........F.........#",',
+		'    " .........F......... ",',
+	),
+};
+
 export const titresPyxel = (nom: string) => {
 	const a = ateliersPyxel[nom];
 	return a ? [{ depth: 2, slug: a.id, text: a.titre }] : [];
