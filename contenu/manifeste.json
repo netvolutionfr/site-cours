@@ -927,6 +927,22 @@
    "composant": "Markdown"
   },
   {
+   "slug": "nsi/1g/SQ02-p05-dictionnaire-etat-partie",
+   "matiere": "nsi",
+   "classe": "1g",
+   "rubrique": "",
+   "sequence": "nsi/1g/SQ02",
+   "titre": "Nommer les informations",
+   "sousTitre": "Le dictionnaire : l'état de la partie et les bilans des joueurs",
+   "nature": "Diaporama",
+   "date": "2026-12-14",
+   "pdf": "/nsi/1g/SQ02-p05-dictionnaire-etat-partie.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
+  },
+  {
    "slug": "nsi/1g/SQ02-support-eleve",
    "matiere": "nsi",
    "classe": "1g",
@@ -4865,6 +4881,7 @@
     "nsi/1g/atelier-pyxel-labyrinthe",
     "nsi/1g/SQ02-p03-tuple-definition-manipulation",
     "nsi/1g/SQ02-p04-grille-carte-labyrinthe",
+    "nsi/1g/SQ02-p05-dictionnaire-etat-partie",
     "nsi/1g/atelier-pyxel-heros-avancer"
    ]
   },
