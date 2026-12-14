@@ -229,8 +229,7 @@ texte.</p>
         reste = n % 2
         bits = str(reste) + bits
         n = n // 2
-    return bits
-
+    return bits&#10;
 print(ecrire_binaire(13))</textarea><div class="barre"><button type="button" data-action="tester">▶ Tester</button><button type="button" data-action="executer">Exécuter</button><button type="button" data-action="indenter" title="Insérer 4 espaces">⇥ Indenter</button><button type="button" data-action="reset">Recommencer</button></div><pre class="sortie" hidden></pre><div class="resultats" aria-live="polite"></div></div><script type="application/json" class="tests">{}</script></section>
 <ol type="1">
 <li><p>Complétez sur papier le tableau de suivi de
@@ -292,8 +291,7 @@ vérifiez.</p>
 <section class="exo-py" data-lettre>
 <div class="editeur"><textarea wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Votre code Python">def moitie(n):
     n = n // 2
-    return n
-
+    return n&#10;
 n = 26
 m = moitie(n)
 print(n, m)
@@ -740,8 +738,7 @@ divisions</h5>
     while n &gt; 1:
         n = n // 2
         compteur = compteur + 1
-    return compteur
-
+    return compteur&#10;
 print(nb_bits(13))</textarea><div class="barre"><button type="button" data-action="tester">▶ Tester</button><button type="button" data-action="executer">Exécuter</button><button type="button" data-action="indenter" title="Insérer 4 espaces">⇥ Indenter</button><button type="button" data-action="reset">Recommencer</button></div><pre class="sortie" hidden></pre><div class="resultats" aria-live="polite"></div></div><script type="application/json" class="tests">{}</script></section>
 <ol type="1">
 <li><p>Complétez le tableau de suivi de <code>nb_bits(13)</code>.</p>
@@ -1395,7 +1392,6 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/";
 const DELAI_MS = 4000;
 const HARNESS = String.raw`
 import json, sys
-
 AIDES = {
     "IndentationError": "Vérifiez les espaces en début de ligne : le bloc sous def, if, for ou while doit être décalé de 4 espaces.",
     "SyntaxError": "Python ne comprend pas cette ligne : deux-points oubliés après if/for/while/def, parenthèse ou guillemet non fermé ?",
@@ -1404,7 +1400,6 @@ AIDES = {
     "ZeroDivisionError": "Division par zéro.",
     "UnboundLocalError": "Variable utilisée avant d'avoir reçu une valeur dans la fonction : initialisez-la avant la boucle.",
 }
-
 def _msg(e):
     nom = type(e).__name__
     ligne = getattr(e, "lineno", None)
@@ -1418,7 +1413,6 @@ def _msg(e):
     if ligne:
         texte += f" (ligne {ligne})"
     return {"texte": texte, "aide": AIDES.get(nom, "")}
-
 def _run(code, tests):
     ns = {"__name__": "__main__"}
     r = {"erreur": None, "tests": []}
@@ -1441,7 +1435,6 @@ def _run(code, tests):
             item["obtenu"], item["aide"] = m["texte"], m["aide"]
         r["tests"].append(item)
     return json.dumps(r)
-
 _run(CODE, json.loads(TESTS))
 `;
 const SOURCE_WORKER = `
@@ -1465,7 +1458,6 @@ onmessage = async (e) => {
 const url = URL.createObjectURL(new Blob([SOURCE_WORKER], { type: "text/javascript" }));
 const etat = document.getElementById("py-etat");
 let worker, pret, attente = null, compteur = 0;
-
 function demarrer() {
   worker = new Worker(url, { type: "module" });
   worker.onerror = (e) => { etat.textContent = "Python n'a pas pu démarrer (" + (e.message || "erreur") + ") : rechargez la page."; etat.className = "py-etat ko"; };
@@ -1478,7 +1470,6 @@ function demarrer() {
   });
 }
 demarrer();
-
 async function executer(code, tests) {
   await pret;
   return new Promise((ok) => {
@@ -1494,11 +1485,9 @@ async function executer(code, tests) {
     worker.postMessage({ id, code, tests, harness: HARNESS });
   });
 }
-
 function stocker(cle, valeur) { try { localStorage.setItem(cle, valeur); } catch (e) {} }
 function lire(cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } }
 function texte(balise, contenu, classe) { const el = document.createElement(balise); el.textContent = contenu; if (classe) el.className = classe; return el; }
-
 const lettres = [];
 function majCoffre() {
   document.querySelectorAll(".coffre").forEach(c => {
@@ -1506,7 +1495,6 @@ function majCoffre() {
     cases.textContent = lettres.map(l => l.ouverte ? l.valeur : "_").join(" ");
   });
 }
-
 // Coloration en superposition : une couche colorée, sans pointeur, par-dessus la zone de saisie au texte transparent.
 const MOTS_PY = new Set("False None True and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(" "));
 const FONCS_PY = new Set("print len range input int float str list dict tuple bool abs min max sum sorted round type enumerate zip".split(" "));
@@ -1519,7 +1507,6 @@ function colorerPy(code) {
   });
   return html + "\n"; // une dernière ligne vide garde sa hauteur
 }
-
 document.querySelectorAll(".exo-py").forEach((exo, i) => {
   const zone = exo.querySelector("textarea");
   zone.setAttribute("wrap", "off");
@@ -1557,7 +1544,6 @@ document.querySelectorAll(".exo-py").forEach((exo, i) => {
   const resultats = exo.querySelector(".resultats");
   const lettre = { valeur: exo.dataset.lettre, ouverte: lire(cle + ":ok") === "1" };
   if (lettre.valeur) lettres.push(lettre);
-
   function inserer(txt) { zone.setRangeText(txt, zone.selectionStart, zone.selectionEnd, "end"); zone.focus(); stocker(cle, zone.value); ajuster(); }
   zone.addEventListener("input", () => { stocker(cle, zone.value); ajuster(); });
   zone.addEventListener("keydown", (e) => {
@@ -1569,7 +1555,6 @@ document.querySelectorAll(".exo-py").forEach((exo, i) => {
       e.preventDefault(); inserer("\n" + retrait);
     }
   });
-
   exo.querySelector(".barre").addEventListener("click", async (e) => {
     const action = e.target.dataset.action;
     if (!action) return;
