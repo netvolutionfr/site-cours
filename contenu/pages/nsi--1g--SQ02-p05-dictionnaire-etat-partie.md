@@ -199,19 +199,21 @@ renvoie <code>{&quot;score&quot;: 0, &quot;vies&quot;: 3, &quot;niveau&quot;: 1}
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>p[<span class="st">&quot;vies&quot;</span>] <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> perdre_vie(p) <span class="op">==</span> <span class="va">True</span></span></code></pre></div>
 </section>
-<section id="exercice-3-le-tableau-de-bord" class="slide activity">
-<h2>Exercice 3 — Le tableau de bord</h2>
+<section id="exercice-3-le-stock-du-food-truck" class="slide activity">
+<h2>Exercice 3 — Le stock du food-truck</h2>
 <p>20 min · seul, dans EduPython.</p>
-<p><strong>À produire :</strong> un programme qui affiche une ligne par
-joueur : nom, total, réussites.</p>
+<p>En fin de service, un food-truck note ce qu’il lui reste : chaque clé
+est un article, chaque valeur le nombre d’exemplaires restants.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>stock <span class="op">=</span> {<span class="st">&quot;crepe&quot;</span>: <span class="dv">12</span>, <span class="st">&quot;gaufre&quot;</span>: <span class="dv">0</span>, <span class="st">&quot;churros&quot;</span>: <span class="dv">7</span>, <span class="st">&quot;beignet&quot;</span>: <span class="dv">0</span>}</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> total(stock) <span class="op">==</span> <span class="dv">19</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> ruptures(stock) <span class="op">==</span> [<span class="st">&quot;gaufre&quot;</span>, <span class="st">&quot;beignet&quot;</span>]</span></code></pre></div>
 <ol type="1">
-<li>À partir de la grille de P04, construisez <code>bilans</code> : Iris
-pour la ligne 0, Noah pour la ligne 1, avec la fonction
-<code>bilan</code> de P03.</li>
-<li>Parcourez <code>bilans</code> avec <code>items()</code> et affichez
-le tableau de bord.</li>
-<li><strong>Extension :</strong> <code>meilleur(bilans)</code> renvoie
-le nom du joueur au plus grand total.</li>
+<li><code>total(stock)</code> renvoie le nombre d’exemplaires restants,
+tous articles confondus.</li>
+<li><code>ruptures(stock)</code> renvoie la liste des articles dont il
+ne reste rien.</li>
+<li><strong>Extension :</strong> <code>plus_grand_stock(stock)</code>
+renvoie l’article le plus abondant, ici <code>&quot;crepe&quot;</code>.</li>
 </ol>
 </section>
 <section id="nommer-les-informations-1" class="slide summary">
