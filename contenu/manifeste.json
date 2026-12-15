@@ -4093,6 +4093,22 @@
    ]
   },
   {
+   "slug": "sio/2sisr-fil-rouge/p17-compose-audit-durcissement-slides",
+   "matiere": "sio",
+   "classe": "2sisr",
+   "rubrique": "fil-rouge",
+   "sequence": "sio/2sisr-fil-rouge/",
+   "titre": "Auditer une pile Docker Compose",
+   "sousTitre": "Surface d'attaque, moindre privilège, preuves",
+   "nature": "Diaporama",
+   "date": "2026-12-15",
+   "pdf": "/sio/2sisr-fil-rouge/p17-compose-audit-durcissement-slides.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [],
+   "composant": "Markdown"
+  },
+  {
    "slug": "sio/2sisr-fil-rouge/revision-ds-sauvegarde-rancongiciel-rgpd",
    "matiere": "sio",
    "classe": "2sisr",
@@ -5097,7 +5113,7 @@
    "code": "",
    "titre": "Fil rouge",
    "debut": "2026-10-05",
-   "fin": "2026-12-14",
+   "fin": "2026-12-15",
    "supports": [
     "sio/2sisr-fil-rouge/p03-dns-incident-e7-distanciel",
     "sio/2sisr-fil-rouge/p04-dns-zone-diagnostic-distanciel",
@@ -5120,7 +5136,8 @@
     "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit-slides",
     "sio/2sisr-fil-rouge/p13-script-sauvegarde-audit",
     "sio/2sisr-fil-rouge/revision-ds-sauvegarde-rancongiciel-rgpd",
-    "sio/2sisr-fil-rouge/p15-reponse-incident-traces-instance"
+    "sio/2sisr-fil-rouge/p15-reponse-incident-traces-instance",
+    "sio/2sisr-fil-rouge/p17-compose-audit-durcissement-slides"
    ]
   }
  ]
