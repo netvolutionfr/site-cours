@@ -716,6 +716,77 @@
    "composant": "Binaire"
   },
   {
+   "slug": "nsi/1g/SQ02-defi-sapin-noel",
+   "matiere": "nsi",
+   "classe": "1g",
+   "rubrique": "",
+   "sequence": "nsi/1g/SQ02",
+   "titre": "Défi de Noël — le plus beau sapin",
+   "sousTitre": "Dessiner un sapin dans la console, avec des boucles, une grille, des tuples et un dictionnaire",
+   "nature": "Activité",
+   "date": "2026-12-18",
+   "pdf": "/nsi/1g/SQ02-defi-sapin-noel.pdf",
+   "pieces": [],
+   "brut": null,
+   "titres": [
+    {
+     "depth": 3,
+     "slug": "palier-1-des-boucles",
+     "text": "Palier 1 — Des boucles"
+    },
+    {
+     "depth": 4,
+     "slug": "défi-1-le-triangle-écrire",
+     "text": "Défi 1 — Le triangle · Écrire"
+    },
+    {
+     "depth": 4,
+     "slug": "défi-2-étoile-et-tronc-écrire",
+     "text": "Défi 2 — Étoile et tronc · Écrire"
+    },
+    {
+     "depth": 3,
+     "slug": "palier-2-une-grille",
+     "text": "Palier 2 — Une grille"
+    },
+    {
+     "depth": 4,
+     "slug": "défi-3-le-sapin-en-grille-écrire",
+     "text": "Défi 3 — Le sapin en grille · Écrire"
+    },
+    {
+     "depth": 3,
+     "slug": "palier-3-décorer",
+     "text": "Palier 3 — Décorer"
+    },
+    {
+     "depth": 4,
+     "slug": "défi-4-les-boules-écrire",
+     "text": "Défi 4 — Les boules · Écrire"
+    },
+    {
+     "depth": 4,
+     "slug": "défi-5-linventaire-écrire",
+     "text": "Défi 5 — L’inventaire · Écrire"
+    },
+    {
+     "depth": 4,
+     "slug": "défi-6-il-neige-écrire",
+     "text": "Défi 6 — Il neige · Écrire"
+    },
+    {
+     "depth": 3,
+     "slug": "palier-4-le-concours",
+     "text": "Palier 4 — Le concours"
+    },
+    {
+     "depth": 4,
+     "slug": "défi-7-votre-plus-beau-sapin-créer",
+     "text": "Défi 7 — Votre plus beau sapin · Créer"
+    }
+   ]
+  },
+  {
    "slug": "nsi/1g/SQ02-defis-playlist-pyodide",
    "matiere": "nsi",
    "classe": "1g",
@@ -4898,7 +4969,8 @@
     "nsi/1g/SQ02-p03-tuple-definition-manipulation",
     "nsi/1g/SQ02-p04-grille-carte-labyrinthe",
     "nsi/1g/SQ02-p05-dictionnaire-etat-partie",
-    "nsi/1g/atelier-pyxel-heros-avancer"
+    "nsi/1g/atelier-pyxel-heros-avancer",
+    "nsi/1g/SQ02-defi-sapin-noel"
    ]
   },
   {

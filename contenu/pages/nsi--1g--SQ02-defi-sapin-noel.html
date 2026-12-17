@@ -1,0 +1,162 @@
+<p>Dessinez dans la console d’EduPython un sapin de Noël de
+<strong>n’importe quelle taille</strong>. En fin de séance, la classe
+élit le plus beau sapin, et le code le plus lisible reçoit le prix Grace
+Hopper.</p>
+<div class="sequence-overview">
+<section id="objectifs" class="objectives">
+<h3>Objectifs</h3>
+<ul>
+<li>Construire un dessin avec des boucles plutôt qu’à la main.</li>
+<li>Représenter un dessin par une grille et la modifier avec
+<code>grille[l][c]</code>.</li>
+<li>Placer des décorations avec une liste de tuples, compter avec un
+dictionnaire.</li>
+</ul>
+</section>
+<section id="prérequis" class="prerequisites">
+<h3>Prérequis</h3>
+<ul>
+<li>Boucles <code>for</code>, <code>range</code>, fonctions (SQ00).</li>
+<li>Listes, tuples, grilles et dictionnaires (SQ02).</li>
+</ul>
+</section>
+<section id="sommaire" class="outline">
+<h3>Sommaire</h3>
+<table>
+<thead>
+<tr>
+<th>Palier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palier 1</td>
+<td>Le triangle, puis le sapin complet (défis 1 et 2)</td>
+</tr>
+<tr>
+<td>Palier 2</td>
+<td>Le sapin dans une grille (défi 3)</td>
+</tr>
+<tr>
+<td>Palier 3</td>
+<td>Les boules, le décompte, la neige (défis 4 à 6)</td>
+</tr>
+<tr>
+<td>Palier 4</td>
+<td>Votre plus beau sapin (défi 7)</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<div class="callout warning">
+<p><strong>Attention</strong></p>
+<p>Le règlement du concours :</p>
+<ol type="1">
+<li>Votre sapin s’adapte à sa taille : il doit être juste pour
+<code>n = 3</code> comme pour <code>n = 12</code>.</li>
+<li>Toutes les chaînes de votre code font <strong>un seul
+caractère</strong> : <code>&quot;^&quot;</code> est permis, <code>&quot;  ^^^&quot;</code>
+ne l’est pas. Seule exception : un message de vœux, rangé dans une
+variable.</li>
+<li>Travail seul, sans IA ni Internet.</li>
+</ol>
+</div>
+<div class="callout info">
+<p><strong>Info</strong></p>
+<p>Pour répéter un caractère, multipliez-le : <code>&quot; &quot; * 3</code> vaut
+<code>&quot;   &quot;</code>. Les caractères du dessin sont rangés dans un
+dictionnaire, à recopier en haut de votre fichier :</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>PALETTE <span class="op">=</span> {<span class="st">&quot;vide&quot;</span>: <span class="st">&quot; &quot;</span>, <span class="st">&quot;aiguille&quot;</span>: <span class="st">&quot;^&quot;</span>, <span class="st">&quot;etoile&quot;</span>: <span class="st">&quot;*&quot;</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>           <span class="st">&quot;tronc&quot;</span>: <span class="st">&quot;|&quot;</span>, <span class="st">&quot;boule&quot;</span>: <span class="st">&quot;o&quot;</span>, <span class="st">&quot;neige&quot;</span>: <span class="st">&quot;.&quot;</span>}</span></code></pre></div>
+<p>Écrivez <code>PALETTE[&quot;aiguille&quot;]</code> plutôt que <code>&quot;^&quot;</code>
+: changer la palette changera tout le sapin.</p>
+</div>
+<h3 id="palier-1-des-boucles">Palier 1 — Des boucles</h3>
+<h4 id="défi-1-le-triangle-écrire">Défi 1 — Le triangle · Écrire</h4>
+<p><code>triangle(n)</code> affiche <code>n</code> lignes d’aiguilles,
+centrées. Pour <code>n = 4</code> :</p>
+<pre class="text"><code>   ^
+  ^^^
+ ^^^^^
+^^^^^^^</code></pre>
+<p>Sur votre feuille, remplissez d’abord un tableau à trois colonnes :
+le numéro de ligne <code>i</code> (de 0 à <code>n - 1</code>), le nombre
+d’espaces, le nombre d’aiguilles. Trouvez la formule de chaque colonne
+en fonction de <code>i</code> et de <code>n</code>.</p>
+<h4 id="défi-2-étoile-et-tronc-écrire">Défi 2 — Étoile et tronc ·
+Écrire</h4>
+<p><code>sapin_simple(n)</code> ajoute une étoile au sommet et un tronc
+de trois caractères de large, <strong>centrés</strong>. Le tronc a pour
+hauteur <code>n // 3</code> lignes, et au moins une.</p>
+<pre class="text"><code>   *
+   ^
+  ^^^
+ ^^^^^
+^^^^^^^
+  |||</code></pre>
+<h3 id="palier-2-une-grille">Palier 2 — Une grille</h3>
+<p><code>print</code> écrit une ligne et ne revient jamais en arrière :
+impossible d’ajouter une boule après coup. On dessine donc d’abord dans
+une <strong>grille</strong>, puis on l’affiche.</p>
+<h4 id="défi-3-le-sapin-en-grille-écrire">Défi 3 — Le sapin en grille ·
+Écrire</h4>
+<p><code>creer_sapin(n)</code> <strong>renvoie</strong> une grille
+(liste de listes) remplie de <code>PALETTE[&quot;vide&quot;]</code>, puis y place
+l’étoile, les aiguilles et le tronc. Elle n’affiche rien. Pour
+<code>n = 5</code>, la grille a 9 colonnes et 7 lignes : l’étoile, 5
+lignes d’aiguilles, 1 ligne de tronc.</p>
+<p>La fonction <code>afficher</code> vous est donnée :</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> afficher(grille):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ligne <span class="kw">in</span> grille:</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;&quot;</span>.join(ligne))</span></code></pre></div>
+<p>Vérifiez avec :</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> creer_sapin(<span class="dv">5</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(g) <span class="op">==</span> <span class="dv">7</span> <span class="kw">and</span> <span class="bu">len</span>(g[<span class="dv">0</span>]) <span class="op">==</span> <span class="dv">9</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> g[<span class="dv">0</span>][<span class="dv">4</span>] <span class="op">==</span> PALETTE[<span class="st">&quot;etoile&quot;</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> g[<span class="dv">5</span>] <span class="op">==</span> [PALETTE[<span class="st">&quot;aiguille&quot;</span>]] <span class="op">*</span> <span class="dv">9</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>afficher(g)</span></code></pre></div>
+<p>Attention au piège : <code>[[&quot; &quot;] * 9] * 7</code> crée sept fois
+<strong>la même</strong> ligne. Construisez chaque ligne dans une
+boucle.</p>
+<h3 id="palier-3-décorer">Palier 3 — Décorer</h3>
+<h4 id="défi-4-les-boules-écrire">Défi 4 — Les boules · Écrire</h4>
+<p>Les positions des boules sont une liste de tuples
+<code>(ligne, colonne)</code>. <code>decorer(grille, boules)</code> pose
+une boule à chaque position, <strong>seulement sur une
+aiguille</strong>, et renvoie le nombre de boules posées. Une position
+hors de la grille est ignorée, sans erreur.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> creer_sapin(<span class="dv">5</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> decorer(g, [(<span class="dv">3</span>, <span class="dv">4</span>), (<span class="dv">5</span>, <span class="dv">0</span>), (<span class="dv">0</span>, <span class="dv">0</span>), (<span class="dv">20</span>, <span class="dv">2</span>)]) <span class="op">==</span> <span class="dv">2</span></span></code></pre></div>
+<p>Pourquoi <code>(0, 0)</code> et <code>(20, 2)</code> ne donnent-elles
+pas de boule ?</p>
+<h4 id="défi-5-linventaire-écrire">Défi 5 — L’inventaire · Écrire</h4>
+<p><code>compter(grille)</code> renvoie un dictionnaire qui associe à
+chaque caractère dessiné (sauf le vide) son nombre de cases. Avec la
+grille décorée du défi 4 :</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> compter(g) <span class="op">==</span> {<span class="st">&quot;*&quot;</span>: <span class="dv">1</span>, <span class="st">&quot;^&quot;</span>: <span class="dv">23</span>, <span class="st">&quot;o&quot;</span>: <span class="dv">2</span>, <span class="st">&quot;|&quot;</span>: <span class="dv">3</span>}</span></code></pre></div>
+<p>Affichez ensuite l’inventaire avec une boucle sur
+<code>items()</code>, une ligne par caractère.</p>
+<h4 id="défi-6-il-neige-écrire">Défi 6 — Il neige · Écrire</h4>
+<p><code>neiger(grille, flocons)</code> tire au hasard
+<code>flocons</code> positions et y pose un flocon, <strong>seulement
+sur une case vide</strong>. Utilisez <code>import random</code> et
+<code>random.randrange(k)</code>, qui renvoie un entier entre 0 et
+<code>k - 1</code>.</p>
+<h3 id="palier-4-le-concours">Palier 4 — Le concours</h3>
+<h4 id="défi-7-votre-plus-beau-sapin-créer">Défi 7 — Votre plus beau
+sapin · Créer</h4>
+<p>Améliorez votre sapin comme vous le voulez, en respectant le
+règlement. Quelques idées :</p>
+<ul>
+<li>une guirlande en diagonale, d’un bord à l’autre ;</li>
+<li>des boules placées par une compréhension, une case sur trois ;</li>
+<li>des cadeaux au pied du sapin, une forêt de sapins de tailles
+différentes ;</li>
+<li>une deuxième palette (<code>PALETTE_NUIT</code>,
+<code>PALETTE_NEIGE</code>…) et un message de vœux.</li>
+</ul>
+<p>En fin de séance, laissez votre sapin affiché. La classe vote pour le
+plus beau sapin, et pour le code le plus lisible : fonctions courtes,
+noms clairs, aucune chaîne de plus d’un caractère.</p>
